@@ -43,7 +43,9 @@ matched in the `organization` profile, in line with existing production policies
 
 ### Formats
 
-- `ldp_vc` with `JsonWebSignature2020`, for the HINQ-issued and self-attested credentials.
+- `ldp_vc` with `JsonWebSignature2020`, for the self-attested credentials. They have no proof of
+  their own, so the Nuts node treats them as `ldp_vc`. Without this entry they do not match.
+- `jwt_vc` with `ES256`, for the HINQ-issued credentials. HINQ's DID has an EC P-256 key.
 - `jwt_vc` with `PS256`, for the `X509Credential`.
 - `jwt_vp` with `ES256`, for the Verifiable Presentation.
 

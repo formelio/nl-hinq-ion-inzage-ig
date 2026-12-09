@@ -11,6 +11,10 @@ Significant changes:
 - **Random audit event id.** The audit event id must be a randomly generated UUID, version 4. Other
   UUID versions contain a timestamp or a system identifier, which makes the id predictable. The
   data holder rejects an id that is not a version 4 UUID with `400`.
+- **JWT credentials.** HINQ issues the URA, AGB and Zorgaanbiedertype credentials as JWTs, signed
+  with `ES256`. The data user's Nuts node no longer needs the HINQ JSON-LD context, so the JSON-LD
+  configuration is removed from Integration. The presentation definition accepts `jwt_vc` with
+  `ES256` next to `PS256`.
 
 ### Version: 0.3.0
 

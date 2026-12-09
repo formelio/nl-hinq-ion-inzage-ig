@@ -79,8 +79,8 @@ The policy maps the `ion_inzage` scope to the presentation definition that every
 request must meet. There is one directory per environment, because a Nuts node fails on a duplicate
 scope. The two files differ only in the trusted UZI CAs. See [`policy/README.md`](policy/README.md).
 
-**`jsonld/`.** The Nuts nodes of both the data user and the data holder load the JSON-LD context.
-Without it, they cannot store, present or verify the HINQ credentials. See
+**`jsonld/`.** HINQ's Nuts node loads the JSON-LD context to issue the HINQ credentials. The data
+user's Nuts node does not need it, because the credentials are JWTs. See
 [`jsonld/README.md`](jsonld/README.md).
 
 ## Building the Guide

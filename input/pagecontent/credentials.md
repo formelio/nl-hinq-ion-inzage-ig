@@ -41,46 +41,61 @@ The URA, AGB and Zorgaanbiedertype Credentials share the following specification
 1. **Issuer.** HINQ issues the credentials with its `did:web` DID. This DID is not determined yet.
    The examples use the placeholder `did:web:example.hinq.nl`. The presentation definition only
    accepts these credentials when they are issued by this DID.
-2. **JSON-LD context.** The credential types are custom types. They are defined in a JSON-LD
-   context that HINQ publishes. Its URL is not determined yet. The examples use the placeholder
-   `https://example.hinq.nl/credentials/v1`. See [JSON-LD Context](#json-ld-context).
-3. **Structure.** The credentials differ only in `type` and `credentialSubject`. The following
-   example shows a complete URA Credential.
+2. **Format.** HINQ issues the credentials as JWTs, in the `jwt_vc` format. They are signed with
+   `ES256`, the algorithm of the EC P-256 key of HINQ's DID.
+3. **Credential types.** The credential types are custom types. They are defined in a JSON-LD
+   context. Its URL is not determined yet. The examples use the placeholder
+   `https://example.hinq.nl/credentials/v1`. Only HINQ needs the context. See
+   [JSON-LD Context](#json-ld-context).
+4. **Structure.** The credentials differ only in `type` and `credentialSubject`. The following
+   example shows the decoded header and payload of a complete URA Credential.
+
+Header:
 
 ```json
 {
-  "@context": [
-    "https://www.w3.org/2018/credentials/v1",
-    "https://w3id.org/vc/status-list/2021/v1",
-    "https://example.hinq.nl/credentials/v1"
-  ],
-  "id": "did:web:example.hinq.nl#f3a1c2d4-5b6e-4f70-8a9b-0c1d2e3f4a5b",
-  "type": ["VerifiableCredential", "HinqUraCredential"],
-  "issuer": "did:web:example.hinq.nl",
-  "issuanceDate": "2026-11-01T00:00:00Z",
-  "expirationDate": "2027-11-01T00:00:00Z",
-  "credentialSubject": {
-    "id": "did:web:example.vendor.nl:iam:organization-a",
-    "organization": {
-      "ura": "12345678"
+  "alg": "ES256",
+  "kid": "did:web:example.hinq.nl#key-1",
+  "typ": "JWT"
+}
+```
+
+Payload:
+
+```json
+{
+  "iss": "did:web:example.hinq.nl",
+  "sub": "did:web:example.vendor.nl:iam:organization-a",
+  "jti": "did:web:example.hinq.nl#f3a1c2d4-5b6e-4f70-8a9b-0c1d2e3f4a5b",
+  "iat": 1793491200,
+  "nbf": 1793491200,
+  "exp": 1825027200,
+  "vc": {
+    "@context": [
+      "https://www.w3.org/2018/credentials/v1",
+      "https://w3id.org/vc/status-list/2021/v1",
+      "https://example.hinq.nl/credentials/v1"
+    ],
+    "type": ["VerifiableCredential", "HinqUraCredential"],
+    "credentialSubject": {
+      "id": "did:web:example.vendor.nl:iam:organization-a",
+      "organization": {
+        "ura": "12345678"
+      }
+    },
+    "credentialStatus": {
+      "id": "https://example.hinq.nl/statuslist/1#42",
+      "type": "StatusList2021Entry",
+      "statusPurpose": "revocation",
+      "statusListIndex": "42",
+      "statusListCredential": "https://example.hinq.nl/statuslist/1"
     }
-  },
-  "credentialStatus": {
-    "id": "https://example.hinq.nl/statuslist/1#42",
-    "type": "StatusList2021Entry",
-    "statusPurpose": "revocation",
-    "statusListIndex": "42",
-    "statusListCredential": "https://example.hinq.nl/statuslist/1"
-  },
-  "proof": {
-    "type": "JsonWebSignature2020",
-    "created": "2026-11-01T00:00:00Z",
-    "proofPurpose": "assertionMethod",
-    "verificationMethod": "did:web:example.hinq.nl#key-1",
-    "jws": "eyJhbGciOiJFUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<signature>"
   }
 }
 ```
+
+The `iat` and `nbf` claims are the issuance date, 2026-11-01. The `exp` claim is the expiration
+date, 2027-11-01.
 
 #### URA Credential
 
@@ -260,43 +275,20 @@ them. HINQ publishes a JSON-LD context that defines these types and their fields
 
 The context file is
 [`hinq-credentials-v1.jsonld`](https://github.com/formelio/nl-hinq-ion-inzage-ig/blob/main/jsonld/hinq-credentials-v1.jsonld)
-in the `jsonld/` directory of this repository. HINQ will also publish it at its context URL.
-The URL is not determined yet. The file and the examples use the placeholder
-`https://example.hinq.nl/credentials/v1`.
+in the `jsonld/` directory of this repository. Its URL is not determined yet. The file and the
+examples use the placeholder `https://example.hinq.nl/credentials/v1`. The credentials name this
+URL in their `@context`, so their types and fields have a defined meaning.
 
-**Why it is needed.** The credentials are JSON-LD credentials with a `JsonWebSignature2020` proof.
-This signature is not computed over the raw JSON. The Nuts node uses the JSON-LD contexts to turn the
-credential into a normalized list of statements. The signature is computed over that list. A node that
-does not know the context cannot build the list. It therefore cannot store, present or verify the
-credential.
+**Only HINQ needs it.** HINQ's Nuts node checks at issuance that every field of a credential is
+defined in a context. It therefore loads the HINQ context. The data user's Nuts node does not need
+the context:
 
-The Nuts nodes of the data user and the data holder **MUST** load the HINQ context:
+- The HINQ-issued credentials are JWTs. A JWT signature is computed over the encoded JSON, so the
+  node verifies it without processing the context.
+- The self-attested `HinqBsnCredential` has no signature of its own. The signature of the
+  Verifiable Presentation protects it, and the presentation is a JWT as well.
 
-- The data user's node needs it to store the credentials in its wallet and to present them.
-- The data holder's node needs it to verify the credentials at the token request.
-
-**How it is configured.** A Nuts node runs in strict mode by default. It only uses JSON-LD contexts it
-is configured for. There are two configuration options under `jsonld.contexts`:
-
-- `localmapping` maps the context URL to a local copy of the context file, such as the file in this
-  repository. This pins the version of the context and removes the dependency on HINQ's server at
-  runtime.
-- `remoteallowlist` allows the node to fetch the context from its URL. The node fetches the context
-  the first time it needs it and keeps it in memory until it restarts. When the context changes, the
-  node must be restarted.
-
-A file in `localmapping` is loaded at startup. The node does not start when the file is missing.
-Until HINQ publishes the context at its URL, `localmapping` is the only option that works. The
-configuration of both options is shown in
-[Configure the Nuts Node](integration.html#step-1-configure-the-nuts-node).
-
-Setting either list replaces its default entries. The default entries **MUST** therefore be repeated
-in the configuration. Otherwise the node can no longer process other credentials. The defaults are
-listed in the Nuts node
-[configuration reference](https://nuts-node.readthedocs.io/en/stable/pages/deployment/configuration.html).
-See
-[Custom Credential Configuration](https://nuts-node.readthedocs.io/en/stable/pages/deployment/verifiable-credentials.html)
-in the Nuts node documentation for examples.
+A data user therefore configures no JSON-LD contexts for this use case.
 
 ### Issuance
 
@@ -312,17 +304,18 @@ automated, authoritative issuer exists.
    [Obtain the Organization Credentials](integration.html#step-3-obtain-the-organization-credentials).
 2. HINQ checks the URA against ZorgAB, the AGB against Vektis and the Zorgaanbiedertype against the
    OrganisatieTypeCodelijst.
-3. HINQ issues the credentials to that DID. Its Nuts node issues each credential with an
+3. HINQ issues the credentials to that DID. Its Nuts node issues each credential as a JWT, with an
    `expirationDate` and with StatusList2021 revocation enabled. This uses the
-   `POST /internal/vcr/v2/issuer/vc` API with `withStatusList2021Revocation` set to `true`.
+   `POST /internal/vcr/v2/issuer/vc` API with `format` set to `jwt_vc` and
+   `withStatusList2021Revocation` set to `true`.
 4. HINQ delivers the credentials to the data user, for example by e-mail.
 
 #### Loading Credentials into the Nuts Node
 
 The data user stores each credential in the wallet of its Nuts node with the
-`POST /internal/vcr/v2/holder/{subjectID}/vc` API. The `subjectID` is the subject of the data user's
-organization on its Nuts node. The Nuts node only accepts the credential when the following
-conditions are met:
+`POST /internal/vcr/v2/holder/{subjectID}/vc` API. The credential is a JWT, so it is sent as a JSON
+string. The `subjectID` is the subject of the data user's organization on its Nuts node. The Nuts
+node only accepts the credential when the following conditions are met:
 
 - `credentialSubject.id` is a DID of that subject.
 - The signature is valid.
