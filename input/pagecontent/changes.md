@@ -8,6 +8,9 @@ Significant changes:
 - **Credential roles.** The roles of a credential now use the standard terms. "Signing party" is
   now issuer and "trusted party" is now trust anchor. A third role, the authentic source, names the
   register or system the content comes from. The Credential Overview lists it for every credential.
+- **Random audit event id.** The audit event id must be a randomly generated UUID, version 4. Other
+  UUID versions contain a timestamp or a system identifier, which makes the id predictable. The
+  data holder rejects an id that is not a version 4 UUID with `400`.
 
 ### Version: 0.3.0
 

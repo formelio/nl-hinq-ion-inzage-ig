@@ -272,12 +272,16 @@ baggage: audit.event.id=3f2c8a1e-6b4d-4e9a-9c1f-2a7d5e8b0c44
 ```
 
 - Every FHIR request **MUST** carry the `baggage` header with an `audit.event.id`. The data holder
-  rejects a request without it, or with an id that is not a UUID, with `400 Bad Request`.
+  rejects a request without it, or with an id that is not a version 4 UUID, with
+  `400 Bad Request`.
 - One id stands for one action of the healthcare professional, such as opening a patient. All FHIR
   requests of that action carry the same id. These are the data requests, their pages and the
   optional patient search.
-- The id **MUST** be a UUID, as defined in [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562), in
-  its text form. It is the id of the matching event in the data user's own audit log.
+- The id **MUST** be a randomly generated UUID. This is version 4 as defined in
+  [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562), in its text form. Other versions, such as
+  version 1, contain a timestamp or a system identifier. That makes the id predictable, which could
+  help an attacker cover their tracks in the audit logs.
+- The id is the id of the matching event in the data user's own audit log.
 - The data holder records the id with its own audit events of the request.
 
 The token request does not carry the id. The token request goes to the data user's own Nuts node.
