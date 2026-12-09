@@ -1,7 +1,18 @@
-### Version: 0.3.0 (Current)
+### Version: 0.4.0 (Current)
 
 - [Implementation Guide](https://formelio.github.io/nl-hinq-ion-inzage-ig/)
-- [Compare to v0.2.0](https://github.com/formelio/nl-hinq-ion-inzage-ig/compare/v0.2.0...main)
+- [Compare to v0.3.0](https://github.com/formelio/nl-hinq-ion-inzage-ig/compare/v0.3.0...main)
+
+Significant changes:
+
+- **Credential roles.** The roles of a credential now use the standard terms. "Signing party" is
+  now issuer and "trusted party" is now trust anchor. A third role, the authentic source, names the
+  register or system the content comes from. The Credential Overview lists it for every credential.
+
+### Version: 0.3.0
+
+- [Implementation Guide](https://formelio.github.io/nl-hinq-ion-inzage-ig/)
+- [Compare to v0.2.0](https://github.com/formelio/nl-hinq-ion-inzage-ig/compare/v0.2.0...v0.3.0)
 
 Significant changes:
 
@@ -98,7 +109,7 @@ always gericht bevragen, and organization credentials (URA, AGB and Zorgaanbiede
 HINQ.
 
 <!-- Template for future entries:
-### Version: 0.4.0
-- [Compare to v0.3.0](https://github.com/formelio/nl-hinq-ion-inzage-ig/compare/v0.3.0...main)
+### Version: 0.5.0
+- [Compare to v0.4.0](https://github.com/formelio/nl-hinq-ion-inzage-ig/compare/v0.4.0...main)
 - Significant changes:
 -->
