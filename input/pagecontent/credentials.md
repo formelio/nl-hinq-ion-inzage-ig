@@ -18,17 +18,21 @@ The self-attested credentials are created for every access-token request.
 | NutsEmployeeCredential | `NutsEmployeeCredential` | Always |
 | HinqBsnCredential | `HinqBsnCredential` | Always |
 
-Every credential has a signing party and a trusted party. The **signing party** creates the
-credential and signs it with its key. The signature proves that the credential was not changed. The
-**trusted party** acts as the certificate authority of the credential. It vouches for the content,
-the way a certificate authority vouches for the identity in a certificate. The data holder accepts
-the content because it trusts that party.
+Every credential has an issuer, a trust anchor and an authentic source:
 
-| Credential | Signing party | Trusted party | How the data holder knows whom to trust |
-|------------|---------------|---------------|------------------------------------------|
-| URA, AGB and Zorgaanbiedertype Credentials | HINQ | HINQ | The presentation definition requires HINQ's DID as issuer. |
-| X509Credential | The data user, with the key of its UZI server certificate | UZI register | The `did:x509` certificate chain must lead to a CA of the UZI register. |
-| NutsEmployeeCredential and HinqBsnCredential | The data user | The data user | Nobody else vouches for the content. The data holder trusts the data user. |
+- The **issuer** creates the credential and signs it with its key. The signature proves that the
+  credential was not changed.
+- The **trust anchor** vouches for the content, the way a certificate authority vouches for the
+  identity in a certificate. The data holder accepts the content because it trusts this party.
+- The **authentic source** is the register or system the content comes from.
+
+| Credential | Issuer | Trust anchor | Authentic source | How the data holder knows whom to trust |
+|------------|--------|--------------|------------------|------------------------------------------|
+| URA Credential | HINQ | HINQ | ZorgAB | The presentation definition requires HINQ's DID as issuer. |
+| AGB Credential | HINQ | HINQ | Vektis | The presentation definition requires HINQ's DID as issuer. |
+| Zorgaanbiedertype Credential | HINQ | HINQ | The data user's request. HINQ checks that the code exists in the OrganisatieTypeCodelijst. | The presentation definition requires HINQ's DID as issuer. |
+| X509Credential | The data user, with the key of its UZI server certificate | A CA of the UZI register | UZI register | The `did:x509` certificate chain must lead to a CA of the UZI register. |
+| NutsEmployeeCredential and HinqBsnCredential | The data user | The data user | The data user's own system | Nobody else vouches for the content. The data holder trusts the data user. |
 
 ### Credential Specifications
 
@@ -159,9 +163,10 @@ that already has a UZI server certificate can present it instead of the URA and 
 
 The credential differs from the HINQ-issued credentials in the following ways:
 
-- **Signing party.** The organization signs the credential with the private key of its UZI server
+- **Issuer.** The organization signs the credential with the private key of its UZI server
   certificate. The `issuer` of the credential is a `did:x509` DID derived from that certificate. The
-  trusted party is the UZI register. See [Credential Overview](#credential-overview).
+  trust anchor is a CA of the UZI register, and the authentic source is the UZI register. See
+  [Credential Overview](#credential-overview).
 - **Format.** The credential is in JWT format. Its proof is verified with the public key of the
   certificate.
 - **Trust.** The data holder accepts the credential when the certificate chain leads to a CA of the
