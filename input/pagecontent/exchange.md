@@ -84,7 +84,7 @@ verifies, issues and maintains them.
 |------------|---------|------------------|
 | **URA Credential** | The primary organization identifier. | ZorgAB |
 | **AGB Credential** | An extra existence and match check. It confirms that the care provider exists and corresponds to the organization. | Vektis |
-| **Zorgaanbiedertype Credential** | Expresses which type of healthcare organization the data user is. Its technical name is `HinqHealthcareProviderRoleTypeCredential`. The data holder needs it for the consent check. | OrganisatieTypeCodelijst |
+| **Zorgaanbiedertype Credential** | Expresses which type of healthcare organization the data user is. Its technical name is `HealthcareProviderRoleTypeCredential`. The data holder needs it for the consent check. | OrganisatieTypeCodelijst |
 | **X509Credential** | A standard Nuts credential that represents the organization's UZI server certificate. The organization issues it to itself through a `did:x509` DID. It carries the URA from the certificate. HINQ does not issue it. | The UZI certificate chain |
 
 An organization that already has an `X509Credential` **MAY** present it instead of the URA Credential

@@ -15,6 +15,10 @@ Significant changes:
   with `ES256`. The data user's Nuts node no longer needs the HINQ JSON-LD context, so the JSON-LD
   configuration is removed from Integration. The presentation definition accepts `jwt_vc` with
   `ES256` next to `PS256`.
+- **Standard organization type credential.** The Zorgaanbiedertype Credential now has the type
+  `HealthcareProviderRoleTypeCredential` of the Nuts credential catalog, instead of
+  `HinqHealthcareProviderRoleTypeCredential`. Its content is unchanged. HINQ remains the issuer, and
+  revocation stays StatusList2021.
 
 ### Version: 0.3.0
 

@@ -9,7 +9,7 @@ replace both when the URL is known.
 |------|--------|
 | `HinqUraCredential` | `credentialSubject.organization.ura` |
 | `HinqAgbCredential` | `credentialSubject.organization.agb` |
-| `HinqHealthcareProviderRoleTypeCredential` | `credentialSubject.roleCodeNL` |
+| `HealthcareProviderRoleTypeCredential` | `credentialSubject.roleCodeNL` |
 | `HinqBsnCredential` | `credentialSubject.bsn` |
 
 The file follows the structure of the Nuts `NutsUraCredential` context. `organization` maps to
@@ -23,7 +23,7 @@ the meaning of issued credentials. Publish a changed context under a new URL, su
 ## Who Uses It
 
 Only HINQ. Its Nuts node uses the context to issue the `HinqUraCredential`, `HinqAgbCredential` and
-`HinqHealthcareProviderRoleTypeCredential`. The node loads it through
+`HealthcareProviderRoleTypeCredential`. The node loads it through
 `jsonld.contexts.localmapping` or `jsonld.contexts.remoteallowlist`.
 
 The data user's Nuts node does not need it. The HINQ credentials are JWTs, and the self-attested

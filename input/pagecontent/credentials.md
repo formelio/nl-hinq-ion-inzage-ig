@@ -13,7 +13,7 @@ The self-attested credentials are created for every access-token request.
 |------------|------|----------|
 | URA Credential | `HinqUraCredential` | Yes, unless an `X509Credential` is presented |
 | AGB Credential | `HinqAgbCredential` | Yes, unless an `X509Credential` is presented |
-| Zorgaanbiedertype Credential | `HinqHealthcareProviderRoleTypeCredential` | Always |
+| Zorgaanbiedertype Credential | `HealthcareProviderRoleTypeCredential` | Always |
 | X509Credential | `X509Credential` | No. It is an alternative to the URA and AGB Credentials. |
 | NutsEmployeeCredential | `NutsEmployeeCredential` | Always |
 | HinqBsnCredential | `HinqBsnCredential` | Always |
@@ -147,9 +147,14 @@ The Zorgaanbiedertype Credential expresses which type of healthcare organization
 The data holder needs it for the consent check. Filtering the data by organization type is future
 work. It is not defined in this version, so every organization type gets the same dataset.
 
+The credential follows the `HealthcareProviderRoleTypeCredential` of the
+[Nuts credential catalog](https://github.com/nuts-foundation/nl-generic-functions-ig/blob/main/input/pagecontent/credential-catalog.md).
+It has the same type, attribute and code system. The catalog expects a trusted authority as issuer.
+In this pilot, HINQ is that issuer.
+
 | Field | Value |
 |-------|-------|
-| `type` | `HinqHealthcareProviderRoleTypeCredential` |
+| `type` | `HealthcareProviderRoleTypeCredential` |
 | `credentialSubject.roleCodeNL` | A code from the OrganisatieTypeCodelijst |
 | HINQ verifies against | The OrganisatieTypeCodelijst |
 
@@ -161,7 +166,7 @@ ziekenhuis.
 
 ```json
 {
-  "type": ["VerifiableCredential", "HinqHealthcareProviderRoleTypeCredential"],
+  "type": ["VerifiableCredential", "HealthcareProviderRoleTypeCredential"],
   "credentialSubject": {
     "id": "did:web:example.vendor.nl:iam:organization-a",
     "roleCodeNL": "Z3"
@@ -269,9 +274,8 @@ The data user's system self-attests it. Why the token is bound to a patient is d
 
 ### JSON-LD Context
 
-The `HinqUraCredential`, `HinqAgbCredential`, `HinqHealthcareProviderRoleTypeCredential` and
-`HinqBsnCredential` are custom credential types. The standard Nuts JSON-LD context does not define
-them. HINQ publishes a JSON-LD context that defines these types and their fields.
+The `HinqUraCredential`, `HinqAgbCredential`, `HealthcareProviderRoleTypeCredential` and
+`HinqBsnCredential` are not defined in the standard Nuts JSON-LD context. HINQ publishes a JSON-LD context that defines these types and their fields.
 
 The context file is
 [`hinq-credentials-v1.jsonld`](https://github.com/formelio/nl-hinq-ion-inzage-ig/blob/main/jsonld/hinq-credentials-v1.jsonld)

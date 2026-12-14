@@ -215,8 +215,8 @@
           }
         },
         {
-          "id": "id_hinq_healthcare_provider_role_type_credential",
-          "name": "Care organization type from the HINQ-issued HinqHealthcareProviderRoleTypeCredential",
+          "id": "id_healthcare_provider_role_type_credential",
+          "name": "Care organization type from the HINQ-issued HealthcareProviderRoleTypeCredential",
           "purpose": "Determining the organization type for the consent check",
           "group": [
             "required"
@@ -229,7 +229,7 @@
                 ],
                 "filter": {
                   "type": "string",
-                  "const": "HinqHealthcareProviderRoleTypeCredential"
+                  "const": "HealthcareProviderRoleTypeCredential"
                 }
               },
               {

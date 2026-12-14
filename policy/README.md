@@ -33,7 +33,7 @@ The input descriptors are grouped, and two `submission_requirements` combine the
 |-------|-------------------|------|
 | `uzi` | `X509Credential` | Organization identity. Pick one of `uzi` or `hinq_identity`. |
 | `hinq_identity` | `HinqUraCredential`, `HinqAgbCredential` | Organization identity. Pick one of `uzi` or `hinq_identity`. |
-| `required` | `HinqHealthcareProviderRoleTypeCredential`, `NutsEmployeeCredential`, `HinqBsnCredential` | All are always required. |
+| `required` | `HealthcareProviderRoleTypeCredential`, `NutsEmployeeCredential`, `HinqBsnCredential` | All are always required. |
 
 The `uzi` group is listed first in `from_nested`. When the data user's wallet satisfies both groups,
 the Nuts node picks the first one, so the `X509Credential` is presented.
