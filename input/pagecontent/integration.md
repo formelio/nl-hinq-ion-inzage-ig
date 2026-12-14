@@ -152,7 +152,8 @@ Request the credentials from HINQ by e-mail:
   - the organization type, a code from the OrganisatieTypeCodelijst such as `Z3`
   - the DID from [Step 2](#step-2-create-the-organization-subject)
 
-HINQ checks the details and sends back the `HinqUraCredential`, the `HinqAgbCredential` and the
+Your organization is responsible for the correctness of these details. HINQ checks the details and
+sends back the `HinqUraCredential`, the `HinqAgbCredential` and the
 `HealthcareProviderRoleTypeCredential`. Their content is described in
 [Credential Specifications](credentials.html#credential-specifications).
 

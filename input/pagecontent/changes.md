@@ -19,6 +19,10 @@ Significant changes:
   `HealthcareProviderRoleTypeCredential` of the Nuts credential catalog, instead of
   `HinqHealthcareProviderRoleTypeCredential`. Its content is unchanged. HINQ remains the issuer, and
   revocation stays StatusList2021.
+- **Organization type verified at ZorgAB.** HINQ checks the requested Zorgaanbiedertype against the
+  Nictiz code that ZorgAB holds for the organization's URA. ZorgAB takes it from the Vektis
+  zorgsoort. Before, HINQ only checked that the code exists in the OrganisatieTypeCodelijst. The data
+  user's organization remains responsible for the correctness of the details it provides.
 
 ### Version: 0.3.0
 

@@ -28,9 +28,9 @@ Every credential has an issuer, a trust anchor and an authentic source:
 
 | Credential | Issuer | Trust anchor | Authentic source | How the data holder knows whom to trust |
 |------------|--------|--------------|------------------|------------------------------------------|
-| URA Credential | HINQ | HINQ | ZorgAB | The presentation definition requires HINQ's DID as issuer. |
+| URA Credential | HINQ | HINQ | ZorgAB, which takes the URA from the UZI register | The presentation definition requires HINQ's DID as issuer. |
 | AGB Credential | HINQ | HINQ | Vektis | The presentation definition requires HINQ's DID as issuer. |
-| Zorgaanbiedertype Credential | HINQ | HINQ | The data user's request. HINQ checks that the code exists in the OrganisatieTypeCodelijst. | The presentation definition requires HINQ's DID as issuer. |
+| Zorgaanbiedertype Credential | HINQ | HINQ | ZorgAB, which takes the organization type from Vektis | The presentation definition requires HINQ's DID as issuer. |
 | X509Credential | The data user, with the key of its UZI server certificate | A CA of the UZI register | UZI register | The `did:x509` certificate chain must lead to a CA of the UZI register. |
 | NutsEmployeeCredential and HinqBsnCredential | The data user | The data user | The data user's own system | Nobody else vouches for the content. The data holder trusts the data user. |
 
@@ -156,7 +156,7 @@ In this pilot, HINQ is that issuer.
 |-------|-------|
 | `type` | `HealthcareProviderRoleTypeCredential` |
 | `credentialSubject.roleCodeNL` | A code from the OrganisatieTypeCodelijst |
-| HINQ verifies against | The OrganisatieTypeCodelijst |
+| HINQ verifies against | ZorgAB |
 
 The code comes from the OrganisatieTypeCodelijst of the
 [zib Zorgaanbieder](https://zibs.nl/wiki/Zorgaanbieder-v3.6(2024NL)). Its value set OID is
@@ -306,13 +306,20 @@ automated, authoritative issuer exists.
 1. The data user sends HINQ the URA, the AGB code and the organization type of the organization,
    and the **DID** it requests the credentials for. How to send them is described in
    [Obtain the Organization Credentials](integration.html#step-3-obtain-the-organization-credentials).
-2. HINQ checks the URA against ZorgAB, the AGB against Vektis and the Zorgaanbiedertype against the
-   OrganisatieTypeCodelijst.
+2. HINQ checks the URA and the Zorgaanbiedertype against ZorgAB, and the AGB against Vektis. ZorgAB
+   takes the URA from the UZI register and the organization type from the Vektis zorgsoort. HINQ
+   looks up the organization by its URA and compares the requested Zorgaanbiedertype with the Nictiz
+   code that ZorgAB holds. HINQ does not issue the Zorgaanbiedertype Credential when the codes differ,
+   or when ZorgAB holds no Nictiz code for the organization.
 3. HINQ issues the credentials to that DID. Its Nuts node issues each credential as a JWT, with an
    `expirationDate` and with StatusList2021 revocation enabled. This uses the
    `POST /internal/vcr/v2/issuer/vc` API with `format` set to `jwt_vc` and
    `withStatusList2021Revocation` set to `true`.
 4. HINQ delivers the credentials to the data user, for example by e-mail.
+
+The checks of HINQ reduce the risk of incorrect credentials, but they do not shift the
+responsibility. The data user's organization **is responsible** for the correctness of the details
+it provides to HINQ. These are the URA, the AGB code, the organization type and the DID.
 
 #### Loading Credentials into the Nuts Node
 
