@@ -5,6 +5,10 @@
 
 Significant changes:
 
+- **HINQ ION as a gateway.** The guide now states that HINQ ION is a gateway to the source systems
+  of the source healthcare organizations. It does not hold the data itself. It plays the data holder
+  role towards the data user and retrieves the data from the source systems. Every source
+  organization has its own Nuts identity at HINQ ION. The pilot has one source organization.
 - **Credential roles.** The roles of a credential now use the standard terms. "Signing party" is
   now issuer and "trusted party" is now trust anchor. A third role, the authentic source, names the
   register or system the content comes from. The Credential Overview lists it for every credential.

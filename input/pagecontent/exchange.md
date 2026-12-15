@@ -20,6 +20,9 @@ Every exchange in this pilot is gericht bevragen on a patient the data user alre
   "Nuts v6".
 - This specification makes use of FHIR R4 APIs. The data holder's capabilities are described in the
   [CapabilityStatement](CapabilityStatement-HINQIONDataHolder.html).
+- HINQ ION is a gateway to the source systems of the source healthcare organizations. In this
+  guide, "data holder" refers to HINQ ION. The data user only exchanges with HINQ ION, which
+  retrieves the data from the source systems.
 
 #### Exchange Flow
 
@@ -55,7 +58,8 @@ Addressing would discover the FHIR base URL and the authorization server URL of 
 the data holder's endpoints**. The organization configures these endpoints as fixed values. There is
 therefore no discovery step.
 
-There is a single known data holder, HINQ ION, and the number of participants is very small.
+There is a single known data holder, HINQ ION, and the number of participants is very small. The
+data user reaches every source organization through HINQ ION.
 Hosting a discovery service is therefore not worthwhile. It is suboptimal and adds significant
 technical complexity for little benefit at this scale.
 
