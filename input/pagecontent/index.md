@@ -2,10 +2,8 @@
 
 This implementation guide describes the agreements and specifications for making **HINQ ION** data
 available to requesting parties in a generic, reusable way. HINQ ION is a gateway to the source
-systems of healthcare organizations. It does not hold the data itself. At every request, it
-retrieves the data from the source system on behalf of the source healthcare organization and
-returns it to the data user. The data user retrieves the data through HINQ ION in a secure and
-auditable way. The data user is a care provider with a treatment relationship with the patient.
+systems of healthcare organizations. The data user retrieves the data through HINQ ION in a secure
+and auditable way. The data user is a care provider with a treatment relationship with the patient.
 
 In this pilot stage, the source system is **Medicom**, a huisartsinformatiesysteem, and the data
 users are the **Rivo-Noord** region viewers. The data is huisarts data. See [Dataset](dataset.html). The longer-term ambition is for this guide to serve as a generic specification for
@@ -44,7 +42,8 @@ this pilot deviates from Zorginzage, the deviation is stated explicitly. The dev
   [Exchange Pattern](exchange.html#exchange-pattern-gericht-bevragen).
 - **HINQ-issued organization credentials.** HINQ issues the URA, AGB and Zorgaanbiedertype
   credentials. An `X509Credential` from a UZI server certificate is accepted as an alternative to
-  the URA credential. See [Healthcare Organization](exchange.html#healthcare-organization).
+  the URA credential. See [Healthcare Organization](exchange.html#healthcare-organization) and
+  [Issuance & Lifecycle](issuance.html).
 - **Patient-bound access tokens.** In Zorginzage, an access token is bound to one organization. In
   this specification, each token is also bound to one patient through the `HinqBsnCredential`. See
   [HinqBsnCredential](exchange.html#hinqbsncredential).
@@ -68,23 +67,13 @@ this pilot deviates from Zorginzage, the deviation is stated explicitly. The dev
 - **Mutual TLS.** The FHIR requests use mutual TLS with PKIoverheid certificates. See
   [Network Security](exchange.html#network-security).
 
-### HINQ as Credential Issuer
-
-To keep onboarding short in this pilot, HINQ acts as the issuer of the URA, AGB and Zorgaanbiedertype
-credentials. They authenticate the data user's organization and provide the details for the consent
-check. This avoids blocking on slower-moving national identity infrastructure. An organization with
-a UZI server certificate can use an `X509Credential` instead of the URA credential. See
-[Healthcare Organization](exchange.html#healthcare-organization) for the credential set, and
-[Issuance & Lifecycle](issuance.html) for how HINQ issues them.
-
 ### Participating Parties and Roles
 
 The use case has two roles:
 
 - **Data holder.** Vastleggen / beschikbaarstellen, which means record and make available. After
   authentication and authorization, HINQ ION makes the data of the source systems available to a
-  data user. HINQ ION plays this role as a gateway. It does not hold the data itself, but retrieves
-  it from the source systems.
+  data user.
 - **Data user.** Raadplegen / tonen, which means consult and display. The data user requests the
   data from HINQ ION and displays it to the healthcare professional. In this pilot, the data user is
   a Rivo-Noord viewer.
@@ -92,7 +81,8 @@ The use case has two roles:
 There is no mandatory reciprocity. A participant does not have to implement both roles.
 
 Behind HINQ ION are the **source healthcare organizations**. Their source systems hold the data.
-Every source organization has its own Nuts identity at HINQ ION. In this pilot, there is one source
+HINQ ION does not hold the data itself. At every request, it retrieves the data from the source
+system on behalf of the source organization. Every source organization has its own Nuts identity at HINQ ION. In this pilot, there is one source
 organization, which uses Medicom, so there is one Nuts identity. The data user only exchanges with
 HINQ ION, and HINQ ION handles the authorization towards the source systems.
 

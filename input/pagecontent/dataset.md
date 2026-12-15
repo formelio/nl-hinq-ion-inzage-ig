@@ -39,9 +39,7 @@ source profiles start with `http://nictiz.nl/fhir/StructureDefinition/`.
 
 ### Requests
 
-Every request below follows the rules of [Transactions](transactions.html). The requests do not
-identify the patient. The data holder returns only the data of the patient the access token is
-bound to.
+Every request below follows the rules of [Transactions](transactions.html).
 
 The requests are generic. They select data by resource type. Because the R4 resources
 are converted, a data user **MUST NOT** rely on `_profile` or `meta.profile` to select or recognize
@@ -67,8 +65,8 @@ referenced resources are returned by the searches on this page or by their `_inc
 
 #### Patient
 
-The patient search is optional. It returns the patient. With `_include=Patient:general-practitioner`, it also
-returns the huisarts and the huisartsenpraktijk that `Patient.generalPractitioner` references:
+With `_include=Patient:general-practitioner`, the [patient search](transactions.html#patient-search)
+also returns the huisarts and the huisartsenpraktijk that `Patient.generalPractitioner` references:
 
 ```http
 POST {fhir_base}/Patient/_search HTTP/1.1

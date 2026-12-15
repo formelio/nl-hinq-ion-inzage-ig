@@ -14,14 +14,16 @@ The data user presents all credentials in a single Verifiable Presentation when 
 access token. The organization credentials are held in the data user's wallet. The self-attested
 credentials are created for every access-token request.
 
-| Credential | Type | Required |
-|------------|------|----------|
-| URA Credential | `HinqUraCredential` | Yes, unless an `X509Credential` is presented |
-| AGB Credential | `HinqAgbCredential` | Always |
-| Zorgaanbiedertype Credential | `HealthcareProviderRoleTypeCredential` | Always |
-| X509Credential | `X509Credential` | No. It is an alternative to the URA Credential. |
-| NutsEmployeeCredential | `NutsEmployeeCredential` | Always |
-| HinqBsnCredential | `HinqBsnCredential` | Always |
+| Credential | Type |
+|------------|------|
+| URA Credential | `HinqUraCredential` |
+| AGB Credential | `HinqAgbCredential` |
+| Zorgaanbiedertype Credential | `HealthcareProviderRoleTypeCredential` |
+| X509Credential | `X509Credential` |
+| NutsEmployeeCredential | `NutsEmployeeCredential` |
+| HinqBsnCredential | `HinqBsnCredential` |
+
+Which credentials are required is described in [Token Request](exchange.html#token-request).
 
 Every credential has an issuer, a trust anchor and an authentic source:
 
@@ -202,9 +204,6 @@ The credential differs from the HINQ-issued credentials in the following ways:
   missing or all zeros. The data holder never uses an AGB from the `X509Credential`. The AGB always
   comes from the AGB Credential.
 - **Validity.** The credential cannot be valid longer than the certificate.
-- **Precedence.** A data user can hold both an `X509Credential` and the URA Credential. In that
-  case, the `X509Credential` is presented, and the data holder uses the URA from the
-  `X509Credential`.
 
 The following example shows the `credentialSubject` of the decoded JWT:
 
@@ -236,9 +235,9 @@ protects them. An example request is shown in
 
 #### NutsEmployeeCredential
 
-The `NutsEmployeeCredential` identifies the healthcare professional who makes the request. The data
-user's system fills its fields from the professional's authenticated user session. Why the
-credential is needed is described in [Healthcare Professional](exchange.html#healthcare-professional).
+The `NutsEmployeeCredential` identifies the healthcare professional who makes the request. Why the
+credential is needed and how the data user fills it is described in
+[Healthcare Professional](exchange.html#healthcare-professional).
 
 | Field | Value |
 |-------|-------|
@@ -260,11 +259,9 @@ credential is needed is described in [Healthcare Professional](exchange.html#hea
 
 #### HinqBsnCredential
 
-The `HinqBsnCredential` binds the access token to one patient. The data user requests a separate
-access token for every patient. The name comes from the
-[HINQ JSON-LD context](#json-ld-context) that defines the credential type. HINQ does not issue it.
-The data user's system self-attests it. Why the token is bound to a patient is described in
-[HinqBsnCredential](exchange.html#hinqbsncredential).
+The `HinqBsnCredential` binds the access token to one patient. The name comes from the
+[HINQ JSON-LD context](#json-ld-context) that defines the credential type. Why the token is bound to
+a patient is described in [HinqBsnCredential](exchange.html#hinqbsncredential).
 
 | Field | Value |
 |-------|-------|

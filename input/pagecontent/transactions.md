@@ -36,11 +36,9 @@ The interaction has three steps:
 2. **[Access Token Request](#access-token-request).** The data user requests an access token for one
    patient. The data user knows the data holder's endpoints up front. See
    [Addressing](exchange.html#addressing).
-3. **[Data Request](#data-request).** The data user requests the patient's data. The data holder
-   returns only the data of the patient the access token is bound to.
+3. **[Data Request](#data-request).** The data user requests the patient's data.
 
-The [Patient Search](#patient-search) is optional. The data user only needs it to retrieve the
-`Patient` resource, with the huisarts and the huisartsenpraktijk.
+The [Patient Search](#patient-search) is optional.
 
 The access token is a DPoP token. Before every FHIR request, the data user creates a
 [DPoP Proof](#dpop-proof). At every FHIR request, the PDP checks the token through
@@ -237,7 +235,8 @@ the uniqueness of the proof. When the proof is invalid, the response has `"valid
 ### Patient Search
 
 The patient search is optional. The data user searches for the patient by BSN to retrieve the
-`Patient` resource. The data requests do not need the result.
+`Patient` resource, with the huisarts and the huisartsenpraktijk. The data requests do not need the
+result.
 
 **Rules**
 
@@ -246,8 +245,7 @@ The patient search is optional. The data user searches for the patient by BSN to
 - The search **MUST** use POST. GET-based search is not allowed.
 - The BSN in the search **MUST** be the BSN the access token is bound to. The data holder searches
   by the BSN in the access token. A search for another BSN returns `200 OK` with an empty Bundle.
-- The request **MUST** carry the `baggage` header with an `audit.event.id`. See
-  [Audit Event Id](exchange.html#audit-event-id).
+- The request carries an [audit event id](exchange.html#audit-event-id).
 
 **Request**
 
@@ -299,8 +297,8 @@ the huisartsenpraktijk. See [Patient](dataset.html#patient) in the Dataset.
 
 ### Data Request
 
-The data user requests the patient's data. The data holder takes the patient from the access token
-and returns only the data of that patient. The data user reuses the access token for all requests
+The data user requests the patient's data. The access rules are described in
+[Data Request](exchange.html#data-request). The data user reuses the access token for all requests
 for this patient. It creates a new DPoP proof for every request.
 
 **Rules**
@@ -309,8 +307,7 @@ for this patient. It creates a new DPoP proof for every request.
   patient's logical id from the patient search. The data holder retrieves the data by the BSN in the
   access token. When the id does not belong to that patient, the response is `200 OK` with an empty
   Bundle.
-- Every request **MUST** carry the `baggage` header. All requests of one action carry the same
-  `audit.event.id`. See [Audit Event Id](exchange.html#audit-event-id).
+- Every request carries an [audit event id](exchange.html#audit-event-id).
 - Only searches are allowed. Read requests on a single resource, such as
   `GET {fhir_base}/Observation/{id}`, are not supported.
 - Only the resource types, search parameters and includes in the
@@ -397,7 +394,6 @@ relation type `next`:
 - The data user **MUST** follow a `next` link to get all results. It **MUST** use the URL unchanged.
 - The data user **MUST** create a new DPoP proof for each page. The `htu` is the URL of the `next`
   link without query parameters.
-- Each page request carries the same `audit.event.id` as the first request.
 - The paging parameters in a `next` link are set by the data holder. They are allowed, although the
   CapabilityStatement does not list them. A data user **MUST NOT** add them itself.
 - When the access token expires while paging, the data user requests a new token and continues with

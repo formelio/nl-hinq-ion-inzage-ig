@@ -101,9 +101,6 @@ Nuts node checks it against the standard trust store of its operating system, an
 certificate is not in that trust store. HINQ's Nuts endpoint also uses a publicly trusted
 certificate, so your Nuts node needs no extra root certificates.
 
-The traffic between your Nuts node and HINQ's Nuts node does not need mTLS. Only the FHIR requests
-do. See [Step 5](#step-5-configure-mtls-for-fhir-requests).
-
 Restart the node and check that it is healthy:
 
 ```bash
@@ -200,8 +197,8 @@ Check the content of the wallet:
 curl http://internal-nuts-base/internal/vcr/v2/holder/organization-a/vc
 ```
 
-The wallet **MUST** hold either the URA credential or an `X509Credential`, and always the AGB and
-Zorgaanbiedertype credentials.
+The wallet **MUST** hold the organization credentials listed in
+[Required Credentials](exchange.html#required-credentials).
 
 **Renewal.** HINQ re-issues the credentials every year. Load the new credentials, then delete the old
 ones. When the wallet holds two matching credentials of the same type, the Nuts node presents the
@@ -299,8 +296,8 @@ The first argument is the HTTP method. The second is the URL without query param
 
 #### Search for the Patient
 
-Every FHIR request carries an audit event id. All requests of this test belong to one action, so
-they use the same id. See [Audit Event Id](exchange.html#audit-event-id).
+All requests of this test belong to one action, so they share one
+[audit event id](exchange.html#audit-event-id).
 
 ```bash
 AUDIT_ID=$(uuidgen)
