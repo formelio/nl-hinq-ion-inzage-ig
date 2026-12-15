@@ -84,16 +84,21 @@ The requesting organization presents the following credentials. HINQ issues the 
 Zorgaanbiedertype credentials. [Credentials](credentials.html) specifies their content.
 [Issuance & Lifecycle](issuance.html) describes how HINQ verifies, issues and maintains them.
 
-| Credential | Purpose | Verified against |
-|------------|---------|------------------|
-| **URA Credential** | The primary organization identifier. | ZorgAB |
-| **AGB Credential** | An extra existence and match check. It confirms that the care provider exists and corresponds to the organization. | Vektis |
-| **Zorgaanbiedertype Credential** | Expresses which type of healthcare organization the data user is. Its technical name is `HealthcareProviderRoleTypeCredential`. The data holder needs it for the consent check. | ZorgAB |
-| **X509Credential** | A standard Nuts credential that represents the organization's UZI server certificate. The organization issues it to itself through a `did:x509` DID. It carries the URA from the certificate. HINQ does not issue it. | The UZI certificate chain |
+| Credential | Purpose | Checked against |
+|------------|---------|-----------------|
+| **URA Credential** | The primary organization identifier. | The UZI register, by HINQ at issuance |
+| **AGB Credential** | Identifies the requesting organization towards the source systems. | Vektis, by HINQ at issuance. HINQ checks that the AGB belongs to the URA. |
+| **Zorgaanbiedertype Credential** | Expresses which type of healthcare organization the data user is. Its technical name is `HealthcareProviderRoleTypeCredential`. The data holder needs it for the consent check. | Vektis, by HINQ at issuance |
+| **X509Credential** | A standard Nuts credential that represents the organization's UZI server certificate. The organization issues it to itself through a `did:x509` DID. It carries the URA from the certificate. HINQ does not issue it. | The UZI certificate chain, by the data holder at every token request |
 
-An organization that already has an `X509Credential` **MAY** present it instead of the URA Credential
-and the AGB Credential. The Zorgaanbiedertype Credential is always required. Filtering the data by
-organization type is future work and is not defined in this version.
+HINQ checks the content of the URA, AGB and Zorgaanbiedertype Credentials once, before it issues
+them. See [Checks](issuance.html#checks). At the token request, the data holder checks that these
+credentials are issued by HINQ, are not expired and are not revoked. It does not check their content
+against a register again.
+
+An organization that already has an `X509Credential` **MAY** present it instead of the URA
+Credential. The AGB Credential and the Zorgaanbiedertype Credential are always required. Filtering
+the data by organization type is future work and is not defined in this version.
 
 HINQ acts as issuer for these credentials in this pilot. The reasons, and how an organization
 obtains the credentials, are described in [Issuance & Lifecycle](issuance.html).
@@ -152,8 +157,9 @@ holder's authorization server publishes this presentation definition. The data u
 fetches it and builds a Verifiable Presentation that satisfies it. Only then is a token issued. The
 presentation definition requires:
 
-- The organization identity, from either an `X509Credential` or the URA Credential and the AGB
-  Credential. If the data user holds both, its Nuts node presents the `X509Credential`.
+- The organization's URA, from either an `X509Credential` or the URA Credential. If the data user
+  holds both, its Nuts node presents the `X509Credential`.
+- The AGB Credential.
 - The Zorgaanbiedertype Credential.
 - The `NutsEmployeeCredential`.
 - The `HinqBsnCredential`.
@@ -165,9 +171,8 @@ repository. The data holder loads it into its Nuts node.
 ##### Organization Credentials
 
 The data user must present the [required credentials](#required-credentials). Their fields are
-described in [Credentials & Issuance](credentials.html#credential-specifications). When the PDP
-introspects the token, it gets the URA and the Zorgaanbiedertype back. With the HINQ-issued
-credentials, it also gets the AGB. The PDP uses the URA
+described in [Credentials](credentials.html#credential-specifications). When the PDP introspects
+the token, it gets the URA, the AGB and the Zorgaanbiedertype back. The PDP uses the URA
 and the Zorgaanbiedertype for the consent check. See [Consent](#consent).
 
 ##### NutsEmployeeCredential

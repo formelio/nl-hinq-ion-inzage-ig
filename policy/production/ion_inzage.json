@@ -25,7 +25,7 @@
       "submission_requirements": [
         {
           "name": "Organization identity",
-          "purpose": "The organization proves its URA either with an X509Credential or with the HINQ-issued URA and AGB credentials",
+          "purpose": "The organization proves its URA either with an X509Credential or with the HINQ-issued URA credential",
           "rule": "pick",
           "count": 1,
           "from_nested": [
@@ -35,15 +35,15 @@
               "from": "uzi"
             },
             {
-              "name": "HINQ-issued identity credentials",
+              "name": "HINQ-issued URA credential",
               "rule": "all",
-              "from": "hinq_identity"
+              "from": "hinq_ura"
             }
           ]
         },
         {
           "name": "Always required",
-          "purpose": "The organization type, the healthcare professional and the patient",
+          "purpose": "The organization's AGB and type, the healthcare professional and the patient",
           "rule": "all",
           "from": "required"
         }
@@ -127,7 +127,7 @@
           "name": "Care organization URA from the HINQ-issued HinqUraCredential",
           "purpose": "Finding a care organization for authorizing access to HINQ ION data",
           "group": [
-            "hinq_identity"
+            "hinq_ura"
           ],
           "constraints": {
             "fields": [
@@ -176,9 +176,9 @@
         {
           "id": "id_hinq_agb_credential",
           "name": "Care organization AGB from the HINQ-issued HinqAgbCredential",
-          "purpose": "Confirming that the care organization exists",
+          "purpose": "Identifying the care organization by its AGB code",
           "group": [
-            "hinq_identity"
+            "required"
           ],
           "constraints": {
             "fields": [

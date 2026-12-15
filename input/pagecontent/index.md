@@ -43,8 +43,8 @@ this pilot deviates from Zorginzage, the deviation is stated explicitly. The dev
 - **Only gericht bevragen.** There is a single known data holder. See
   [Exchange Pattern](exchange.html#exchange-pattern-gericht-bevragen).
 - **HINQ-issued organization credentials.** HINQ issues the URA, AGB and Zorgaanbiedertype
-  credentials. An `X509Credential` from a UZI server certificate is accepted as an alternative. See
-  [Healthcare Organization](exchange.html#healthcare-organization).
+  credentials. An `X509Credential` from a UZI server certificate is accepted as an alternative to
+  the URA credential. See [Healthcare Organization](exchange.html#healthcare-organization).
 - **Patient-bound access tokens.** In Zorginzage, an access token is bound to one organization. In
   this specification, each token is also bound to one patient through the `HinqBsnCredential`. See
   [HinqBsnCredential](exchange.html#hinqbsncredential).
@@ -73,7 +73,7 @@ this pilot deviates from Zorginzage, the deviation is stated explicitly. The dev
 To keep onboarding short in this pilot, HINQ acts as the issuer of the URA, AGB and Zorgaanbiedertype
 credentials. They authenticate the data user's organization and provide the details for the consent
 check. This avoids blocking on slower-moving national identity infrastructure. An organization with
-a UZI server certificate can use an `X509Credential` instead of the URA and AGB credentials. See
+a UZI server certificate can use an `X509Credential` instead of the URA credential. See
 [Healthcare Organization](exchange.html#healthcare-organization) for the credential set, and
 [Issuance & Lifecycle](issuance.html) for how HINQ issues them.
 

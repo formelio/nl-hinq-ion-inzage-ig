@@ -34,6 +34,12 @@ Significant changes:
   Nictiz code that ZorgAB holds for the organization's URA. ZorgAB takes it from the Vektis
   zorgsoort. Before, HINQ only checked that the code exists in the OrganisatieTypeCodelijst. The data
   user's organization remains responsible for the correctness of the details it provides.
+- **AGB always from the AGB Credential.** The AGB Credential is now always required, also with an
+  `X509Credential`. A UZI server certificate does not reliably contain the AGB, because it can be
+  missing or all zeros. The `X509Credential` is therefore only an alternative to the URA Credential.
+  HINQ checks the AGB at issuance against ZorgAB, looked up by the URA, so the AGB is tied to the
+  URA. Before, HINQ checked the AGB against Vektis. The presentation definition in both policy files
+  is changed to match.
 
 ### Version: 0.3.0
 

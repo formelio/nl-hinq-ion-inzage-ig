@@ -36,8 +36,7 @@ environment are not valid in the other.
   hierarchy. It is used for mTLS on the FHIR requests.
 - An application that authenticates healthcare professionals in its own user session.
 - `curl`, `jq` and `uuidgen`, to run the test requests in [Step 6](#step-6-test-the-connection).
-- Optional: a UZI server certificate, to use an `X509Credential` instead of the URA and AGB
-  credentials.
+- Optional: a UZI server certificate, to use an `X509Credential` instead of the URA credential.
 
 ### Connection Details
 
@@ -158,8 +157,8 @@ described in [Issuance & Lifecycle](issuance.html#checks), and sends back the `H
 [Credential Specifications](credentials.html#credential-specifications).
 
 **With a UZI server certificate.** You can create an `X509Credential` instead of requesting the URA
-and AGB credentials. Mention this in the e-mail. HINQ then only issues the
-`HealthcareProviderRoleTypeCredential`, which is always required.
+credential. Mention this in the e-mail, and still send the URA. HINQ then issues the
+`HinqAgbCredential` and the `HealthcareProviderRoleTypeCredential`, which are always required.
 
 Create the `X509Credential` with the
 [go-didx509-toolkit](https://github.com/nuts-foundation/go-didx509-toolkit):
@@ -201,8 +200,8 @@ Check the content of the wallet:
 curl http://internal-nuts-base/internal/vcr/v2/holder/organization-a/vc
 ```
 
-The wallet **MUST** hold either the URA and AGB credentials or an `X509Credential`, and always the
-Zorgaanbiedertype credential.
+The wallet **MUST** hold either the URA credential or an `X509Credential`, and always the AGB and
+Zorgaanbiedertype credentials.
 
 **Renewal.** HINQ re-issues the credentials every year. Load the new credentials, then delete the old
 ones. When the wallet holds two matching credentials of the same type, the Nuts node presents the

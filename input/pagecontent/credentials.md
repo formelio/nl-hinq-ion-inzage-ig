@@ -17,9 +17,9 @@ credentials are created for every access-token request.
 | Credential | Type | Required |
 |------------|------|----------|
 | URA Credential | `HinqUraCredential` | Yes, unless an `X509Credential` is presented |
-| AGB Credential | `HinqAgbCredential` | Yes, unless an `X509Credential` is presented |
+| AGB Credential | `HinqAgbCredential` | Always |
 | Zorgaanbiedertype Credential | `HealthcareProviderRoleTypeCredential` | Always |
-| X509Credential | `X509Credential` | No. It is an alternative to the URA and AGB Credentials. |
+| X509Credential | `X509Credential` | No. It is an alternative to the URA Credential. |
 | NutsEmployeeCredential | `NutsEmployeeCredential` | Always |
 | HinqBsnCredential | `HinqBsnCredential` | Always |
 
@@ -33,9 +33,9 @@ Every credential has an issuer, a trust anchor and an authentic source:
 
 | Credential | Issuer | Trust anchor | Authentic source | How the data holder knows whom to trust |
 |------------|--------|--------------|------------------|------------------------------------------|
-| URA Credential | HINQ | HINQ | ZorgAB, which takes the URA from the UZI register | The presentation definition requires HINQ's DID as issuer. |
+| URA Credential | HINQ | HINQ | UZI register | The presentation definition requires HINQ's DID as issuer. |
 | AGB Credential | HINQ | HINQ | Vektis | The presentation definition requires HINQ's DID as issuer. |
-| Zorgaanbiedertype Credential | HINQ | HINQ | ZorgAB, which takes the organization type from Vektis | The presentation definition requires HINQ's DID as issuer. |
+| Zorgaanbiedertype Credential | HINQ | HINQ | Vektis | The presentation definition requires HINQ's DID as issuer. |
 | X509Credential | The data user, with the key of its UZI server certificate | A CA of the UZI register | UZI register | The `did:x509` certificate chain must lead to a CA of the UZI register. |
 | NutsEmployeeCredential and HinqBsnCredential | The data user | The data user | The data user's own system | Nobody else vouches for the content. The data holder trusts the data user. |
 
@@ -127,8 +127,8 @@ See the complete example in [Credential Specifications](#credential-specificatio
 
 #### AGB Credential
 
-The AGB Credential carries the AGB code of the data user's organization. It is an extra existence
-and match check. It confirms that the care provider exists and corresponds to the organization.
+The AGB Credential carries the AGB code of the data user's organization. The data holder uses it
+to identify the requesting organization towards the source systems.
 
 | Field | Value |
 |-------|-------|
@@ -184,7 +184,7 @@ ziekenhuis.
 The `X509Credential` is a standard Nuts credential. It is specified in
 [RFC023](https://nuts-foundation.gitbook.io/drafts/rfc/rfc023-x509credential). It represents the
 organization's UZI server certificate as a Verifiable Credential. HINQ does not issue it. A data user
-that already has a UZI server certificate can present it instead of the URA and AGB Credentials.
+that already has a UZI server certificate can present it instead of the URA Credential.
 
 The credential differs from the HINQ-issued credentials in the following ways:
 
@@ -198,9 +198,12 @@ The credential differs from the HINQ-issued credentials in the following ways:
   UZI register. The certificate chain is checked for revocation.
 - **Content.** The `credentialSubject` only contains attributes of the certificate. The URA is taken
   from the `otherName` field of the certificate's subject alternative name.
+- **No AGB.** The `otherName` field has a place for an AGB code, but it is optional. It can be
+  missing or all zeros. The data holder never uses an AGB from the `X509Credential`. The AGB always
+  comes from the AGB Credential.
 - **Validity.** The credential cannot be valid longer than the certificate.
-- **Precedence.** A data user can hold both an `X509Credential` and the URA and AGB Credentials. In
-  that case, the `X509Credential` is presented, and the data holder uses the URA from the
+- **Precedence.** A data user can hold both an `X509Credential` and the URA Credential. In that
+  case, the `X509Credential` is presented, and the data holder uses the URA from the
   `X509Credential`.
 
 The following example shows the `credentialSubject` of the decoded JWT:

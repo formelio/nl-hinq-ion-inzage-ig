@@ -33,16 +33,21 @@ automated, authoritative issuer exists.
 
 ### Checks
 
-HINQ checks every detail against its authentic source before it issues a credential:
+HINQ checks every detail against its authentic source before it issues a credential. It looks up
+the organization by its URA in ZorgAB, which holds the data of the UZI register and Vektis per
+organization.
 
-| Credential | HINQ checks against | Check |
-|------------|---------------------|-------|
-| URA Credential | ZorgAB | The organization exists in ZorgAB under this URA. ZorgAB takes the URA from the UZI register. |
-| AGB Credential | Vektis | The AGB code exists and belongs to the organization. |
-| Zorgaanbiedertype Credential | ZorgAB | HINQ looks up the organization by its URA and compares the requested Zorgaanbiedertype with the Nictiz code that ZorgAB holds. ZorgAB takes the organization type from the Vektis zorgsoort. |
+| Credential | Authentic source | Check |
+|------------|------------------|-------|
+| URA Credential | UZI register | The organization exists under this URA. |
+| AGB Credential | Vektis | The requested AGB is the AGB code of the organization with this URA. This ties the AGB to the URA. |
+| Zorgaanbiedertype Credential | Vektis | The requested Zorgaanbiedertype is the organization type that Vektis derives from the zorgsoort. |
 
-HINQ does not issue the Zorgaanbiedertype Credential when the codes differ, or when ZorgAB holds no
-Nictiz code for the organization.
+HINQ does not issue the AGB Credential or the Zorgaanbiedertype Credential when the value differs,
+or when no value is known for the organization.
+
+An organization that uses an `X509Credential` still sends its URA. HINQ needs the URA for the
+lookup.
 
 ### Responsibility
 

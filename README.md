@@ -35,7 +35,8 @@ The key deviations from Zorginzage are:
 - **Addressing is out of scope.** The data user knows the data holder's endpoints up front.
 - **Only gericht bevragen.** There is a single known data holder.
 - **HINQ-issued organization credentials.** HINQ issues the URA, AGB and Zorgaanbiedertype
-  credentials. An `X509Credential` from a UZI server certificate is accepted as an alternative.
+  credentials. An `X509Credential` from a UZI server certificate is accepted as an alternative to
+  the URA credential.
 - **Patient-bound access tokens.** Each access token is bound to one patient through the
   self-attested `HinqBsnCredential`.
 
