@@ -81,8 +81,8 @@ processes.
 ##### Required Credentials
 
 The requesting organization presents the following credentials. HINQ issues the URA, AGB and
-Zorgaanbiedertype credentials. [Credentials & Issuance](credentials.html) describes how HINQ
-verifies, issues and maintains them.
+Zorgaanbiedertype credentials. [Credentials](credentials.html) specifies their content.
+[Issuance & Lifecycle](issuance.html) describes how HINQ verifies, issues and maintains them.
 
 | Credential | Purpose | Verified against |
 |------------|---------|------------------|
@@ -95,18 +95,8 @@ An organization that already has an `X509Credential` **MAY** present it instead 
 and the AGB Credential. The Zorgaanbiedertype Credential is always required. Filtering the data by
 organization type is future work and is not defined in this version.
 
-##### Why HINQ Acts as Issuer
-
-There is no authoritative national issuer for these credentials today. The URA can be derived from a
-UZI server certificate, but every vendor then has to obtain and manage its own certificate. For the
-Zorgaanbiedertype, there is no issuer at all. HINQ therefore performs the checks and issues the
-credentials for the pilot. As a non-profit care cooperation, it already performs these checks for
-several hundred organizations across various care sectors. The role is handed over once an
-authoritative alternative exists. Each credential is kept separate, so the switch can be made per
-credential.
-
-[Credentials & Issuance](credentials.html) describes how an organization obtains the credentials and
-how validity, renewal and revocation work.
+HINQ acts as issuer for these credentials in this pilot. The reasons, and how an organization
+obtains the credentials, are described in [Issuance & Lifecycle](issuance.html).
 
 #### Healthcare Professional
 
@@ -129,22 +119,19 @@ obligations. The fields are listed in
 [NutsEmployeeCredential](credentials.html#nutsemployeecredential). The approach works today. It does
 not depend on national initiatives such as Dezi, which are not yet in place.
 
-##### Implementation
+##### No Interactive Challenge
 
-**No interactive challenge.** The credential is built from the data user's own authenticated session.
+The credential is built from the data user's own authenticated session.
 There is explicitly no HTML challenge or pop-up. This differs from the previous Nuts v5 employee
 identity means, described in
 [RFC019](https://nuts-foundation.gitbook.io/drafts/rfc/rfc019-employee-identity-means). That approach
 hosted a web page for the professional to confirm their details. Under the self-attested model, the
 data user is trusted to have authenticated the professional and checked the supplied fields.
 
-The data user passes the credential directly in the `request-service-access-token` call. See
+The data user includes the credential in the access-token request. See
 [Self-Attested Credentials](credentials.html#self-attested-credentials). The application therefore
-does **not** need to render an HTML page from its Nuts node to obtain the token. The exact
-request/response shape and API details are in the Nuts node
-[auth v2 API documentation](https://nuts-node.readthedocs.io/en/stable/pages/integrating/api.html)
-and on the [Requesting Access](https://wiki.nuts.nl/books/implementing-a-nuts-use-case/page/requesting-access-outbound)
-wiki page.
+does **not** need to show the professional an HTML page to obtain the token. How to do this with a
+Nuts node is described in [Request an Access Token](integration.html#request-an-access-token).
 
 ### Access Control
 

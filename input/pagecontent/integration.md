@@ -1,6 +1,6 @@
 This page lists the steps a data user follows to connect to HINQ ION for the `ion_inzage` use
 case. After the last step, the data user retrieves data for a test patient. Why each step is needed
-is described in [Exchange Architecture](exchange.html) and [Credentials & Issuance](credentials.html).
+is described in [Exchange Architecture](exchange.html) and [Credentials](credentials.html).
 The requests themselves are explained in [Transactions](transactions.html).
 
 ### Overview
@@ -152,8 +152,8 @@ Request the credentials from HINQ by e-mail:
   - the organization type, a code from the OrganisatieTypeCodelijst such as `Z3`
   - the DID from [Step 2](#step-2-create-the-organization-subject)
 
-Your organization is responsible for the correctness of these details. HINQ checks the details and
-sends back the `HinqUraCredential`, the `HinqAgbCredential` and the
+Your organization is responsible for the correctness of these details. HINQ checks the details, as
+described in [Issuance & Lifecycle](issuance.html#checks), and sends back the `HinqUraCredential`, the `HinqAgbCredential` and the
 `HealthcareProviderRoleTypeCredential`. Their content is described in
 [Credential Specifications](credentials.html#credential-specifications).
 
@@ -240,7 +240,9 @@ without consent last.
 #### Request an Access Token
 
 Request an access token for the test patient with consent. Fill in the `NutsEmployeeCredential` with
-a test user of your application.
+a test user of your application. Pass the self-attested credentials in the `credentials` field. Your
+Nuts node adds them to the Verifiable Presentation, next to the organization credentials from the
+wallet.
 
 ```bash
 RESPONSE=$(curl -s -X POST \

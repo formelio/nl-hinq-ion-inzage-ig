@@ -1,13 +1,18 @@
-This page contains the technical specification of the credentials of this use case. It covers the
-credential types, their fields, how HINQ issues the organization credentials and how they are kept up to date.
-Where the credentials are used is described in
-[Identification and Authentication](exchange.html#identification-and-authentication).
+This page contains the specification of the credentials of this use case: their types, fields,
+meaning and format.
+
+- How HINQ issues the organization credentials and keeps them up to date is described in
+  [Issuance & Lifecycle](issuance.html).
+- How a data user loads the credentials and presents them with its Nuts node is described in
+  [Integration](integration.html).
+- Where the credentials are used is described in
+  [Identification and Authentication](exchange.html#identification-and-authentication).
 
 ### Credential Overview
 
 The data user presents all credentials in a single Verifiable Presentation when it requests an
-access token. The organization credentials are stored in the wallet of the data user's Nuts node.
-The self-attested credentials are created for every access-token request.
+access token. The organization credentials are held in the data user's wallet. The self-attested
+credentials are created for every access-token request.
 
 | Credential | Type | Required |
 |------------|------|----------|
@@ -45,9 +50,12 @@ The URA, AGB and Zorgaanbiedertype Credentials share the following specification
    `ES256`, the algorithm of the EC P-256 key of HINQ's DID.
 3. **Credential types.** The credential types are custom types. They are defined in a JSON-LD
    context. Its URL is not determined yet. The examples use the placeholder
-   `https://example.hinq.nl/credentials/v1`. Only HINQ needs the context. See
-   [JSON-LD Context](#json-ld-context).
-4. **Structure.** The credentials differ only in `type` and `credentialSubject`. The following
+   `https://example.hinq.nl/credentials/v1`. See [JSON-LD Context](#json-ld-context).
+4. **Revocation status.** Every credential has a `credentialStatus` of type `StatusList2021Entry`,
+   with `statusPurpose` set to `revocation`. It points to a status list that HINQ publishes. A
+   verifier checks it.
+5. **Validity.** The `exp` claim is at most one year after the `iat` claim.
+6. **Structure.** The credentials differ only in `type` and `credentialSubject`. The following
    example shows the decoded header and payload of a complete URA Credential.
 
 Header:
@@ -106,7 +114,6 @@ organization identifier in this use case.
 |-------|-------|
 | `type` | `HinqUraCredential` |
 | `credentialSubject.organization.ura` | The URA number of the organization |
-| HINQ verifies against | ZorgAB |
 
 URA stands for UZI-Register Abonneenummer. Its OID is `2.16.528.1.1007.3.3`. The URA is used as the
 organization identifier for the following reasons:
@@ -127,7 +134,6 @@ and match check. It confirms that the care provider exists and corresponds to th
 |-------|-------|
 | `type` | `HinqAgbCredential` |
 | `credentialSubject.organization.agb` | The AGB code of the organization |
-| HINQ verifies against | Vektis |
 
 ```json
 {
@@ -156,7 +162,6 @@ In this pilot, HINQ is that issuer.
 |-------|-------|
 | `type` | `HealthcareProviderRoleTypeCredential` |
 | `credentialSubject.roleCodeNL` | A code from the OrganisatieTypeCodelijst |
-| HINQ verifies against | ZorgAB |
 
 The code comes from the OrganisatieTypeCodelijst of the
 [zib Zorgaanbieder](https://zibs.nl/wiki/Zorgaanbieder-v3.6(2024NL)). Its value set OID is
@@ -218,13 +223,13 @@ The following example shows the `credentialSubject` of the decoded JWT:
 ### Self-Attested Credentials
 
 The `NutsEmployeeCredential` and the `HinqBsnCredential` are not issued by HINQ and are not stored
-in a wallet. The data user's system creates them for every access-token request. It passes them in
-the `credentials` field of the `request-service-access-token` call. The data user's Nuts node issues
-them with the organization's own DID and adds them to the Verifiable Presentation. The data holder's
-PDP gets their fields back when it introspects the token. An example request is shown in
+in a wallet. The data user's system creates them for every access-token request. Their issuer is the
+DID of the data user's organization. They carry no signature of their own. They are part of the
+Verifiable Presentation of the access-token request, and the signature of that presentation
+protects them. An example request is shown in
 [Access Token Request](transactions.html#access-token-request).
 
-[Issuance](#issuance) and [Lifecycle](#lifecycle) do not apply to these credentials.
+[Issuance & Lifecycle](issuance.html) does not apply to these credentials.
 
 #### NutsEmployeeCredential
 
@@ -283,92 +288,5 @@ in the `jsonld/` directory of this repository. Its URL is not determined yet. Th
 examples use the placeholder `https://example.hinq.nl/credentials/v1`. The credentials name this
 URL in their `@context`, so their types and fields have a defined meaning.
 
-**Only HINQ needs it.** HINQ's Nuts node checks at issuance that every field of a credential is
-defined in a context. It therefore loads the HINQ context. The data user's Nuts node does not need
-the context:
-
-- The HINQ-issued credentials are JWTs. A JWT signature is computed over the encoded JSON, so the
-  node verifies it without processing the context.
-- The self-attested `HinqBsnCredential` has no signature of its own. The signature of the
-  Verifiable Presentation protects it, and the presentation is a JWT as well.
-
-A data user therefore configures no JSON-LD contexts for this use case.
-
-### Issuance
-
-This section applies to the HINQ-issued organization credentials.
-
-#### Requesting Credentials
-
-Issuance in this pilot is a deliberately simple, manual process. It stays that way while no
-automated, authoritative issuer exists.
-
-1. The data user sends HINQ the URA, the AGB code and the organization type of the organization,
-   and the **DID** it requests the credentials for. How to send them is described in
-   [Obtain the Organization Credentials](integration.html#step-3-obtain-the-organization-credentials).
-2. HINQ checks the URA and the Zorgaanbiedertype against ZorgAB, and the AGB against Vektis. ZorgAB
-   takes the URA from the UZI register and the organization type from the Vektis zorgsoort. HINQ
-   looks up the organization by its URA and compares the requested Zorgaanbiedertype with the Nictiz
-   code that ZorgAB holds. HINQ does not issue the Zorgaanbiedertype Credential when the codes differ,
-   or when ZorgAB holds no Nictiz code for the organization.
-3. HINQ issues the credentials to that DID. Its Nuts node issues each credential as a JWT, with an
-   `expirationDate` and with StatusList2021 revocation enabled. This uses the
-   `POST /internal/vcr/v2/issuer/vc` API with `format` set to `jwt_vc` and
-   `withStatusList2021Revocation` set to `true`.
-4. HINQ delivers the credentials to the data user, for example by e-mail.
-
-The checks of HINQ reduce the risk of incorrect credentials, but they do not shift the
-responsibility. The data user's organization **is responsible** for the correctness of the details
-it provides to HINQ. These are the URA, the AGB code, the organization type and the DID.
-
-#### Loading Credentials into the Nuts Node
-
-The data user stores each credential in the wallet of its Nuts node with the
-`POST /internal/vcr/v2/holder/{subjectID}/vc` API. The credential is a JWT, so it is sent as a JSON
-string. The `subjectID` is the subject of the data user's organization on its Nuts node. The Nuts
-node only accepts the credential when the following conditions are met:
-
-- `credentialSubject.id` is a DID of that subject.
-- The signature is valid.
-- The credential is not expired or revoked.
-
-From then on, the Nuts node includes the credentials in the Verifiable Presentation when it requests
-an access token.
-
-### Lifecycle
-
-This section applies to the HINQ-issued organization credentials.
-
-#### Validity and Renewal
-
-Each credential is **valid for one year**. The `expirationDate` is set one year after the
-`issuanceDate`. This matches the maturity of this pilot. When the validation rules change, the whole
-network has adopted the change within at most a year. That is the remaining lifetime of the
-longest-running credential.
-
-Credentials are **rechecked and re-issued every year**. HINQ re-runs the checks of
-[Requesting Credentials](#requesting-credentials) before it issues a fresh credential. Expiry and
-re-issuance are deliberately aligned. The yearly renewal also confirms that the organization still
-exists in its current form. The data user loads the new credentials into its Nuts node before the old
-ones expire. It then deletes the old credentials from its wallet with the
-`DELETE /internal/vcr/v2/holder/{subjectID}/vc/{id}` API. When the wallet holds two matching
-credentials of the same type, the Nuts node presents the first one it finds, which can be the old
-one.
-
-#### Changes and Revocation
-
-HINQ revokes a credential by setting its bit in the StatusList2021 status list. This uses the
-`DELETE /internal/vcr/v2/issuer/vc/{id}` API. The status list is referenced in the `credentialStatus`
-of the credential. A revoked credential no longer passes verification and can no longer be used to
-obtain an access token.
-
-A yearly recheck cannot catch every change in time. The **data user is therefore responsible for
-reporting changes to HINQ**. Examples are:
-
-- The organization ceases to exist.
-- The organization merges with or is acquired by another organization.
-- The URA, the AGB or the organization type changes.
-
-On such a report, HINQ revokes the affected credentials. Where applicable, it issues new ones.
-
-Where the pilot governance requires a credential to be revoked, HINQ revokes it on a formal request.
+The HINQ-issued credentials and the presentation are JWTs. A JWT signature is computed over the
+encoded JSON, so a verifier does not need to process the context to check the signature.

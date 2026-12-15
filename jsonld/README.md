@@ -29,4 +29,5 @@ Only HINQ. Its Nuts node uses the context to issue the `HinqUraCredential`, `Hin
 The data user's Nuts node does not need it. The HINQ credentials are JWTs, and the self-attested
 `HinqBsnCredential` is protected by the signature of the JWT presentation. See
 [JSON-LD Context](https://formelio.github.io/nl-hinq-ion-inzage-ig/credentials.html#json-ld-context)
-in the Implementation Guide.
+in the Implementation Guide. How HINQ's node issues the credentials is described in
+[`issuer/README.md`](../issuer/README.md).

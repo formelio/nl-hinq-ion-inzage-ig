@@ -14,8 +14,8 @@ the **Rivo-Noord** region viewers.
 | You are | Start with |
 |---------|------------|
 | A data user who wants to connect | [Integration](https://formelio.github.io/nl-hinq-ion-inzage-ig/integration.html) |
-| A reviewer of the specification | [Exchange Architecture](https://formelio.github.io/nl-hinq-ion-inzage-ig/exchange.html) and [Credentials & Issuance](https://formelio.github.io/nl-hinq-ion-inzage-ig/credentials.html) |
-| An operator of the data holder | [`policy/`](policy/README.md) and [`jsonld/`](jsonld/README.md) |
+| A reviewer of the specification | [Exchange Architecture](https://formelio.github.io/nl-hinq-ion-inzage-ig/exchange.html), [Credentials](https://formelio.github.io/nl-hinq-ion-inzage-ig/credentials.html) and [Issuance & Lifecycle](https://formelio.github.io/nl-hinq-ion-inzage-ig/issuance.html) |
+| An operator of the data holder | [`policy/`](policy/README.md), [`jsonld/`](jsonld/README.md) and [`issuer/`](issuer/README.md) |
 | A contributor to this guide | [Building the Guide](#building-the-guide) and [Contributing](#contributing) |
 
 ## Scope
@@ -48,7 +48,8 @@ Each deviation is explained in
 |------|---------|
 | [Home](https://formelio.github.io/nl-hinq-ion-inzage-ig/index.html) | Purpose, scope, relationship to Zorginzage, roles, participating parties and organization of the guide |
 | [Exchange Architecture](https://formelio.github.io/nl-hinq-ion-inzage-ig/exchange.html) | Exchange pattern, addressing, identification and authentication, access control, consent and network security |
-| [Credentials & Issuance](https://formelio.github.io/nl-hinq-ion-inzage-ig/credentials.html) | Credential specifications, self-attested credentials, the JSON-LD context, issuance and lifecycle |
+| [Credentials](https://formelio.github.io/nl-hinq-ion-inzage-ig/credentials.html) | Credential specifications, self-attested credentials and the JSON-LD context |
+| [Issuance & Lifecycle](https://formelio.github.io/nl-hinq-ion-inzage-ig/issuance.html) | Why HINQ is the issuer, the checks before issuance, the data user's responsibility, validity, renewal and revocation |
 | [Transactions](https://formelio.github.io/nl-hinq-ion-inzage-ig/transactions.html) | Sequence diagram, and example requests and responses for the access token request, DPoP proof, token introspection, patient search, data request, paging and errors |
 | [Integration](https://formelio.github.io/nl-hinq-ion-inzage-ig/integration.html) | The environments and the steps a data user follows to connect: Nuts node configuration, credentials, mTLS and test requests |
 | [Dataset](https://formelio.github.io/nl-hinq-ion-inzage-ig/dataset.html) | The huisarts data elements and the request for each |
@@ -69,6 +70,8 @@ policy/
   acceptance/ion_inzage.json Nuts policy for acceptance
 jsonld/
   hinq-credentials-v1.jsonld JSON-LD context for the HINQ credential types
+issuer/
+  README.md                  How HINQ's Nuts node issues and revokes the credentials
 Dockerfile, Makefile         Local render with SUSHI and the IG Publisher
 _gen*, _update*, _build*     Standard IG Publisher scripts
 ```
@@ -83,6 +86,10 @@ scope. The two files differ only in the trusted UZI CAs. See [`policy/README.md`
 **`jsonld/`.** HINQ's Nuts node loads the JSON-LD context to issue the HINQ credentials. The data
 user's Nuts node does not need it, because the credentials are JWTs. See
 [`jsonld/README.md`](jsonld/README.md).
+
+**`issuer/`.** How HINQ's Nuts node issues and revokes the organization credentials. This is the
+implementation of the process on the [Issuance & Lifecycle](https://formelio.github.io/nl-hinq-ion-inzage-ig/issuance.html)
+page. Data users do not need it. See [`issuer/README.md`](issuer/README.md).
 
 ## Building the Guide
 

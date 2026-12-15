@@ -35,7 +35,9 @@ pages:
   exchange.md:
     title: Exchange Architecture
   credentials.md:
-    title: Credentials & Issuance
+    title: Credentials
+  issuance.md:
+    title: Issuance & Lifecycle
   transactions.md:
     title: Transactions
   integration.md:
@@ -57,7 +59,8 @@ parameters:
 menu:
   Home: index.html
   Exchange Architecture: exchange.html
-  Credentials & Issuance: credentials.html
+  Credentials: credentials.html
+  Issuance & Lifecycle: issuance.html
   Transactions: transactions.html
   Integration: integration.html
   Dataset: dataset.html

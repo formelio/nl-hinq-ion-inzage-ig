@@ -9,6 +9,13 @@ Significant changes:
   of the source healthcare organizations. It does not hold the data itself. It plays the data holder
   role towards the data user and retrieves the data from the source systems. Every source
   organization has its own Nuts identity at HINQ ION. The pilot has one source organization.
+- **Layers separated.** The credential specification, the issuance governance and the Nuts node
+  implementation are now kept apart. Credentials & Issuance is split into
+  [Credentials](credentials.html), which specifies the format and meaning of the credentials, and
+  the new page [Issuance & Lifecycle](issuance.html), which describes the issuance process. "Why HINQ
+  Acts as Issuer" moved from Exchange Architecture to Issuance & Lifecycle. Nuts API calls and node
+  configuration are removed from both pages. The data user's side is in Integration. HINQ's issuer
+  side is in `issuer/README.md` in the repository.
 - **Credential roles.** The roles of a credential now use the standard terms. "Signing party" is
   now issuer and "trusted party" is now trust anchor. A third role, the authentic source, names the
   register or system the content comes from. The Credential Overview lists it for every credential.

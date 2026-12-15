@@ -74,7 +74,8 @@ To keep onboarding short in this pilot, HINQ acts as the issuer of the URA, AGB 
 credentials. They authenticate the data user's organization and provide the details for the consent
 check. This avoids blocking on slower-moving national identity infrastructure. An organization with
 a UZI server certificate can use an `X509Credential` instead of the URA and AGB credentials. See
-[Healthcare Organization](exchange.html#healthcare-organization) for the credential set.
+[Healthcare Organization](exchange.html#healthcare-organization) for the credential set, and
+[Issuance & Lifecycle](issuance.html) for how HINQ issues them.
 
 ### Participating Parties and Roles
 
@@ -106,8 +107,10 @@ HINQ is the owner of this specification and the trusted issuer of the organizati
 
 - [Exchange Architecture](exchange.html): the technical agreements. These are the exchange pattern,
   identification, authentication, addressing, access control, consent and network security.
-- [Credentials & Issuance](credentials.html): the credentials, how HINQ issues the organization
-  credentials, and their validity, renewal and revocation.
+- [Credentials](credentials.html): the specification of the credentials. These are their types,
+  fields, meaning and format.
+- [Issuance & Lifecycle](issuance.html): the issuance governance of the organization credentials.
+  This is why HINQ is the issuer, what HINQ checks, and the validity, renewal and revocation.
 - [Transactions](transactions.html): the sequence diagram of the interactions, and example requests
   and responses for the access token, the DPoP proof, the patient search, the data request, paging
   and errors.
