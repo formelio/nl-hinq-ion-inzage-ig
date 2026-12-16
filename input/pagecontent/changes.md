@@ -45,7 +45,7 @@ Significant changes:
   contact person of the organization. Issuance & Lifecycle states that HINQ does not verify that the
   organization controls the DID, and that a larger scale needs a stronger proof of DID ownership.
 - **Contract required.** Issuance & Lifecycle states that HINQ only issues credentials to an
-  organization that a contract for this use case covers.
+  organization that has a contract which covers this use case.
 - **No `429` status code.** The Errors section no longer lists `429 Too Many Requests`. When the
   data holder would return it also depends on the source systems, and is not determined yet. A
   later version can add it when it is needed.
