@@ -43,8 +43,8 @@ this pilot deviates from Zorginzage, the deviation is stated explicitly. The dev
   the URA credential. See [Healthcare Organization](exchange.html#healthcare-organization) and
   [Issuance & Lifecycle](issuance.html).
 - **Patient-bound access tokens.** In Zorginzage, an access token is bound to one organization. In
-  this specification, each token is also bound to one patient through the `HinqBsnCredential`. See
-  [HinqBsnCredential](exchange.html#hinqbsncredential).
+  this specification, each token is also bound to one patient through the `BsnCredential`. See
+  [BsnCredential](exchange.html#bsncredential).
 
 ### Key Technical Choices
 

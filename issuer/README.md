@@ -33,7 +33,7 @@ curl -X POST http://internal-nuts-base/internal/vcr/v2/issuer/vc \
   -H "Content-Type: application/json" \
   -d '{
     "@context": ["https://www.w3.org/2018/credentials/v1", "https://example.hinq.nl/credentials/v1"],
-    "type": "HinqUraCredential",
+    "type": "UraCredential",
     "issuer": "did:web:example.hinq.nl",
     "credentialSubject": {
       "id": "did:web:example.vendor.nl:iam:organization-a",
@@ -52,7 +52,7 @@ curl -X POST http://internal-nuts-base/internal/vcr/v2/issuer/vc \
 
 The response is the credential as a JWT. HINQ delivers it to the data user.
 
-The `HinqAgbCredential` and the `HealthcareProviderRoleTypeCredential` are issued the same way, with
+The `AgbCredential` and the `HealthcareProviderRoleTypeCredential` are issued the same way, with
 their own `type` and `credentialSubject`. The `HealthcareProviderRoleTypeCredential` has
 `roleCodeNL` directly in the `credentialSubject`.
 

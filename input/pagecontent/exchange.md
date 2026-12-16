@@ -30,14 +30,14 @@ A data exchange consists of the following steps:
 
 1. **Access token request.** The data user requests an access token for one specific patient. It
    authenticates at organization and person level and supplies the patient's BSN in a
-   `HinqBsnCredential`. The token is bound to that patient. See
+   `BsnCredential`. The token is bound to that patient. See
    [Identification and Authentication](#identification-and-authentication) and
-   [HinqBsnCredential](#hinqbsncredential).
+   [BsnCredential](#bsncredential).
 2. **Data request.** The data user requests the patient's data, for example
    `GET {fhir_base}/Observation`. See [Data Request](#data-request).
 
 The [patient search](transactions.html#patient-search) on BSN is optional, because the data
-requests are already scoped to the BSN in the [`HinqBsnCredential`](#hinqbsncredential). The data
+requests are already scoped to the BSN in the [`BsnCredential`](#bsncredential). The data
 user does not need to find the patient first. It only uses the search to retrieve the `Patient`
 resource itself.
 
@@ -145,7 +145,7 @@ Access is gated in two places: at the token request and at the data request.
 #### Token Request
 
 The data user requests the access token from its own Nuts node. The access-token request contains
-the organization credentials, a `NutsEmployeeCredential` and a `HinqBsnCredential`. Together, these
+the organization credentials, a `NutsEmployeeCredential` and a `BsnCredential`. Together, these
 credentials identify the requesting organization, the healthcare professional and the patient.
 
 A *presentation definition* bound to the `ion_inzage` scope demands these credentials. The data
@@ -157,7 +157,7 @@ presentation definition requires:
   data user holds both an `X509Credential` and the URA Credential, its Nuts node presents the
   `X509Credential`, and the data holder uses the URA from the `X509Credential`.
 - The `NutsEmployeeCredential`.
-- The `HinqBsnCredential`.
+- The `BsnCredential`.
 
 The presentation definition is published as a Nuts policy file in the
 [`policy/`](https://github.com/formelio/nl-hinq-ion-inzage-ig/tree/main/policy) directory of this
@@ -175,11 +175,11 @@ the token, it gets the URA, the AGB and the Zorgaanbiedertype back.
 the data user fills it. When the PDP introspects the token, it gets the professional's identifier,
 name and role back. The data holder records them in its audit log.
 
-##### HinqBsnCredential
+##### BsnCredential
 
 Every access token in this use case is bound to a single patient. The data user binds the token by
-including a `HinqBsnCredential` in the access-token request. This credential carries the patient's
-BSN. Its fields are listed in [HinqBsnCredential](credentials.html#hinqbsncredential).
+including a `BsnCredential` in the access-token request. This credential carries the patient's
+BSN. Its fields are listed in [BsnCredential](credentials.html#bsncredential).
 
 When the PDP introspects the token at the data holder's Nuts node, it gets the BSN back. The PDP
 passes it on with the request.
@@ -199,7 +199,7 @@ for the following reasons:
   PDP does not read request bodies. The token gives the PDP the BSN for every request, including the
   patient search.
 
-The `HinqBsnCredential` is self-attested. The data holder trusts the data user to provide the correct
+The `BsnCredential` is self-attested. The data holder trusts the data user to provide the correct
 BSN. The data holder still checks consent for this patient, data user and professional. See
 [Consent](#consent). The rules for the data user are listed in [Conformance](#conformance).
 
@@ -238,7 +238,7 @@ of this information.
 
 | Information | Source |
 |-------------|--------|
-| The BSN of the patient | The `HinqBsnCredential` |
+| The BSN of the patient | The `BsnCredential` |
 | The URA of the requesting organization | The URA credential or the `X509Credential` |
 | The Zorgaanbiedertype of the requesting organization | The Zorgaanbiedertype credential |
 | The identifier of the healthcare professional | The `NutsEmployeeCredential` |
@@ -286,7 +286,7 @@ The data user:
 
 - **MUST** include a `NutsEmployeeCredential` in the access-token request.
 - **MUST** request a separate access token for every patient.
-- **MUST** include a `HinqBsnCredential` with the patient's BSN in the access-token request.
+- **MUST** include a `BsnCredential` with the patient's BSN in the access-token request.
 - **MUST** send an [audit event id](#audit-event-id) with every FHIR request.
 - **MUST** only request data for a patient with whom the healthcare professional has a treatment
   relationship. The data holder does not verify the treatment relationship. The data user remains

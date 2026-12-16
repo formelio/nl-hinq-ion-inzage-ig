@@ -124,7 +124,7 @@
         },
         {
           "id": "id_hinq_ura_credential",
-          "name": "Care organization URA from the HINQ-issued HinqUraCredential",
+          "name": "Care organization URA from the HINQ-issued UraCredential",
           "purpose": "Finding a care organization for authorizing access to HINQ ION data",
           "group": [
             "hinq_ura"
@@ -137,7 +137,7 @@
                 ],
                 "filter": {
                   "type": "string",
-                  "const": "HinqUraCredential"
+                  "const": "UraCredential"
                 }
               },
               {
@@ -175,7 +175,7 @@
         },
         {
           "id": "id_hinq_agb_credential",
-          "name": "Care organization AGB from the HINQ-issued HinqAgbCredential",
+          "name": "Care organization AGB from the HINQ-issued AgbCredential",
           "purpose": "Identifying the care organization by its AGB code",
           "group": [
             "required"
@@ -188,7 +188,7 @@
                 ],
                 "filter": {
                   "type": "string",
-                  "const": "HinqAgbCredential"
+                  "const": "AgbCredential"
                 }
               },
               {
@@ -303,7 +303,7 @@
         },
         {
           "id": "id_patient_bsn",
-          "name": "The patient the access token is bound to, based on the self issued HinqBsnCredential",
+          "name": "The patient the access token is bound to, based on the self issued BsnCredential",
           "group": [
             "required"
           ],
@@ -315,7 +315,7 @@
                 ],
                 "filter": {
                   "type": "string",
-                  "const": "HinqBsnCredential"
+                  "const": "BsnCredential"
                 }
               },
               {

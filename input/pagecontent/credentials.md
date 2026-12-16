@@ -16,12 +16,12 @@ credentials are created for every access-token request.
 
 | Credential | Type |
 |------------|------|
-| URA Credential | `HinqUraCredential` |
-| AGB Credential | `HinqAgbCredential` |
+| URA Credential | `UraCredential` |
+| AGB Credential | `AgbCredential` |
 | Zorgaanbiedertype Credential | `HealthcareProviderRoleTypeCredential` |
 | X509Credential | `X509Credential` |
 | NutsEmployeeCredential | `NutsEmployeeCredential` |
-| HinqBsnCredential | `HinqBsnCredential` |
+| BsnCredential | `BsnCredential` |
 
 Which credentials are required is described in [Token Request](exchange.html#token-request).
 
@@ -39,7 +39,7 @@ Every credential has an issuer, a trust anchor and an authentic source:
 | AGB Credential | HINQ | HINQ | Vektis | The presentation definition requires HINQ's DID as issuer. |
 | Zorgaanbiedertype Credential | HINQ | HINQ | Vektis | The presentation definition requires HINQ's DID as issuer. |
 | X509Credential | The data user, with the key of its UZI server certificate | A CA of the UZI register | UZI register | The `did:x509` certificate chain must lead to a CA of the UZI register. |
-| NutsEmployeeCredential and HinqBsnCredential | The data user | The data user | The data user's own system | Nobody else vouches for the content. The data holder trusts the data user. |
+| NutsEmployeeCredential and BsnCredential | The data user | The data user | The data user's own system | Nobody else vouches for the content. The data holder trusts the data user. |
 
 ### Credential Specifications
 
@@ -86,7 +86,7 @@ Payload:
       "https://w3id.org/vc/status-list/2021/v1",
       "https://example.hinq.nl/credentials/v1"
     ],
-    "type": ["VerifiableCredential", "HinqUraCredential"],
+    "type": ["VerifiableCredential", "UraCredential"],
     "credentialSubject": {
       "id": "did:web:example.vendor.nl:iam:organization-a",
       "organization": {
@@ -114,7 +114,7 @@ organization identifier in this use case.
 
 | Field | Value |
 |-------|-------|
-| `type` | `HinqUraCredential` |
+| `type` | `UraCredential` |
 | `credentialSubject.organization.ura` | The URA number of the organization |
 
 URA stands for UZI-Register Abonneenummer. Its OID is `2.16.528.1.1007.3.3`. The URA is used as the
@@ -134,12 +134,12 @@ to identify the requesting organization towards the source systems.
 
 | Field | Value |
 |-------|-------|
-| `type` | `HinqAgbCredential` |
+| `type` | `AgbCredential` |
 | `credentialSubject.organization.agb` | The AGB code of the organization |
 
 ```json
 {
-  "type": ["VerifiableCredential", "HinqAgbCredential"],
+  "type": ["VerifiableCredential", "AgbCredential"],
   "credentialSubject": {
     "id": "did:web:example.vendor.nl:iam:organization-a",
     "organization": {
@@ -224,7 +224,7 @@ The following example shows the `credentialSubject` of the decoded JWT:
 
 ### Self-Attested Credentials
 
-The `NutsEmployeeCredential` and the `HinqBsnCredential` are not issued by HINQ and are not stored
+The `NutsEmployeeCredential` and the `BsnCredential` are not issued by HINQ and are not stored
 in a wallet. The data user's system creates them for every access-token request. Their issuer is the
 DID of the data user's organization. They carry no signature of their own. They are part of the
 Verifiable Presentation of the access-token request, and the signature of that presentation
@@ -257,20 +257,20 @@ credential is needed and how the data user fills it is described in
 }
 ```
 
-#### HinqBsnCredential
+#### BsnCredential
 
-The `HinqBsnCredential` binds the access token to one patient. The name comes from the
+The `BsnCredential` binds the access token to one patient. The name comes from the
 [HINQ JSON-LD context](#json-ld-context) that defines the credential type. Why the token is bound to
-a patient is described in [HinqBsnCredential](exchange.html#hinqbsncredential).
+a patient is described in [BsnCredential](exchange.html#bsncredential).
 
 | Field | Value |
 |-------|-------|
-| `type` | `HinqBsnCredential` |
+| `type` | `BsnCredential` |
 | `credentialSubject.bsn` | The BSN of the patient |
 
 ```json
 {
-  "type": ["VerifiableCredential", "HinqBsnCredential"],
+  "type": ["VerifiableCredential", "BsnCredential"],
   "credentialSubject": {
     "bsn": "123456782"
   }
@@ -279,8 +279,8 @@ a patient is described in [HinqBsnCredential](exchange.html#hinqbsncredential).
 
 ### JSON-LD Context
 
-The `HinqUraCredential`, `HinqAgbCredential`, `HealthcareProviderRoleTypeCredential` and
-`HinqBsnCredential` are not defined in the standard Nuts JSON-LD context. HINQ publishes a JSON-LD context that defines these types and their fields.
+The `UraCredential`, `AgbCredential`, `HealthcareProviderRoleTypeCredential` and
+`BsnCredential` are not defined in the standard Nuts JSON-LD context. HINQ publishes a JSON-LD context that defines these types and their fields.
 
 The context file is
 [`hinq-credentials-v1.jsonld`](https://github.com/formelio/nl-hinq-ion-inzage-ig/blob/main/jsonld/hinq-credentials-v1.jsonld)

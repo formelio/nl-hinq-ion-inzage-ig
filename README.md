@@ -37,7 +37,7 @@ The key deviations from Zorginzage are:
   credentials. An `X509Credential` from a UZI server certificate is accepted as an alternative to
   the URA credential.
 - **Patient-bound access tokens.** Each access token is bound to one patient through the
-  self-attested `HinqBsnCredential`.
+  self-attested `BsnCredential`.
 
 Each deviation is explained in
 [Relationship to the Zorginzage Specification](https://formelio.github.io/nl-hinq-ion-inzage-ig/index.html#relationship-to-the-zorginzage-specification).

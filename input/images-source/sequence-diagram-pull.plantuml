@@ -28,7 +28,7 @@ App -> App : Create user session\nwith the details for the NutsEmployeeCredentia
 
 User -> App : Open patient
 App -> App : Resolve the patient's BSN
-App -> UserNode ++ : Request access token\nwith NutsEmployeeCredential and HinqBsnCredential
+App -> UserNode ++ : Request access token\nwith NutsEmployeeCredential and BsnCredential
 UserNode <-> HolderNode : Presentation definition and\nVerifiable Presentation
 UserNode --> App -- : DPoP access token,\nbound to this patient
 

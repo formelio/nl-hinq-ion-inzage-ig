@@ -7,10 +7,10 @@ replace both when the URL is known.
 
 | Type | Fields |
 |------|--------|
-| `HinqUraCredential` | `credentialSubject.organization.ura` |
-| `HinqAgbCredential` | `credentialSubject.organization.agb` |
+| `UraCredential` | `credentialSubject.organization.ura` |
+| `AgbCredential` | `credentialSubject.organization.agb` |
 | `HealthcareProviderRoleTypeCredential` | `credentialSubject.roleCodeNL` |
-| `HinqBsnCredential` | `credentialSubject.bsn` |
+| `BsnCredential` | `credentialSubject.bsn` |
 
 The file follows the structure of the Nuts `NutsUraCredential` context. `organization` maps to
 `schema:organization`, as in the Nuts contexts. The other fields map to the `hinq:` namespace.
@@ -22,12 +22,12 @@ the meaning of issued credentials. Publish a changed context under a new URL, su
 
 ## Who Uses It
 
-Only HINQ. Its Nuts node uses the context to issue the `HinqUraCredential`, `HinqAgbCredential` and
+Only HINQ. Its Nuts node uses the context to issue the `UraCredential`, `AgbCredential` and
 `HealthcareProviderRoleTypeCredential`. The node loads it through
 `jsonld.contexts.localmapping` or `jsonld.contexts.remoteallowlist`.
 
 The data user's Nuts node does not need it. The HINQ credentials are JWTs, and the self-attested
-`HinqBsnCredential` is protected by the signature of the JWT presentation. See
+`BsnCredential` is protected by the signature of the JWT presentation. See
 [JSON-LD Context](https://formelio.github.io/nl-hinq-ion-inzage-ig/credentials.html#json-ld-context)
 in the Implementation Guide. How HINQ's node issues the credentials is described in
 [`issuer/README.md`](../issuer/README.md).

@@ -80,7 +80,7 @@ Content-Type: application/json
         "https://www.w3.org/2018/credentials/v1",
         "https://example.hinq.nl/credentials/v1"
       ],
-      "type": ["VerifiableCredential", "HinqBsnCredential"],
+      "type": ["VerifiableCredential", "BsnCredential"],
       "credentialSubject": {
         "bsn": "123456782"
       }
@@ -109,7 +109,7 @@ Content-Type: application/json
 - The data user **MUST** request a separate access token for every patient.
 - The data user **MUST** request a DPoP token, with `"token_type": "DPoP"`. The data holder rejects
   a Bearer token.
-- The request **MUST** contain a `NutsEmployeeCredential` and a `HinqBsnCredential`. Their fields are
+- The request **MUST** contain a `NutsEmployeeCredential` and a `BsnCredential`. Their fields are
   listed in [Self-Attested Credentials](credentials.html#self-attested-credentials).
 - The organization credentials are presented from the wallet. They are not part of the request body.
   See [Healthcare Organization](exchange.html#healthcare-organization).

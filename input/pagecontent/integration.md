@@ -149,13 +149,13 @@ Request the credentials from HINQ by e-mail:
   - the DID from [Step 2](#step-2-create-the-organization-subject)
 
 Your organization is responsible for the correctness of these details. HINQ checks the details, as
-described in [Issuance & Lifecycle](issuance.html#checks), and sends back the `HinqUraCredential`, the `HinqAgbCredential` and the
+described in [Issuance & Lifecycle](issuance.html#checks), and sends back the `UraCredential`, the `AgbCredential` and the
 `HealthcareProviderRoleTypeCredential`. Their content is described in
 [Credential Specifications](credentials.html#credential-specifications).
 
 **With a UZI server certificate.** You can create an `X509Credential` instead of requesting the URA
 credential. Mention this in the e-mail, and still send the URA. HINQ then issues the
-`HinqAgbCredential` and the `HealthcareProviderRoleTypeCredential`, which are always required.
+`AgbCredential` and the `HealthcareProviderRoleTypeCredential`, which are always required.
 
 Create the `X509Credential` with the
 [go-didx509-toolkit](https://github.com/nuts-foundation/go-didx509-toolkit):
@@ -260,7 +260,7 @@ RESPONSE=$(curl -s -X POST \
       },
       {
         "@context": ["https://www.w3.org/2018/credentials/v1", "https://example.hinq.nl/credentials/v1"],
-        "type": ["VerifiableCredential", "HinqBsnCredential"],
+        "type": ["VerifiableCredential", "BsnCredential"],
         "credentialSubject": { "bsn": "123456782" }
       }
     ]

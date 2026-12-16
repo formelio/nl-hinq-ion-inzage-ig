@@ -32,13 +32,13 @@ The input descriptors are grouped, and two `submission_requirements` combine the
 | Group | Input descriptors | Rule |
 |-------|-------------------|------|
 | `uzi` | `X509Credential` | Organization identity. Pick one of `uzi` or `hinq_ura`. |
-| `hinq_ura` | `HinqUraCredential` | Organization identity. Pick one of `uzi` or `hinq_ura`. |
-| `required` | `HinqAgbCredential`, `HealthcareProviderRoleTypeCredential`, `NutsEmployeeCredential`, `HinqBsnCredential` | All are always required. |
+| `hinq_ura` | `UraCredential` | Organization identity. Pick one of `uzi` or `hinq_ura`. |
+| `required` | `AgbCredential`, `HealthcareProviderRoleTypeCredential`, `NutsEmployeeCredential`, `BsnCredential` | All are always required. |
 
 The `uzi` group is listed first in `from_nested`. When the data user's wallet satisfies both groups,
 the Nuts node picks the first one, so the `X509Credential` is presented.
 
-The `NutsEmployeeCredential` and the `HinqBsnCredential` are self-attested by the data user. They are
+The `NutsEmployeeCredential` and the `BsnCredential` are self-attested by the data user. They are
 matched in the `organization` profile, in line with existing production policies.
 
 ### Formats
@@ -58,10 +58,10 @@ Fields with an `id` are returned as claims when the data holder's PDP introspect
 | `organization_id` | `credentialSubject.id` of the URA credential or the `X509Credential` |
 | `organization_ura` | `credentialSubject.organization.ura`, or the URA captured from `san.otherName` of the `X509Credential` |
 | `organization_name`, `organization_city` | `subject.O` and `subject.L` of the `X509Credential`. Only present with an `X509Credential`. |
-| `organization_agb` | `credentialSubject.organization.agb` of the `HinqAgbCredential` |
+| `organization_agb` | `credentialSubject.organization.agb` of the `AgbCredential` |
 | `healthcare_provider_role_type` | `credentialSubject.roleCodeNL` |
 | `employee_identifier`, `employee_name`, `employee_role` | `NutsEmployeeCredential` |
-| `patient_bsn` | `credentialSubject.bsn` of the `HinqBsnCredential` |
+| `patient_bsn` | `credentialSubject.bsn` of the `BsnCredential` |
 
 ### Trusted Issuers
 
