@@ -1,33 +1,32 @@
 # JSON-LD Context for HINQ Credentials
 
 `hinq-credentials-v1.jsonld` is the JSON-LD context that defines the HINQ credential types and
-their fields. HINQ will publish it at its context URL. Until then,
-`https://example.hinq.nl/credentials/v1` is a **placeholder** URL. The same placeholder is used as
-the `hinq:` term namespace inside the file, so replace both when the URL is known.
+their fields. Its URL is not determined yet. `https://example.hinq.nl/credentials/v1` is a
+**placeholder** URL. The same placeholder is used as the `hinq:` term namespace inside the file, so
+replace both when the URL is known.
 
 | Type | Fields |
 |------|--------|
-| `HinqUraCredential` | `credentialSubject.organization.ura` |
-| `HinqAgbCredential` | `credentialSubject.organization.agb` |
-| `HinqHealthcareProviderRoleTypeCredential` | `credentialSubject.roleCodeNL` |
-| `HinqBsnCredential` | `credentialSubject.bsn` |
+| `UraCredential` | `credentialSubject.organization.ura` |
+| `HealthcareProviderRoleTypeCredential` | `credentialSubject.roleCodeNL` |
+| `BsnCredential` | `credentialSubject.bsn` |
 
 The file follows the structure of the Nuts `NutsUraCredential` context. `organization` maps to
 `schema:organization`, as in the Nuts contexts. The other fields map to the `hinq:` namespace.
-Every term is protected, so a later context in a credential cannot redefine it. A field that the
-context does not define is dropped during JSON-LD processing and is not covered by the signature.
+Every term is protected, so a later context in a credential cannot redefine it. HINQ's Nuts node
+refuses to issue a credential with a field that the context does not define.
 
-Changing the context of an issued credential changes its canonical form and breaks its signature.
-Publish a changed context under a new URL, such as `.../v2`, and keep the old one available.
+The credentials are JWTs, so a change to the context does not break their signatures. It does change
+the meaning of issued credentials. Publish a changed context under a new URL, such as `.../v2`.
 
 ## Who Uses It
 
-- HINQ uses it to issue the `HinqUraCredential`, `HinqAgbCredential` and
-  `HinqHealthcareProviderRoleTypeCredential`.
-- The data user's Nuts node uses it to store and present the credentials, and to self-attest the
-  `HinqBsnCredential`.
-- The data holder's Nuts node uses it to verify the credentials at the token request.
+Only HINQ. Its Nuts node uses the context to issue the `UraCredential` and
+`HealthcareProviderRoleTypeCredential`. The node loads it through
+`jsonld.contexts.localmapping` or `jsonld.contexts.remoteallowlist`.
 
-Each node loads it through `jsonld.contexts.localmapping` or `jsonld.contexts.remoteallowlist`. See
+The data user's Nuts node does not need it. The HINQ credentials are JWTs, and the self-attested
+`BsnCredential` is protected by the signature of the JWT presentation. See
 [JSON-LD Context](https://formelio.github.io/nl-hinq-ion-inzage-ig/credentials.html#json-ld-context)
-in the Implementation Guide.
+in the Implementation Guide. How HINQ's node issues the credentials is described in
+[`issuer/README.md`](../issuer/README.md).

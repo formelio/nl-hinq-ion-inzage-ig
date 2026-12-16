@@ -9,7 +9,8 @@
         },
         "jwt_vc": {
           "alg": [
-            "PS256"
+            "PS256",
+            "ES256"
           ]
         },
         "jwt_vp": {
@@ -24,7 +25,7 @@
       "submission_requirements": [
         {
           "name": "Organization identity",
-          "purpose": "The organization proves its URA either with an X509Credential or with the HINQ-issued URA and AGB credentials",
+          "purpose": "The organization proves its URA either with an X509Credential or with the HINQ-issued URA credential",
           "rule": "pick",
           "count": 1,
           "from_nested": [
@@ -34,15 +35,15 @@
               "from": "uzi"
             },
             {
-              "name": "HINQ-issued identity credentials",
+              "name": "HINQ-issued URA credential",
               "rule": "all",
-              "from": "hinq_identity"
+              "from": "hinq_ura"
             }
           ]
         },
         {
           "name": "Always required",
-          "purpose": "The organization type, the healthcare professional and the patient",
+          "purpose": "The organization's type, the healthcare professional and the patient",
           "rule": "all",
           "from": "required"
         }
@@ -123,10 +124,10 @@
         },
         {
           "id": "id_hinq_ura_credential",
-          "name": "Care organization URA from the HINQ-issued HinqUraCredential",
+          "name": "Care organization URA from the HINQ-issued UraCredential",
           "purpose": "Finding a care organization for authorizing access to HINQ ION data",
           "group": [
-            "hinq_identity"
+            "hinq_ura"
           ],
           "constraints": {
             "fields": [
@@ -136,7 +137,7 @@
                 ],
                 "filter": {
                   "type": "string",
-                  "const": "HinqUraCredential"
+                  "const": "UraCredential"
                 }
               },
               {
@@ -173,49 +174,8 @@
           }
         },
         {
-          "id": "id_hinq_agb_credential",
-          "name": "Care organization AGB from the HINQ-issued HinqAgbCredential",
-          "purpose": "Confirming that the care organization exists",
-          "group": [
-            "hinq_identity"
-          ],
-          "constraints": {
-            "fields": [
-              {
-                "path": [
-                  "$.type"
-                ],
-                "filter": {
-                  "type": "string",
-                  "const": "HinqAgbCredential"
-                }
-              },
-              {
-                "path": [
-                  "$.issuer"
-                ],
-                "purpose": "We can only accept credentials from a trusted issuer",
-                "filter": {
-                  "type": "string",
-                  "const": "did:web:example.hinq.nl"
-                }
-              },
-              {
-                "id": "organization_agb",
-                "path": [
-                  "$.credentialSubject.organization.agb"
-                ],
-                "filter": {
-                  "type": "string",
-                  "pattern": "^\\d{8}$"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "id": "id_hinq_healthcare_provider_role_type_credential",
-          "name": "Care organization type from the HINQ-issued HinqHealthcareProviderRoleTypeCredential",
+          "id": "id_healthcare_provider_role_type_credential",
+          "name": "Care organization type from the HINQ-issued HealthcareProviderRoleTypeCredential",
           "purpose": "Determining the organization type for the consent check",
           "group": [
             "required"
@@ -228,7 +188,7 @@
                 ],
                 "filter": {
                   "type": "string",
-                  "const": "HinqHealthcareProviderRoleTypeCredential"
+                  "const": "HealthcareProviderRoleTypeCredential"
                 }
               },
               {
@@ -302,7 +262,7 @@
         },
         {
           "id": "id_patient_bsn",
-          "name": "The patient the access token is bound to, based on the self issued HinqBsnCredential",
+          "name": "The patient the access token is bound to, based on the self issued BsnCredential",
           "group": [
             "required"
           ],
@@ -314,7 +274,7 @@
                 ],
                 "filter": {
                   "type": "string",
-                  "const": "HinqBsnCredential"
+                  "const": "BsnCredential"
                 }
               },
               {

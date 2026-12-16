@@ -20,6 +20,9 @@ Every exchange in this pilot is gericht bevragen on a patient the data user alre
   "Nuts v6".
 - This specification makes use of FHIR R4 APIs. The data holder's capabilities are described in the
   [CapabilityStatement](CapabilityStatement-HINQIONDataHolder.html).
+- HINQ ION is a gateway to the source systems of the source healthcare organizations. In this
+  guide, "data holder" refers to HINQ ION. See
+  [Participating Parties and Roles](index.html#participating-parties-and-roles).
 
 #### Exchange Flow
 
@@ -27,15 +30,16 @@ A data exchange consists of the following steps:
 
 1. **Access token request.** The data user requests an access token for one specific patient. It
    authenticates at organization and person level and supplies the patient's BSN in a
-   `HinqBsnCredential`. The token is bound to that patient. See
+   `BsnCredential`. The token is bound to that patient. See
    [Identification and Authentication](#identification-and-authentication) and
-   [HinqBsnCredential](#hinqbsncredential).
+   [BsnCredential](#bsncredential).
 2. **Data request.** The data user requests the patient's data, for example
-   `GET {fhir_base}/Observation`. The data holder returns only the data of the patient the access
-   token is bound to. The data user does not have to identify the patient in the request.
+   `GET {fhir_base}/Observation`. See [Data Request](#data-request).
 
-The patient search on BSN is optional. The data user only needs it to retrieve the `Patient`
-resource itself, with the huisarts and the huisartsenpraktijk.
+The [patient search](transactions.html#patient-search) on BSN is optional, because the data
+requests are already scoped to the BSN in the [`BsnCredential`](#bsncredential). The data
+user does not need to find the patient first. It only uses the search to retrieve the `Patient`
+resource itself.
 
 The data holder performs three access checks. The details are in [Access Control](#access-control).
 
@@ -55,7 +59,8 @@ Addressing would discover the FHIR base URL and the authorization server URL of 
 the data holder's endpoints**. The organization configures these endpoints as fixed values. There is
 therefore no discovery step.
 
-There is a single known data holder, HINQ ION, and the number of participants is very small.
+There is a single known data holder, HINQ ION, and the number of participants is very small. The
+data user reaches every source organization through HINQ ION.
 Hosting a discovery service is therefore not worthwhile. It is suboptimal and adds significant
 technical complexity for little benefit at this scale.
 
@@ -76,33 +81,27 @@ processes.
 
 ##### Required Credentials
 
-The requesting organization presents the following credentials. HINQ issues the URA, AGB and
-Zorgaanbiedertype credentials. [Credentials & Issuance](credentials.html) describes how HINQ
-verifies, issues and maintains them.
+The requesting organization presents the following credentials. HINQ issues the URA and
+Zorgaanbiedertype credentials. [Credentials](credentials.html) specifies their content.
+[Issuance & Lifecycle](issuance.html) describes how HINQ verifies, issues and maintains them.
 
-| Credential | Purpose | Verified against |
-|------------|---------|------------------|
-| **URA Credential** | The primary organization identifier. | ZorgAB |
-| **AGB Credential** | An extra existence and match check. It confirms that the care provider exists and corresponds to the organization. | Vektis |
-| **Zorgaanbiedertype Credential** | Expresses which type of healthcare organization the data user is. Its technical name is `HinqHealthcareProviderRoleTypeCredential`. The data holder needs it for the consent check. | OrganisatieTypeCodelijst |
-| **X509Credential** | A standard Nuts credential that represents the organization's UZI server certificate. The organization issues it to itself through a `did:x509` DID. It carries the URA from the certificate. HINQ does not issue it. | The UZI certificate chain |
+| Credential | Purpose |
+|------------|---------|
+| **URA Credential** | The primary organization identifier. |
+| **Zorgaanbiedertype Credential** | Expresses which type of healthcare organization the data user is. Its technical name is `HealthcareProviderRoleTypeCredential`. The data holder needs it for the consent check. |
+| **X509Credential** | A standard Nuts credential that represents the organization's UZI server certificate. The organization issues it to itself through a `did:x509` DID. It carries the URA from the certificate. HINQ does not issue it. |
 
-An organization that already has an `X509Credential` **MAY** present it instead of the URA Credential
-and the AGB Credential. The Zorgaanbiedertype Credential is always required. Filtering the data by
-organization type is future work and is not defined in this version.
+HINQ checks the content of the URA and Zorgaanbiedertype Credentials once, before it issues
+them. See [Checks](issuance.html#checks). At the token request, the data holder checks that these
+credentials are issued by HINQ, are not expired and are not revoked. It does not check their content
+against a register again.
 
-##### Why HINQ Acts as Issuer
+An organization that already has an `X509Credential` **MAY** present it instead of the URA
+Credential. The Zorgaanbiedertype Credential is always required. Filtering
+the data by organization type is future work and is not defined in this version.
 
-There is no authoritative national issuer for these credentials today. The URA can be derived from a
-UZI server certificate, but every vendor then has to obtain and manage its own certificate. For the
-Zorgaanbiedertype, there is no issuer at all. HINQ therefore performs the checks and issues the
-credentials for the pilot. As a non-profit care cooperation, it already performs these checks for
-several hundred organizations across various care sectors. The role is handed over once an
-authoritative alternative exists. Each credential is kept separate, so the switch can be made per
-credential.
-
-[Credentials & Issuance](credentials.html) describes how an organization obtains the credentials and
-how validity, renewal and revocation work.
+HINQ acts as issuer for these credentials in this pilot. The reasons, and how an organization
+obtains the credentials, are described in [Issuance & Lifecycle](issuance.html).
 
 #### Healthcare Professional
 
@@ -125,22 +124,14 @@ obligations. The fields are listed in
 [NutsEmployeeCredential](credentials.html#nutsemployeecredential). The approach works today. It does
 not depend on national initiatives such as Dezi, which are not yet in place.
 
-##### Implementation
+##### No Interactive Challenge
 
-**No interactive challenge.** The credential is built from the data user's own authenticated session.
+The credential is built from the data user's own authenticated session.
 There is explicitly no HTML challenge or pop-up. This differs from the previous Nuts v5 employee
 identity means, described in
 [RFC019](https://nuts-foundation.gitbook.io/drafts/rfc/rfc019-employee-identity-means). That approach
 hosted a web page for the professional to confirm their details. Under the self-attested model, the
 data user is trusted to have authenticated the professional and checked the supplied fields.
-
-The data user passes the credential directly in the `request-service-access-token` call. See
-[Self-Attested Credentials](credentials.html#self-attested-credentials). The application therefore
-does **not** need to render an HTML page from its Nuts node to obtain the token. The exact
-request/response shape and API details are in the Nuts node
-[auth v2 API documentation](https://nuts-node.readthedocs.io/en/stable/pages/integrating/api.html)
-and on the [Requesting Access](https://wiki.nuts.nl/books/implementing-a-nuts-use-case/page/requesting-access-outbound)
-wiki page.
 
 ### Access Control
 
@@ -153,19 +144,19 @@ Access is gated in two places: at the token request and at the data request.
 #### Token Request
 
 The data user requests the access token from its own Nuts node. The access-token request contains
-the organization credentials, a `NutsEmployeeCredential` and a `HinqBsnCredential`. Together, they
-identify the requesting organization, the healthcare professional and the patient.
+the organization credentials, a `NutsEmployeeCredential` and a `BsnCredential`. Together, these
+credentials identify the requesting organization, the healthcare professional and the patient.
 
 A *presentation definition* bound to the `ion_inzage` scope demands these credentials. The data
 holder's authorization server publishes this presentation definition. The data user's Nuts node
 fetches it and builds a Verifiable Presentation that satisfies it. Only then is a token issued. The
 presentation definition requires:
 
-- The organization identity, from either an `X509Credential` or the URA Credential and the AGB
-  Credential. If the data user holds both, its Nuts node presents the `X509Credential`.
-- The Zorgaanbiedertype Credential.
+- The organization credentials listed in [Required Credentials](#required-credentials). If the
+  data user holds both an `X509Credential` and the URA Credential, its Nuts node presents the
+  `X509Credential`, and the data holder uses the URA from the `X509Credential`.
 - The `NutsEmployeeCredential`.
-- The `HinqBsnCredential`.
+- The `BsnCredential`.
 
 The presentation definition is published as a Nuts policy file in the
 [`policy/`](https://github.com/formelio/nl-hinq-ion-inzage-ig/tree/main/policy) directory of this
@@ -174,29 +165,23 @@ repository. The data holder loads it into its Nuts node.
 ##### Organization Credentials
 
 The data user must present the [required credentials](#required-credentials). Their fields are
-described in [Credentials & Issuance](credentials.html#credential-specifications). When the PDP
-introspects the token, it gets the URA and the Zorgaanbiedertype back. With the HINQ-issued
-credentials, it also gets the AGB. The PDP uses the URA
-and the Zorgaanbiedertype for the consent check. See [Consent](#consent).
+described in [Credentials](credentials.html#credential-specifications). When the PDP introspects
+the token, it gets the URA and the Zorgaanbiedertype back.
 
 ##### NutsEmployeeCredential
 
-This credential federates the identity of the healthcare professional to the data holder. The data
-user's system self-attests it. [Healthcare Professional](#healthcare-professional) describes why it
-is needed and how the data user fills it.
+[Healthcare Professional](#healthcare-professional) describes why this credential is needed and how
+the data user fills it. When the PDP introspects the token, it gets the professional's identifier,
+name and role back. The data holder records them in its audit log.
 
-When the PDP introspects the token, it gets the professional's identifier, name and role back. The
-PDP uses the identifier for the consent check. See [Consent](#consent). The data holder records the
-identifier, name and role in its audit log.
-
-##### HinqBsnCredential
+##### BsnCredential
 
 Every access token in this use case is bound to a single patient. The data user binds the token by
-including a `HinqBsnCredential` in the access-token request. This credential carries the patient's
-BSN. Its fields are listed in [HinqBsnCredential](credentials.html#hinqbsncredential).
+including a `BsnCredential` in the access-token request. This credential carries the patient's
+BSN. Its fields are listed in [BsnCredential](credentials.html#bsncredential).
 
-When the PDP introspects the token at the data holder's Nuts node, it gets the BSN back. The PDP uses
-it for the consent check and passes it on with the request.
+When the PDP introspects the token at the data holder's Nuts node, it gets the BSN back. The PDP
+passes it on with the request.
 
 **Why patient-bound tokens.** In Zorginzage, and by default in Nuts, an access token is bound to the
 organization and the use case. The data holder derives the patient from each request. Nuts leaves this
@@ -213,7 +198,7 @@ for the following reasons:
   PDP does not read request bodies. The token gives the PDP the BSN for every request, including the
   patient search.
 
-The `HinqBsnCredential` is self-attested. The data holder trusts the data user to provide the correct
+The `BsnCredential` is self-attested. The data holder trusts the data user to provide the correct
 BSN. The data holder still checks consent for this patient, data user and professional. See
 [Consent](#consent). The rules for the data user are listed in [Conformance](#conformance).
 
@@ -231,8 +216,9 @@ The access rules are:
   [DPoP Proof](transactions.html#dpop-proof).
 - Patient context is mandatory. The access token **MUST** be bound to a patient. The PDP takes the
   patient's BSN from the token, not from the request.
-- The data holder **MUST** only return data of the patient the access token is bound to. A request
-  that identifies another patient returns no data.
+- The data holder **MUST** only return data of the patient the access token is bound to. The data
+  user does not have to identify the patient in the request. A request that identifies another
+  patient returns no data.
 - Explicit patient consent **MUST** be checked before returning data. See [Consent](#consent).
 
 **Why DPoP.** A Bearer token can be used by anyone who holds it. A DPoP token is bound to a key of
@@ -251,7 +237,7 @@ of this information.
 
 | Information | Source |
 |-------------|--------|
-| The BSN of the patient | The `HinqBsnCredential` |
+| The BSN of the patient | The `BsnCredential` |
 | The URA of the requesting organization | The URA credential or the `X509Credential` |
 | The Zorgaanbiedertype of the requesting organization | The Zorgaanbiedertype credential |
 | The identifier of the healthcare professional | The `NutsEmployeeCredential` |
@@ -272,12 +258,16 @@ baggage: audit.event.id=3f2c8a1e-6b4d-4e9a-9c1f-2a7d5e8b0c44
 ```
 
 - Every FHIR request **MUST** carry the `baggage` header with an `audit.event.id`. The data holder
-  rejects a request without it, or with an id that is not a UUID, with `400 Bad Request`.
+  rejects a request without it, or with an id that is not a version 4 UUID, with
+  `400 Bad Request`.
 - One id stands for one action of the healthcare professional, such as opening a patient. All FHIR
   requests of that action carry the same id. These are the data requests, their pages and the
   optional patient search.
-- The id **MUST** be a UUID, as defined in [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562), in
-  its text form. It is the id of the matching event in the data user's own audit log.
+- The id **MUST** be a randomly generated UUID. This is version 4 as defined in
+  [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562), in its text form. Other versions, such as
+  version 1, contain a timestamp or a system identifier. That makes the id predictable, which could
+  help an attacker cover their tracks in the audit logs.
+- The id is the id of the matching event in the data user's own audit log.
 - The data holder records the id with its own audit events of the request.
 
 The token request does not carry the id. The token request goes to the data user's own Nuts node.
@@ -295,8 +285,7 @@ The data user:
 
 - **MUST** include a `NutsEmployeeCredential` in the access-token request.
 - **MUST** request a separate access token for every patient.
-- **MUST** include a `HinqBsnCredential` with the patient's BSN in the access-token request.
-- **MUST** provide all information listed in [Consent](#consent).
+- **MUST** include a `BsnCredential` with the patient's BSN in the access-token request.
 - **MUST** send an [audit event id](#audit-event-id) with every FHIR request.
 - **MUST** only request data for a patient with whom the healthcare professional has a treatment
   relationship. The data holder does not verify the treatment relationship. The data user remains

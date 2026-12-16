@@ -1,6 +1,6 @@
 This page lists the steps a data user follows to connect to HINQ ION for the `ion_inzage` use
 case. After the last step, the data user retrieves data for a test patient. Why each step is needed
-is described in [Exchange Architecture](exchange.html) and [Credentials & Issuance](credentials.html).
+is described in [Exchange Architecture](exchange.html) and [Credentials](credentials.html).
 The requests themselves are explained in [Transactions](transactions.html).
 
 ### Overview
@@ -36,8 +36,7 @@ environment are not valid in the other.
   hierarchy. It is used for mTLS on the FHIR requests.
 - An application that authenticates healthcare professionals in its own user session.
 - `curl`, `jq` and `uuidgen`, to run the test requests in [Step 6](#step-6-test-the-connection).
-- Optional: a UZI server certificate, to use an `X509Credential` instead of the URA and AGB
-  credentials.
+- Optional: a UZI server certificate, to use an `X509Credential` instead of the URA credential.
 
 ### Connection Details
 
@@ -50,7 +49,6 @@ determined yet. HINQ provides the real values.
 | HINQ FHIR base URL | `https://fhir.acc.example.hinq.nl/fhir` | `https://fhir.example.hinq.nl/fhir` |
 | Scope | `ion_inzage` | `ion_inzage` |
 | HINQ e-mail address | `credentials@example.hinq.nl` | `credentials@example.hinq.nl` |
-| HINQ JSON-LD context URL | `https://example.hinq.nl/credentials/v1` | `https://example.hinq.nl/credentials/v1` |
 | Test patient with consent | BSN `123456782` | Not applicable |
 | Test patient without consent | BSN `111222333` | Not applicable |
 
@@ -80,47 +78,10 @@ http:
     address: :8081
   public:
     address: :8080
-
-jsonld:
-  contexts:
-    remoteallowlist:
-      # Nuts defaults. Setting remoteallowlist replaces them, so they are repeated here.
-      - https://schema.org
-      - https://www.w3.org/2018/credentials/v1
-      - https://w3c-ccg.github.io/lds-jws2020/contexts/lds-jws2020-v1.json
-      - https://w3id.org/vc/status-list/2021/v1
-      # HINQ context
-      - https://example.hinq.nl/credentials/v1
 ```
 
 - **`url`** is the public HTTPS URL of your Nuts node. It becomes part of your organization's DID.
 - **`didmethods`** enables only `did:web`. The use case does not use `did:nuts`.
-- **`jsonld.contexts.remoteallowlist`** allows the node to fetch the HINQ JSON-LD context from its
-  URL. See [JSON-LD Context](credentials.html#json-ld-context) for why the context is needed.
-
-**Alternative: a local copy of the context.** The context URL is a placeholder and is not published
-yet. Until it is, load the context from a local file with `localmapping` instead of
-`remoteallowlist`. Download
-[`hinq-credentials-v1.jsonld`](https://github.com/formelio/nl-hinq-ion-inzage-ig/blob/main/jsonld/hinq-credentials-v1.jsonld)
-and place it at the mapped path:
-
-```yaml
-jsonld:
-  contexts:
-    localmapping:
-      # Nuts defaults. Setting localmapping replaces them, so they are repeated here.
-      https://nuts.nl/credentials/2024: assets/contexts/nuts-2024.ldjson
-      https://nuts.nl/credentials/v1: assets/contexts/nuts.ldjson
-      https://schema.org: assets/contexts/schema-org-v13.ldjson
-      https://w3c-ccg.github.io/lds-jws2020/contexts/lds-jws2020-v1.json: assets/contexts/lds-jws2020-v1.ldjson
-      https://w3id.org/vc/status-list/2021/v1: assets/contexts/w3c-statuslist2021.ldjson
-      https://www.w3.org/2018/credentials/v1: assets/contexts/w3c-credentials-v1.ldjson
-      # HINQ context
-      https://example.hinq.nl/credentials/v1: /nuts/config/contexts/hinq-credentials-v1.jsonld
-```
-
-The node loads the local file at startup and fails to start when the file is missing. A local copy
-also pins the version of the context.
 
 The reverse proxy **MUST** forward the following paths of the public interface over HTTPS:
 
@@ -139,9 +100,6 @@ The server certificate on the reverse proxy **MUST** be issued by a publicly tru
 Nuts node checks it against the standard trust store of its operating system, and a PKIoverheid
 certificate is not in that trust store. HINQ's Nuts endpoint also uses a publicly trusted
 certificate, so your Nuts node needs no extra root certificates.
-
-The traffic between your Nuts node and HINQ's Nuts node does not need mTLS. Only the FHIR requests
-do. See [Step 5](#step-5-configure-mtls-for-fhir-requests).
 
 Restart the node and check that it is healthy:
 
@@ -180,23 +138,24 @@ presentations.
 
 ### Step 3: Obtain the Organization Credentials
 
-Request the credentials from HINQ by e-mail:
+Request the credentials from HINQ by e-mail. HINQ only accepts the request from a known contact
+person of your organization.
 
 - **To:** `credentials@example.hinq.nl` **Placeholder.**
 - **Subject:** `HINQ Nuts v6 Credentials`
 - **Content:**
   - the URA of the organization
-  - the AGB code of the organization
   - the organization type, a code from the OrganisatieTypeCodelijst such as `Z3`
   - the DID from [Step 2](#step-2-create-the-organization-subject)
 
-HINQ checks the details and sends back the `HinqUraCredential`, the `HinqAgbCredential` and the
-`HinqHealthcareProviderRoleTypeCredential`. Their content is described in
+Your organization is responsible for the correctness of these details. HINQ checks the details, as
+described in [Issuance & Lifecycle](issuance.html#checks), and sends back the `UraCredential` and the
+`HealthcareProviderRoleTypeCredential`. Their content is described in
 [Credential Specifications](credentials.html#credential-specifications).
 
 **With a UZI server certificate.** You can create an `X509Credential` instead of requesting the URA
-and AGB credentials. Mention this in the e-mail. HINQ then only issues the
-`HinqHealthcareProviderRoleTypeCredential`, which is always required.
+credential. Mention this in the e-mail, and still send the URA. HINQ then issues only the
+`HealthcareProviderRoleTypeCredential`, which is always required.
 
 Create the `X509Credential` with the
 [go-didx509-toolkit](https://github.com/nuts-foundation/go-didx509-toolkit):
@@ -219,21 +178,13 @@ See [X509Credential](credentials.html#x509credential) for its content.
 
 ### Step 4: Load the Credentials into the Wallet
 
-Load every credential into the wallet of your organization's subject. A JSON-LD credential is sent as
-a JSON object:
+Load every credential into the wallet of your organization's subject. All credentials are JWTs,
+both the HINQ credentials and the `X509Credential`. A JWT credential is sent as a JSON string:
 
 ```bash
 curl -X POST http://internal-nuts-base/internal/vcr/v2/holder/organization-a/vc \
   -H "Content-Type: application/json" \
-  -d @hinq-ura-credential.json
-```
-
-A JWT credential, such as the `X509Credential`, is sent as a JSON string:
-
-```bash
-curl -X POST http://internal-nuts-base/internal/vcr/v2/holder/organization-a/vc \
-  -H "Content-Type: application/json" \
-  -d "\"$(cat x509-credential.jwt)\""
+  -d "\"$(cat hinq-ura-credential.jwt)\""
 ```
 
 The node responds with `204 No Content` when the credential is stored. It only accepts a credential
@@ -246,8 +197,8 @@ Check the content of the wallet:
 curl http://internal-nuts-base/internal/vcr/v2/holder/organization-a/vc
 ```
 
-The wallet **MUST** hold either the URA and AGB credentials or an `X509Credential`, and always the
-Zorgaanbiedertype credential.
+The wallet **MUST** hold the organization credentials listed in
+[Required Credentials](exchange.html#required-credentials).
 
 **Renewal.** HINQ re-issues the credentials every year. Load the new credentials, then delete the old
 ones. When the wallet holds two matching credentials of the same type, the Nuts node presents the
@@ -285,7 +236,9 @@ without consent last.
 #### Request an Access Token
 
 Request an access token for the test patient with consent. Fill in the `NutsEmployeeCredential` with
-a test user of your application.
+a test user of your application. Pass the self-attested credentials in the `credentials` field. Your
+Nuts node adds them to the Verifiable Presentation, next to the organization credentials from the
+wallet.
 
 ```bash
 RESPONSE=$(curl -s -X POST \
@@ -307,7 +260,7 @@ RESPONSE=$(curl -s -X POST \
       },
       {
         "@context": ["https://www.w3.org/2018/credentials/v1", "https://example.hinq.nl/credentials/v1"],
-        "type": ["VerifiableCredential", "HinqBsnCredential"],
+        "type": ["VerifiableCredential", "BsnCredential"],
         "credentialSubject": { "bsn": "123456782" }
       }
     ]
@@ -343,11 +296,11 @@ The first argument is the HTTP method. The second is the URL without query param
 
 #### Search for the Patient
 
-Every FHIR request carries an audit event id. All requests of this test belong to one action, so
-they use the same id. See [Audit Event Id](exchange.html#audit-event-id).
+All requests of this test belong to one action, so they share one
+[audit event id](exchange.html#audit-event-id). The id **MUST** be a version 4 UUID.
 
 ```bash
-AUDIT_ID=$(uuidgen)
+AUDIT_ID=$(uuidgen -r)
 URL=https://fhir.acc.example.hinq.nl/fhir/Patient/_search
 curl -X POST "$URL" \
   --cert client.pem --key client.key --cacert pkioverheid-g1-root.pem \
@@ -395,7 +348,7 @@ The connection works when the first three requests succeed and the last one is d
 |---------|--------------|-----|
 | Token request returns `412` | The wallet does not hold the credentials the presentation definition requires. | Check the wallet. See [Step 4](#step-4-load-the-credentials-into-the-wallet). |
 | Token request returns `400` | A parameter is wrong, or the self-attested credentials do not match the presentation definition. | Check the request body against [Access Token Request](transactions.html#access-token-request). |
-| Token request returns `502` | HINQ's authorization server rejected the request. | Check that the HINQ JSON-LD context is loaded and that your DID document is publicly reachable with a publicly trusted certificate. |
+| Token request returns `502` | HINQ's authorization server rejected the request. | Check that your DID document is publicly reachable with a publicly trusted certificate. |
 | Token request returns `503` | HINQ's authorization server cannot be reached. | Check the authorization server URL and outbound network access. |
 | Loading a credential returns `400` | The credential is invalid, or `credentialSubject.id` is not your DID. | Check that HINQ issued it to the DID of your subject. |
 | TLS handshake fails on a FHIR request | The client certificate is missing or not issued under G1 or G4, or the G1 root is not trusted. | See [Step 5](#step-5-configure-mtls-for-fhir-requests). |
@@ -403,7 +356,6 @@ The connection works when the first three requests succeed and the last one is d
 | FHIR request returns `401` | The access token is missing, invalid or expired, or the DPoP proof is missing or invalid. | Request a new access token. Create a new proof for every request, with the exact method and the URL without query parameters. Send the token with the `DPoP` scheme, not `Bearer`. |
 | FHIR request returns `403` | Access is denied, for example because the patient has no consent. | Check that the patient has given consent. |
 | FHIR request returns an empty Bundle | The patient search or the `patient` parameter is for another patient than the access token is bound to. | Request the token for the same BSN as the search. |
-| FHIR request returns `429` | The data user sent too many requests. | Wait for the time in the `Retry-After` header. |
 | FHIR request returns `502`, `503` or `504` | A source system, the consent check or the HINQ ION service is not available. | Retry later. See [Errors](transactions.html#errors). |
 
 ### Going to Production

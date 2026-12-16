@@ -1,9 +1,9 @@
 ### Overview
 
 This implementation guide describes the agreements and specifications for making **HINQ ION** data
-available to requesting parties in a generic, reusable way. It lets a data user retrieve the data
-that HINQ ION makes available on behalf of source healthcare organizations, in a secure and
-auditable way. The data user is a care provider with a treatment relationship with the patient.
+available to requesting parties in a generic, reusable way. HINQ ION is a gateway to the source
+systems of healthcare organizations. The data user retrieves the data through HINQ ION in a secure
+and auditable way. The data user is a care provider with a treatment relationship with the patient.
 
 In this pilot stage, the source system is **Medicom**, a huisartsinformatiesysteem, and the data
 users are the **Rivo-Noord** region viewers. The data is huisarts data. See [Dataset](dataset.html). The longer-term ambition is for this guide to serve as a generic specification for
@@ -14,18 +14,16 @@ specifications, Zorginzage and 360°-graden, and is largely derived from them.
 
 This guide is a proposition for a production-grade pilot on a relatively small scale: a select set
 of organizations exchanging Medicom data with the Rivo-Noord viewers. It is a plan for what can be
-piloted with the building blocks available today. There is no commitment to use it, to bring it
-live, or to follow the Zorginzage governance, release schedule or planning. The architectural
-choices are made for what is practical and usable for this pilot, which is why the guide is
-versioned below 1.0. The current version is 0.3.0. The changes per version are listed in
+piloted with the building blocks available today. The architectural choices are made for what is
+practical and usable for this pilot, which is why the guide is versioned below 1.0. The current version is 0.4.0. The changes per version are listed in
 [History](changes.html). The guiding principle is to reuse the building blocks that already exist.
 
 > **Versioning rule.** This specification is sized for a small pilot. Several choices are
 > deliberate pilot simplifications and are expected to change as the scope grows. Addressing is out
-> of scope, so the endpoints are configured instead of discovered. The URA, AGB and Zorgaanbiedertype
-> credentials are issued by HINQ instead of by a national authority. When the pilot grows beyond a handful of
-> organizations, or when a national URA issuer becomes available, a new version is created to adopt
-> it.
+> of scope, so the endpoints are configured instead of discovered. The URA and Zorgaanbiedertype
+> credentials are issued by HINQ instead of by a national authority. When the pilot grows beyond a
+> handful of organizations, or when a national URA issuer becomes available, a new version is
+> created to adopt it.
 
 ### Relationship to the Zorginzage Specification
 
@@ -40,12 +38,13 @@ this pilot deviates from Zorginzage, the deviation is stated explicitly. The dev
   [Addressing](exchange.html#addressing).
 - **Only gericht bevragen.** There is a single known data holder. See
   [Exchange Pattern](exchange.html#exchange-pattern-gericht-bevragen).
-- **HINQ-issued organization credentials.** HINQ issues the URA, AGB and Zorgaanbiedertype
-  credentials. An `X509Credential` from a UZI server certificate is accepted as an alternative. See
-  [Healthcare Organization](exchange.html#healthcare-organization).
+- **HINQ-issued organization credentials.** HINQ issues the URA and Zorgaanbiedertype
+  credentials. An `X509Credential` from a UZI server certificate is accepted as an alternative to
+  the URA credential. See [Healthcare Organization](exchange.html#healthcare-organization) and
+  [Issuance & Lifecycle](issuance.html).
 - **Patient-bound access tokens.** In Zorginzage, an access token is bound to one organization. In
-  this specification, each token is also bound to one patient through the `HinqBsnCredential`. See
-  [HinqBsnCredential](exchange.html#hinqbsncredential).
+  this specification, each token is also bound to one patient through the `BsnCredential`. See
+  [BsnCredential](exchange.html#bsncredential).
 
 ### Key Technical Choices
 
@@ -66,30 +65,28 @@ this pilot deviates from Zorginzage, the deviation is stated explicitly. The dev
 - **Mutual TLS.** The FHIR requests use mutual TLS with PKIoverheid certificates. See
   [Network Security](exchange.html#network-security).
 
-### HINQ as Credential Issuer
-
-To keep onboarding short in this pilot, HINQ acts as the issuer of the URA, AGB and Zorgaanbiedertype
-credentials. They authenticate the data user's organization and provide the details for the consent
-check. This avoids blocking on slower-moving national identity infrastructure. An organization with
-a UZI server certificate can use an `X509Credential` instead of the URA and AGB credentials. See
-[Healthcare Organization](exchange.html#healthcare-organization) for the credential set.
-
 ### Participating Parties and Roles
 
 The use case has two roles:
 
 - **Data holder.** Vastleggen / beschikbaarstellen, which means record and make available. After
-  authentication and authorization, HINQ ION makes the data of the source system available to a data
-  user.
+  authentication and authorization, HINQ ION makes the data of the source systems available to a
+  data user.
 - **Data user.** Raadplegen / tonen, which means consult and display. The data user requests the
   data from HINQ ION and displays it to the healthcare professional. In this pilot, the data user is
   a Rivo-Noord viewer.
 
 There is no mandatory reciprocity. A participant does not have to implement both roles.
 
+Behind HINQ ION are the **source healthcare organizations**. Their source systems hold the data.
+HINQ ION does not hold the data itself. At every request, it retrieves the data from the source
+system on behalf of the source organization. Every source organization has its own Nuts identity
+at HINQ ION. The data user only exchanges with HINQ ION, and HINQ ION handles the authorization
+towards the source systems.
+
 | Party | Data holder | Data user |
 |-------|:--:|:--:|
-| HINQ ION (Medicom source data) | ✓ |   |
+| HINQ ION, gateway to the Medicom source systems | ✓ |   |
 | Rivo-Noord region viewer(s)     |   | ✓ |
 
 HINQ is the owner of this specification and the trusted issuer of the organization credentials.
@@ -98,8 +95,10 @@ HINQ is the owner of this specification and the trusted issuer of the organizati
 
 - [Exchange Architecture](exchange.html): the technical agreements. These are the exchange pattern,
   identification, authentication, addressing, access control, consent and network security.
-- [Credentials & Issuance](credentials.html): the credentials, how HINQ issues the organization
-  credentials, and their validity, renewal and revocation.
+- [Credentials](credentials.html): the specification of the credentials. These are their types,
+  fields, meaning and format.
+- [Issuance & Lifecycle](issuance.html): the issuance governance of the organization credentials.
+  This is why HINQ is the issuer, what HINQ checks, and the validity, renewal and revocation.
 - [Transactions](transactions.html): the sequence diagram of the interactions, and example requests
   and responses for the access token, the DPoP proof, the patient search, the data request, paging
   and errors.

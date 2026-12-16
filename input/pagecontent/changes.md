@@ -1,7 +1,57 @@
-### Version: 0.3.0 (Current)
+### Version: 0.4.0 (Current)
 
 - [Implementation Guide](https://formelio.github.io/nl-hinq-ion-inzage-ig/)
-- [Compare to v0.2.0](https://github.com/formelio/nl-hinq-ion-inzage-ig/compare/v0.2.0...main)
+- [Compare to v0.3.0](https://github.com/formelio/nl-hinq-ion-inzage-ig/compare/v0.3.0...main)
+
+Significant changes:
+
+- **HINQ ION as a gateway.** The guide now states that HINQ ION is a gateway to the source systems
+  of the source healthcare organizations. It does not hold the data itself. It plays the data holder
+  role towards the data user and retrieves the data from the source systems. Every source
+  organization has its own Nuts identity at HINQ ION.
+- **Layers separated.** The credential specification, the issuance governance and the Nuts node
+  implementation are now kept apart. Credentials & Issuance is split into
+  [Credentials](credentials.html), which specifies the format and meaning of the credentials, and
+  the new page [Issuance & Lifecycle](issuance.html), which describes the issuance process. "Why HINQ
+  Acts as Issuer" moved from Exchange Architecture to Issuance & Lifecycle. Nuts API calls and node
+  configuration are removed from both pages. The data user's side is in Integration. HINQ's issuer
+  side is in `issuer/README.md` in the repository.
+- **Credential roles.** The roles of a credential now use the standard terms. "Signing party" is
+  now issuer and "trusted party" is now trust anchor. A third role, the authentic source, names the
+  register or system the content comes from. The Credential Overview lists it for every credential.
+- **Random audit event id.** The audit event id must be a randomly generated UUID, version 4. Other
+  UUID versions contain a timestamp or a system identifier, which makes the id predictable. The
+  data holder rejects an id that is not a version 4 UUID with `400`.
+- **JWT credentials.** HINQ issues the URA and Zorgaanbiedertype credentials as JWTs, signed
+  with `ES256`. The data user's Nuts node no longer needs the HINQ JSON-LD context, so the JSON-LD
+  configuration is removed from Integration. The presentation definition accepts `jwt_vc` with
+  `ES256` next to `PS256`.
+- **Standard organization type credential.** The Zorgaanbiedertype Credential now has the type
+  `HealthcareProviderRoleTypeCredential` of the Nuts credential catalog, instead of
+  `HinqHealthcareProviderRoleTypeCredential`. Its content is unchanged. HINQ remains the issuer, and
+  revocation stays StatusList2021.
+- **`Hinq` prefix removed.** `HinqUraCredential` and `HinqBsnCredential` are renamed to
+  `UraCredential` and `BsnCredential`. Their content is unchanged. The HINQ JSON-LD context and both
+  policy files use the new names.
+- **Organization type verified at Vektis.** HINQ checks the requested Zorgaanbiedertype against the
+  organization type that Vektis derives from the zorgsoort of the organization with this URA.
+  Before, HINQ only checked that the code exists in the OrganisatieTypeCodelijst. The data user's
+  organization remains responsible for the correctness of the details it provides.
+- **AGB removed.** The AGB Credential, `HinqAgbCredential`, is removed, and the data holder no
+  longer uses the AGB. The access decision does not need it. The `X509Credential` is now an
+  alternative to the URA Credential only. Before, it replaced the URA and AGB Credentials. The HINQ
+  JSON-LD context and the presentation definition in both policy files are changed to match.
+- **Requests from a known contact person.** HINQ only accepts a credential request from a known
+  contact person of the organization. Issuance & Lifecycle states that HINQ does not verify that the
+  organization controls the DID, and that a larger scale needs a stronger proof of DID ownership.
+- **No `429` status code.** The Errors section no longer lists `429 Too Many Requests`. When the
+  data holder would return it also depends on the source systems, and is not determined yet. A
+  later version can add it when it is needed.
+
+### Version: 0.3.0
+
+- [Implementation Guide](https://formelio.github.io/nl-hinq-ion-inzage-ig/)
+- [Compare to v0.2.0](https://github.com/formelio/nl-hinq-ion-inzage-ig/compare/v0.2.0...v0.3.0)
 
 Significant changes:
 
@@ -98,7 +148,7 @@ always gericht bevragen, and organization credentials (URA, AGB and Zorgaanbiede
 HINQ.
 
 <!-- Template for future entries:
-### Version: 0.4.0
-- [Compare to v0.3.0](https://github.com/formelio/nl-hinq-ion-inzage-ig/compare/v0.3.0...main)
+### Version: 0.5.0
+- [Compare to v0.4.0](https://github.com/formelio/nl-hinq-ion-inzage-ig/compare/v0.4.0...main)
 - Significant changes:
 -->
