@@ -296,10 +296,10 @@ The first argument is the HTTP method. The second is the URL without query param
 #### Search for the Patient
 
 All requests of this test belong to one action, so they share one
-[audit event id](exchange.html#audit-event-id).
+[audit event id](exchange.html#audit-event-id). The id **MUST** be a version 4 UUID.
 
 ```bash
-AUDIT_ID=$(uuidgen)
+AUDIT_ID=$(uuidgen -r)
 URL=https://fhir.acc.example.hinq.nl/fhir/Patient/_search
 curl -X POST "$URL" \
   --cert client.pem --key client.key --cacert pkioverheid-g1-root.pem \
