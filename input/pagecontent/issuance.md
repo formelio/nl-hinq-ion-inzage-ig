@@ -18,6 +18,12 @@ several hundred organizations across various care sectors.
 The role is handed over once an authoritative alternative exists. Each credential is kept separate,
 so the switch can be made per credential.
 
+### Contract
+
+Issuance is backed by contracts. The region has signed contracts for this use case. Before HINQ
+issues credentials to an organization, it checks that a contract covers that organization. An
+organization without a contract does not get the credentials, so it cannot obtain an access token.
+
 ### Requesting Credentials
 
 Issuance in this pilot is a deliberately simple, manual process. It stays that way while no
@@ -26,7 +32,8 @@ automated, authoritative issuer exists.
 1. The data user sends HINQ the URA and the organization type of the organization,
    and the **DID** it requests the credentials for. How to send them is described in
    [Obtain the Organization Credentials](integration.html#step-3-obtain-the-organization-credentials).
-2. HINQ checks the details against the authentic sources. See [Checks](#checks).
+2. HINQ checks that a [contract](#contract) covers the organization, and checks the details
+   against the authentic sources. See [Checks](#checks).
 3. HINQ issues the credentials to that DID, as specified in
    [Credential Specifications](credentials.html#credential-specifications).
 4. HINQ delivers the credentials to the data user, for example by e-mail.
