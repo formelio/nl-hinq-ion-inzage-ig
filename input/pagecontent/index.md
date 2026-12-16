@@ -20,7 +20,7 @@ practical and usable for this pilot, which is why the guide is versioned below 1
 
 > **Versioning rule.** This specification is sized for a small pilot. Several choices are
 > deliberate pilot simplifications and are expected to change as the scope grows. Addressing is out
-> of scope, so the endpoints are configured instead of discovered. The URA, AGB and Zorgaanbiedertype
+> of scope, so the endpoints are configured instead of discovered. The URA and Zorgaanbiedertype
 > credentials are issued by HINQ instead of by a national authority. When the pilot grows beyond a
 > handful of organizations, or when a national URA issuer becomes available, a new version is
 > created to adopt it.
@@ -38,7 +38,7 @@ this pilot deviates from Zorginzage, the deviation is stated explicitly. The dev
   [Addressing](exchange.html#addressing).
 - **Only gericht bevragen.** There is a single known data holder. See
   [Exchange Pattern](exchange.html#exchange-pattern-gericht-bevragen).
-- **HINQ-issued organization credentials.** HINQ issues the URA, AGB and Zorgaanbiedertype
+- **HINQ-issued organization credentials.** HINQ issues the URA and Zorgaanbiedertype
   credentials. An `X509Credential` from a UZI server certificate is accepted as an alternative to
   the URA credential. See [Healthcare Organization](exchange.html#healthcare-organization) and
   [Issuance & Lifecycle](issuance.html).

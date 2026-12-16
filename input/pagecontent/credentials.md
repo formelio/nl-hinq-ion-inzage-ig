@@ -17,7 +17,6 @@ credentials are created for every access-token request.
 | Credential | Type |
 |------------|------|
 | URA Credential | `UraCredential` |
-| AGB Credential | `AgbCredential` |
 | Zorgaanbiedertype Credential | `HealthcareProviderRoleTypeCredential` |
 | X509Credential | `X509Credential` |
 | NutsEmployeeCredential | `NutsEmployeeCredential` |
@@ -36,14 +35,13 @@ Every credential has an issuer, a trust anchor and an authentic source:
 | Credential | Issuer | Trust anchor | Authentic source | How the data holder knows whom to trust |
 |------------|--------|--------------|------------------|------------------------------------------|
 | URA Credential | HINQ | HINQ | UZI register | The presentation definition requires HINQ's DID as issuer. |
-| AGB Credential | HINQ | HINQ | Vektis | The presentation definition requires HINQ's DID as issuer. |
 | Zorgaanbiedertype Credential | HINQ | HINQ | Vektis | The presentation definition requires HINQ's DID as issuer. |
 | X509Credential | The data user, with the key of its UZI server certificate | A CA of the UZI register | UZI register | The `did:x509` certificate chain must lead to a CA of the UZI register. |
 | NutsEmployeeCredential and BsnCredential | The data user | The data user | The data user's own system | Nobody else vouches for the content. The data holder trusts the data user. |
 
 ### Credential Specifications
 
-The URA, AGB and Zorgaanbiedertype Credentials share the following specifications:
+The URA and Zorgaanbiedertype Credentials share the following specifications:
 
 1. **Issuer.** HINQ issues the credentials with its `did:web` DID. This DID is not determined yet.
    The examples use the placeholder `did:web:example.hinq.nl`. The presentation definition only
@@ -127,28 +125,6 @@ organization identifier for the following reasons:
 
 See the complete example in [Credential Specifications](#credential-specifications).
 
-#### AGB Credential
-
-The AGB Credential carries the AGB code of the data user's organization. The data holder uses it
-to identify the requesting organization towards the source systems.
-
-| Field | Value |
-|-------|-------|
-| `type` | `AgbCredential` |
-| `credentialSubject.organization.agb` | The AGB code of the organization |
-
-```json
-{
-  "type": ["VerifiableCredential", "AgbCredential"],
-  "credentialSubject": {
-    "id": "did:web:example.vendor.nl:iam:organization-a",
-    "organization": {
-      "agb": "01234567"
-    }
-  }
-}
-```
-
 #### Zorgaanbiedertype Credential
 
 The Zorgaanbiedertype Credential expresses which type of healthcare organization the data user is.
@@ -200,9 +176,6 @@ ways:
   certificate chain is checked for revocation.
 - **Content.** The `credentialSubject` only contains attributes of the certificate. The URA is taken
   from the `otherName` field of the certificate's subject alternative name.
-- **No AGB.** The `otherName` field has a place for an AGB code, but it is optional. It can be
-  missing or all zeros. The data holder never uses an AGB from the `X509Credential`. The AGB always
-  comes from the AGB Credential.
 - **Validity.** The credential cannot be valid longer than the certificate.
 
 The following example shows the `credentialSubject` of the decoded JWT:
@@ -279,8 +252,7 @@ a patient is described in [BsnCredential](exchange.html#bsncredential).
 
 ### JSON-LD Context
 
-The `UraCredential`, `AgbCredential`, `HealthcareProviderRoleTypeCredential` and
-`BsnCredential` are not defined in the standard Nuts JSON-LD context. HINQ publishes a JSON-LD context that defines these types and their fields.
+The `UraCredential`, `HealthcareProviderRoleTypeCredential` and `BsnCredential` are not defined in the standard Nuts JSON-LD context. HINQ publishes a JSON-LD context that defines these types and their fields.
 
 The context file is
 [`hinq-credentials-v1.jsonld`](https://github.com/formelio/nl-hinq-ion-inzage-ig/blob/main/jsonld/hinq-credentials-v1.jsonld)

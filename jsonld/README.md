@@ -8,7 +8,6 @@ replace both when the URL is known.
 | Type | Fields |
 |------|--------|
 | `UraCredential` | `credentialSubject.organization.ura` |
-| `AgbCredential` | `credentialSubject.organization.agb` |
 | `HealthcareProviderRoleTypeCredential` | `credentialSubject.roleCodeNL` |
 | `BsnCredential` | `credentialSubject.bsn` |
 
@@ -22,7 +21,7 @@ the meaning of issued credentials. Publish a changed context under a new URL, su
 
 ## Who Uses It
 
-Only HINQ. Its Nuts node uses the context to issue the `UraCredential`, `AgbCredential` and
+Only HINQ. Its Nuts node uses the context to issue the `UraCredential` and
 `HealthcareProviderRoleTypeCredential`. The node loads it through
 `jsonld.contexts.localmapping` or `jsonld.contexts.remoteallowlist`.
 

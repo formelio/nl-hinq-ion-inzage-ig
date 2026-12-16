@@ -182,7 +182,6 @@ Content-Type: application/json
   "exp": 1793607300,
   "organization_id": "did:web:example.vendor.nl:iam:organization-a",
   "organization_ura": "12345678",
-  "organization_agb": "01234567",
   "healthcare_provider_role_type": "Z3",
   "employee_identifier": "j.doe@example.nl",
   "employee_name": "John Doe",

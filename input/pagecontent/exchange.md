@@ -81,24 +81,23 @@ processes.
 
 ##### Required Credentials
 
-The requesting organization presents the following credentials. HINQ issues the URA, AGB and
+The requesting organization presents the following credentials. HINQ issues the URA and
 Zorgaanbiedertype credentials. [Credentials](credentials.html) specifies their content.
 [Issuance & Lifecycle](issuance.html) describes how HINQ verifies, issues and maintains them.
 
 | Credential | Purpose |
 |------------|---------|
 | **URA Credential** | The primary organization identifier. |
-| **AGB Credential** | Identifies the requesting organization towards the source systems. |
 | **Zorgaanbiedertype Credential** | Expresses which type of healthcare organization the data user is. Its technical name is `HealthcareProviderRoleTypeCredential`. The data holder needs it for the consent check. |
 | **X509Credential** | A standard Nuts credential that represents the organization's UZI server certificate. The organization issues it to itself through a `did:x509` DID. It carries the URA from the certificate. HINQ does not issue it. |
 
-HINQ checks the content of the URA, AGB and Zorgaanbiedertype Credentials once, before it issues
+HINQ checks the content of the URA and Zorgaanbiedertype Credentials once, before it issues
 them. See [Checks](issuance.html#checks). At the token request, the data holder checks that these
 credentials are issued by HINQ, are not expired and are not revoked. It does not check their content
 against a register again.
 
 An organization that already has an `X509Credential` **MAY** present it instead of the URA
-Credential. The AGB Credential and the Zorgaanbiedertype Credential are always required. Filtering
+Credential. The Zorgaanbiedertype Credential is always required. Filtering
 the data by organization type is future work and is not defined in this version.
 
 HINQ acts as issuer for these credentials in this pilot. The reasons, and how an organization
@@ -167,7 +166,7 @@ repository. The data holder loads it into its Nuts node.
 
 The data user must present the [required credentials](#required-credentials). Their fields are
 described in [Credentials](credentials.html#credential-specifications). When the PDP introspects
-the token, it gets the URA, the AGB and the Zorgaanbiedertype back.
+the token, it gets the URA and the Zorgaanbiedertype back.
 
 ##### NutsEmployeeCredential
 

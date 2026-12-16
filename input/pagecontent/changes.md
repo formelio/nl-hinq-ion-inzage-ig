@@ -22,7 +22,7 @@ Significant changes:
 - **Random audit event id.** The audit event id must be a randomly generated UUID, version 4. Other
   UUID versions contain a timestamp or a system identifier, which makes the id predictable. The
   data holder rejects an id that is not a version 4 UUID with `400`.
-- **JWT credentials.** HINQ issues the URA, AGB and Zorgaanbiedertype credentials as JWTs, signed
+- **JWT credentials.** HINQ issues the URA and Zorgaanbiedertype credentials as JWTs, signed
   with `ES256`. The data user's Nuts node no longer needs the HINQ JSON-LD context, so the JSON-LD
   configuration is removed from Integration. The presentation definition accepts `jwt_vc` with
   `ES256` next to `PS256`.
@@ -30,18 +30,17 @@ Significant changes:
   `HealthcareProviderRoleTypeCredential` of the Nuts credential catalog, instead of
   `HinqHealthcareProviderRoleTypeCredential`. Its content is unchanged. HINQ remains the issuer, and
   revocation stays StatusList2021.
-- **`Hinq` prefix removed.** `HinqUraCredential`, `HinqAgbCredential` and `HinqBsnCredential` are
-  renamed to `UraCredential`, `AgbCredential` and `BsnCredential`. Their content is unchanged. The
-  HINQ JSON-LD context and both policy files use the new names.
+- **`Hinq` prefix removed.** `HinqUraCredential` and `HinqBsnCredential` are renamed to
+  `UraCredential` and `BsnCredential`. Their content is unchanged. The HINQ JSON-LD context and both
+  policy files use the new names.
 - **Organization type verified at Vektis.** HINQ checks the requested Zorgaanbiedertype against the
   organization type that Vektis derives from the zorgsoort of the organization with this URA.
   Before, HINQ only checked that the code exists in the OrganisatieTypeCodelijst. The data user's
   organization remains responsible for the correctness of the details it provides.
-- **AGB always from the AGB Credential.** The AGB Credential is now always required, also with an
-  `X509Credential`. A UZI server certificate does not reliably contain the AGB, because it can be
-  missing or all zeros. The `X509Credential` is therefore only an alternative to the URA Credential.
-  HINQ checks at issuance that the AGB is the AGB code of the organization with this URA, so the AGB
-  is tied to the URA. The presentation definition in both policy files is changed to match.
+- **AGB removed.** The AGB Credential, `HinqAgbCredential`, is removed, and the data holder no
+  longer uses the AGB. The access decision does not need it. The `X509Credential` is now an
+  alternative to the URA Credential only. Before, it replaced the URA and AGB Credentials. The HINQ
+  JSON-LD context and the presentation definition in both policy files are changed to match.
 - **No `429` status code.** The Errors section no longer lists `429 Too Many Requests`. When the
   data holder would return it also depends on the source systems, and is not determined yet. A
   later version can add it when it is needed.

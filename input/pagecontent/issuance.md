@@ -1,5 +1,5 @@
 This page describes the issuance governance of the organization credentials that HINQ issues: the
-URA, AGB and Zorgaanbiedertype Credentials. It covers why HINQ is the issuer, what HINQ checks before
+URA and Zorgaanbiedertype Credentials. It covers why HINQ is the issuer, what HINQ checks before
 it issues a credential, and how the credentials are kept up to date. It does not apply to the
 `X509Credential` or to the self-attested credentials.
 
@@ -23,7 +23,7 @@ so the switch can be made per credential.
 Issuance in this pilot is a deliberately simple, manual process. It stays that way while no
 automated, authoritative issuer exists.
 
-1. The data user sends HINQ the URA, the AGB code and the organization type of the organization,
+1. The data user sends HINQ the URA and the organization type of the organization,
    and the **DID** it requests the credentials for. How to send them is described in
    [Obtain the Organization Credentials](integration.html#step-3-obtain-the-organization-credentials).
 2. HINQ checks the details against the authentic sources. See [Checks](#checks).
@@ -39,20 +39,19 @@ sources are also listed in [Credential Overview](credentials.html#credential-ove
 | Credential | Authentic source | Check |
 |------------|------------------|-------|
 | URA Credential | UZI register | The organization exists under this URA. |
-| AGB Credential | Vektis | The requested AGB is the AGB code of the organization with this URA. This ties the AGB to the URA. |
 | Zorgaanbiedertype Credential | Vektis | The requested Zorgaanbiedertype is the organization type that Vektis derives from the zorgsoort of the organization with this URA. |
 
-HINQ does not issue the AGB Credential or the Zorgaanbiedertype Credential when the value differs,
-or when no value is known for the organization.
+HINQ does not issue the Zorgaanbiedertype Credential when the value differs, or when no value is
+known for the organization.
 
 An organization that uses an `X509Credential` still sends its URA. HINQ needs the URA to check the
-AGB and the Zorgaanbiedertype.
+Zorgaanbiedertype.
 
 ### Responsibility
 
 The checks of HINQ reduce the risk of incorrect credentials, but they do not shift the
 responsibility. The data user's organization **is responsible** for the correctness of the details
-it provides to HINQ. These are the URA, the AGB code, the organization type and the DID.
+it provides to HINQ. These are the URA, the organization type and the DID.
 
 ### Lifecycle
 
@@ -78,7 +77,7 @@ reporting changes to HINQ**. Examples are:
 
 - The organization ceases to exist.
 - The organization merges with or is acquired by another organization.
-- The URA, the AGB or the organization type changes.
+- The URA or the organization type changes.
 
 On such a report, HINQ revokes the affected credentials. Where applicable, it issues new ones.
 

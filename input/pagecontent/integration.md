@@ -144,18 +144,17 @@ Request the credentials from HINQ by e-mail:
 - **Subject:** `HINQ Nuts v6 Credentials`
 - **Content:**
   - the URA of the organization
-  - the AGB code of the organization
   - the organization type, a code from the OrganisatieTypeCodelijst such as `Z3`
   - the DID from [Step 2](#step-2-create-the-organization-subject)
 
 Your organization is responsible for the correctness of these details. HINQ checks the details, as
-described in [Issuance & Lifecycle](issuance.html#checks), and sends back the `UraCredential`, the `AgbCredential` and the
+described in [Issuance & Lifecycle](issuance.html#checks), and sends back the `UraCredential` and the
 `HealthcareProviderRoleTypeCredential`. Their content is described in
 [Credential Specifications](credentials.html#credential-specifications).
 
 **With a UZI server certificate.** You can create an `X509Credential` instead of requesting the URA
-credential. Mention this in the e-mail, and still send the URA. HINQ then issues the
-`AgbCredential` and the `HealthcareProviderRoleTypeCredential`, which are always required.
+credential. Mention this in the e-mail, and still send the URA. HINQ then issues only the
+`HealthcareProviderRoleTypeCredential`, which is always required.
 
 Create the `X509Credential` with the
 [go-didx509-toolkit](https://github.com/nuts-foundation/go-didx509-toolkit):

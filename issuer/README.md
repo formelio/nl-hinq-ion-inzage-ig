@@ -1,6 +1,6 @@
 # Issuing the HINQ Credentials on the Nuts Node
 
-This directory describes how HINQ's Nuts node issues and revokes the URA, AGB and Zorgaanbiedertype
+This directory describes how HINQ's Nuts node issues and revokes the URA and Zorgaanbiedertype
 Credentials. It is the implementation of the process on the
 [Issuance & Lifecycle](https://formelio.github.io/nl-hinq-ion-inzage-ig/issuance.html) page. The
 content of the credentials is specified on the
@@ -52,9 +52,8 @@ curl -X POST http://internal-nuts-base/internal/vcr/v2/issuer/vc \
 
 The response is the credential as a JWT. HINQ delivers it to the data user.
 
-The `AgbCredential` and the `HealthcareProviderRoleTypeCredential` are issued the same way, with
-their own `type` and `credentialSubject`. The `HealthcareProviderRoleTypeCredential` has
-`roleCodeNL` directly in the `credentialSubject`.
+The `HealthcareProviderRoleTypeCredential` is issued the same way, with its own `type` and
+`credentialSubject`. It has `roleCodeNL` directly in the `credentialSubject`.
 
 ## Revoke a Credential
 
