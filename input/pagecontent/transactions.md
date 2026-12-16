@@ -414,17 +414,18 @@ following status codes:
 | `400 Bad Request` | The request does not follow the rules of the transaction or the CapabilityStatement. Examples are a GET-based patient search, a patient search that is not on BSN, a request without a valid `audit.event.id`, a read request on a single resource, and a resource type or search parameter that the CapabilityStatement does not list. |
 | `401 Unauthorized` | The access token is missing, invalid or expired. Introspection returns `"active": false`. The same applies when the DPoP proof is missing or invalid, or when the token is not a DPoP token. |
 | `403 Forbidden` | The access token is valid, but the request does not meet the access rules. An example is a missing consent. |
-| `429 Too Many Requests` | The data user sent too many requests. The `Retry-After` header says how many seconds to wait. HINQ sets the limits. |
 | `502 Bad Gateway` | A source system returned an invalid response. |
 | `503 Service Unavailable` | The HINQ ION service or the consent check is temporarily not available. |
 | `504 Gateway Timeout` | A source system did not respond in time. |
 
 A `400`, `401` or `403` is not resolved by repeating the same request. After a `401`, the data user
-requests a new access token or creates a new DPoP proof. A `429`, `502`, `503` or `504` is
-temporary. The data user **MAY** retry the request with a new DPoP proof after a delay. It **SHOULD**
-increase the delay with every retry.
+requests a new access token or creates a new DPoP proof. A `502`, `503` or `504` is temporary. The
+data user **MAY** retry the request with a new DPoP proof after a delay. It **SHOULD** increase the
+delay with every retry.
 
-The response body is a FHIR `OperationOutcome`.
+The response body is a FHIR `OperationOutcome`. The examples below show its structure. Their
+`diagnostics` texts are only examples. The real texts can differ, so the data user **SHOULD NOT**
+depend on them. It handles the error by the HTTP status code.
 
 For a `400`, the `OperationOutcome` says what is wrong with the request:
 

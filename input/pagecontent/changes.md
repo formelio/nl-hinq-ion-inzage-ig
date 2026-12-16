@@ -40,6 +40,9 @@ Significant changes:
   HINQ checks the AGB at issuance against ZorgAB, looked up by the URA, so the AGB is tied to the
   URA. Before, HINQ checked the AGB against Vektis. The presentation definition in both policy files
   is changed to match.
+- **No `429` status code.** The Errors section no longer lists `429 Too Many Requests`. When the
+  data holder would return it also depends on the source systems, and is not determined yet. A
+  later version can add it when it is needed.
 
 ### Version: 0.3.0
 

@@ -356,7 +356,6 @@ The connection works when the first three requests succeed and the last one is d
 | FHIR request returns `401` | The access token is missing, invalid or expired, or the DPoP proof is missing or invalid. | Request a new access token. Create a new proof for every request, with the exact method and the URL without query parameters. Send the token with the `DPoP` scheme, not `Bearer`. |
 | FHIR request returns `403` | Access is denied, for example because the patient has no consent. | Check that the patient has given consent. |
 | FHIR request returns an empty Bundle | The patient search or the `patient` parameter is for another patient than the access token is bound to. | Request the token for the same BSN as the search. |
-| FHIR request returns `429` | The data user sent too many requests. | Wait for the time in the `Retry-After` header. |
 | FHIR request returns `502`, `503` or `504` | A source system, the consent check or the HINQ ION service is not available. | Retry later. See [Errors](transactions.html#errors). |
 
 ### Going to Production
