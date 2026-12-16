@@ -234,8 +234,9 @@ the uniqueness of the proof. When the proof is invalid, the response has `"valid
 ### Patient Search
 
 The patient search is optional. The data user searches for the patient by BSN to retrieve the
-`Patient` resource, with the huisarts and the huisartsenpraktijk. The data requests do not need the
-result.
+`Patient` resource. A plain search returns only the `Patient`. With
+`_include=Patient:general-practitioner`, it also returns the huisarts and the huisartsenpraktijk.
+The data requests do not need the result.
 
 **Rules**
 
