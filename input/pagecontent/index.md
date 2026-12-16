@@ -14,10 +14,8 @@ specifications, Zorginzage and 360°-graden, and is largely derived from them.
 
 This guide is a proposition for a production-grade pilot on a relatively small scale: a select set
 of organizations exchanging Medicom data with the Rivo-Noord viewers. It is a plan for what can be
-piloted with the building blocks available today. There is no commitment to use it, to bring it
-live, or to follow the Zorginzage governance, release schedule or planning. The architectural
-choices are made for what is practical and usable for this pilot, which is why the guide is
-versioned below 1.0. The current version is 0.4.0. The changes per version are listed in
+piloted with the building blocks available today. The architectural choices are made for what is
+practical and usable for this pilot, which is why the guide is versioned below 1.0. The current version is 0.4.0. The changes per version are listed in
 [History](changes.html). The guiding principle is to reuse the building blocks that already exist.
 
 > **Versioning rule.** This specification is sized for a small pilot. Several choices are
@@ -82,9 +80,9 @@ There is no mandatory reciprocity. A participant does not have to implement both
 
 Behind HINQ ION are the **source healthcare organizations**. Their source systems hold the data.
 HINQ ION does not hold the data itself. At every request, it retrieves the data from the source
-system on behalf of the source organization. Every source organization has its own Nuts identity at HINQ ION. In this pilot, there is one source
-organization, which uses Medicom, so there is one Nuts identity. The data user only exchanges with
-HINQ ION, and HINQ ION handles the authorization towards the source systems.
+system on behalf of the source organization. Every source organization has its own Nuts identity
+at HINQ ION. The data user only exchanges with HINQ ION, and HINQ ION handles the authorization
+towards the source systems.
 
 | Party | Data holder | Data user |
 |-------|:--:|:--:|

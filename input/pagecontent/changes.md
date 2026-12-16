@@ -8,7 +8,7 @@ Significant changes:
 - **HINQ ION as a gateway.** The guide now states that HINQ ION is a gateway to the source systems
   of the source healthcare organizations. It does not hold the data itself. It plays the data holder
   role towards the data user and retrieves the data from the source systems. Every source
-  organization has its own Nuts identity at HINQ ION. The pilot has one source organization.
+  organization has its own Nuts identity at HINQ ION.
 - **Layers separated.** The credential specification, the issuance governance and the Nuts node
   implementation are now kept apart. Credentials & Issuance is split into
   [Credentials](credentials.html), which specifies the format and meaning of the credentials, and

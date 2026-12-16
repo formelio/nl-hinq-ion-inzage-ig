@@ -36,7 +36,10 @@ A data exchange consists of the following steps:
 2. **Data request.** The data user requests the patient's data, for example
    `GET {fhir_base}/Observation`. See [Data Request](#data-request).
 
-The [patient search](transactions.html#patient-search) on BSN is optional.
+The [patient search](transactions.html#patient-search) on BSN is optional, because the data
+requests are already scoped to the BSN in the [`HinqBsnCredential`](#hinqbsncredential). The data
+user does not need to find the patient first. It only uses the search to retrieve the `Patient`
+resource itself.
 
 The data holder performs three access checks. The details are in [Access Control](#access-control).
 
@@ -142,8 +145,8 @@ Access is gated in two places: at the token request and at the data request.
 #### Token Request
 
 The data user requests the access token from its own Nuts node. The access-token request contains
-the organization credentials, a `NutsEmployeeCredential` and a `HinqBsnCredential`. Together, they
-identify the requesting organization, the healthcare professional and the patient.
+the organization credentials, a `NutsEmployeeCredential` and a `HinqBsnCredential`. Together, these
+credentials identify the requesting organization, the healthcare professional and the patient.
 
 A *presentation definition* bound to the `ion_inzage` scope demands these credentials. The data
 holder's authorization server publishes this presentation definition. The data user's Nuts node

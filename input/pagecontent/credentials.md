@@ -188,16 +188,16 @@ The `X509Credential` is a standard Nuts credential. It is specified in
 organization's UZI server certificate as a Verifiable Credential. HINQ does not issue it. A data user
 that already has a UZI server certificate can present it instead of the URA Credential.
 
-The credential differs from the HINQ-issued credentials in the following ways:
+Like the HINQ-issued credentials, the credential is a JWT. It differs from them in the following
+ways:
 
 - **Issuer.** The organization signs the credential with the private key of its UZI server
   certificate. The `issuer` of the credential is a `did:x509` DID derived from that certificate. The
   trust anchor is a CA of the UZI register, and the authentic source is the UZI register. See
   [Credential Overview](#credential-overview).
-- **Format.** The credential is in JWT format. Its proof is verified with the public key of the
-  certificate.
-- **Trust.** The data holder accepts the credential when the certificate chain leads to a CA of the
-  UZI register. The certificate chain is checked for revocation.
+- **Trust.** The data holder verifies the JWT signature with the public key of the certificate. It
+  accepts the credential when the certificate chain leads to a CA of the UZI register. The
+  certificate chain is checked for revocation.
 - **Content.** The `credentialSubject` only contains attributes of the certificate. The URA is taken
   from the `otherName` field of the certificate's subject alternative name.
 - **No AGB.** The `otherName` field has a place for an AGB code, but it is optional. It can be

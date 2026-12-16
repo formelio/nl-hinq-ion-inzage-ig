@@ -6,8 +6,7 @@ organizations. It does not hold the data itself. In this pilot stage, it exposes
 the **Rivo-Noord** region viewers.
 
 - **Rendered guide:** <https://formelio.github.io/nl-hinq-ion-inzage-ig/>
-- **Status:** version 0.4.0, draft. This is a **proposition**, not a commitment to build or go
-  live. It is explicitly **not a 1.0**.
+- **Status:** version 0.4.0, draft. This is a **proposition**. It is explicitly **not a 1.0**.
 
 ## Where to Start
 
