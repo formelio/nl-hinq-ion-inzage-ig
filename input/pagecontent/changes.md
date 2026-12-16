@@ -33,16 +33,15 @@ Significant changes:
 - **`Hinq` prefix removed.** `HinqUraCredential`, `HinqAgbCredential` and `HinqBsnCredential` are
   renamed to `UraCredential`, `AgbCredential` and `BsnCredential`. Their content is unchanged. The
   HINQ JSON-LD context and both policy files use the new names.
-- **Organization type verified at ZorgAB.** HINQ checks the requested Zorgaanbiedertype against the
-  Nictiz code that ZorgAB holds for the organization's URA. ZorgAB takes it from the Vektis
-  zorgsoort. Before, HINQ only checked that the code exists in the OrganisatieTypeCodelijst. The data
-  user's organization remains responsible for the correctness of the details it provides.
+- **Organization type verified at Vektis.** HINQ checks the requested Zorgaanbiedertype against the
+  organization type that Vektis derives from the zorgsoort of the organization with this URA.
+  Before, HINQ only checked that the code exists in the OrganisatieTypeCodelijst. The data user's
+  organization remains responsible for the correctness of the details it provides.
 - **AGB always from the AGB Credential.** The AGB Credential is now always required, also with an
   `X509Credential`. A UZI server certificate does not reliably contain the AGB, because it can be
   missing or all zeros. The `X509Credential` is therefore only an alternative to the URA Credential.
-  HINQ checks the AGB at issuance against ZorgAB, looked up by the URA, so the AGB is tied to the
-  URA. Before, HINQ checked the AGB against Vektis. The presentation definition in both policy files
-  is changed to match.
+  HINQ checks at issuance that the AGB is the AGB code of the organization with this URA, so the AGB
+  is tied to the URA. The presentation definition in both policy files is changed to match.
 - **No `429` status code.** The Errors section no longer lists `429 Too Many Requests`. When the
   data holder would return it also depends on the source systems, and is not determined yet. A
   later version can add it when it is needed.
