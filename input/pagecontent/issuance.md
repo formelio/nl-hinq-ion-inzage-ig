@@ -47,6 +47,12 @@ known for the organization.
 An organization that uses an `X509Credential` still sends its URA. HINQ needs the URA to check the
 Zorgaanbiedertype.
 
+HINQ only accepts a request from a known contact person of the organization. This confirms that the
+request comes from the organization. HINQ relies on this contact person for the DID, but does not
+verify that the organization controls the DID. A swapped or mistyped DID is therefore a risk. In this
+pilot the risk is limited, because there are a few known organizations. At a larger scale, a
+stronger proof of DID ownership is needed, for example a request signed with the key of the DID.
+
 ### Responsibility
 
 The checks of HINQ reduce the risk of incorrect credentials, but they do not shift the

@@ -138,7 +138,8 @@ presentations.
 
 ### Step 3: Obtain the Organization Credentials
 
-Request the credentials from HINQ by e-mail:
+Request the credentials from HINQ by e-mail. HINQ only accepts the request from a known contact
+person of your organization.
 
 - **To:** `credentials@example.hinq.nl` **Placeholder.**
 - **Subject:** `HINQ Nuts v6 Credentials`
