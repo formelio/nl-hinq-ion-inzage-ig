@@ -1,18 +1,20 @@
 This page describes the data that a data user can retrieve, and the request for each data element.
-How the requests are authorized is described in [Exchange Architecture](exchange.html). Example
-requests and responses are in [Transactions](transactions.html). The
-[CapabilityStatement](CapabilityStatement-HINQIONDataHolder.html) lists all allowed requests in a
-machine-readable form.
+
+- [Exchange Architecture](exchange.html) describes how the requests are authorized.
+- [Transactions](transactions.html) has example requests and responses.
+- The [CapabilityStatement](CapabilityStatement-HINQIONDataHolder.html) lists all allowed requests in
+  a machine-readable form.
 
 ### Overview
 
-In this pilot stage, the data made available through HINQ ION originates from the **Medicom**
-source system. Medicom is a huisartsinformatiesysteem, so the dataset consists of huisarts data.
+In this pilot, the data comes from **Medicom**. Medicom is a huisartsinformatiesysteem, so the
+dataset consists of huisarts data.
 
-Medicom provides the data as FHIR STU3 resources, following the MedMij information standard
+Medicom provides the data as FHIR STU3 resources that follow the MedMij information standard
 [Huisartsgegevens 2.0](https://informatiestandaarden.nictiz.nl/wiki/MedMij:V2020.01/FHIR_GP_Data).
-Its profiles are in the [`nictiz.fhir.nl.stu3.zib2017`](https://simplifier.net/packages/nictiz.fhir.nl.stu3.zib2017)
-package. There is no R4 version of this information standard yet.
+The profiles are in the
+[`nictiz.fhir.nl.stu3.zib2017`](https://simplifier.net/packages/nictiz.fhir.nl.stu3.zib2017) package.
+This information standard has no R4 version yet.
 
 The HINQ ION service converts the STU3 resources to FHIR R4 and returns them to the data user. The
 R4 resources contain the data of the STU3 resources. They do not necessarily conform to the R4
@@ -41,15 +43,15 @@ source profiles start with `http://nictiz.nl/fhir/StructureDefinition/`.
 
 Every request below follows the rules of [Transactions](transactions.html).
 
-The requests are generic. They select data by resource type. Because the R4 resources
-are converted, a data user **MUST NOT** rely on `_profile` or `meta.profile` to select or recognize
-data. A data user **MAY** add the optional search parameters listed in the
+The requests select data by resource type. A data user **MUST NOT** rely on `_profile` or
+`meta.profile` to select or recognize data, because the R4 resources are converted. A data user
+**MAY** add the optional search parameters listed in the
 [CapabilityStatement](CapabilityStatement-HINQIONDataHolder.html). Other search parameters are not
 allowed.
 
-Read requests on a single resource are not supported. A reference between resources, such as a
-`Composition` that references its `Observation` lines, cannot be resolved with a read. The
-referenced resources are returned by the searches on this page or by their `_include`s.
+Read requests on a single resource are not supported, so a data user cannot resolve a reference with
+a read. An example is a `Composition` that references its `Observation` lines. The searches on this
+page and their `_include`s return the referenced resources.
 
 | Data element | Request |
 |--------------|---------|
@@ -77,8 +79,8 @@ identifier=http://fhir.nl/fhir/NamingSystem/bsn|{bsn}&_include=Patient:general-p
 
 #### Medication Agreements
 
-The response contains all medication agreements of the patient, current and past. Selecting the
-current medication is up to the data user, for example by the period of use. With
+The response contains all medication agreements of the patient, current and past. The data user
+selects the current medication itself, for example by the period of use. With
 `_include=MedicationRequest:medication`, the response also contains the `Medication` resources that
 the agreements reference.
 

@@ -5,23 +5,17 @@
 
 Significant changes:
 
-- **HINQ ION as a gateway.** The guide now states that HINQ ION is a gateway to the source systems
-  of the source healthcare organizations. It does not hold the data itself. It plays the data holder
-  role towards the data user and retrieves the data from the source systems. Every source
-  organization has its own Nuts identity at HINQ ION.
-- **Layers separated.** The credential specification, the issuance governance and the Nuts node
-  implementation are now kept apart. Credentials & Issuance is split into
-  [Credentials](credentials.html), which specifies the format and meaning of the credentials, and
-  the new page [Issuance & Lifecycle](issuance.html), which describes the issuance process. "Why HINQ
-  Acts as Issuer" moved from Exchange Architecture to Issuance & Lifecycle. Nuts API calls and node
-  configuration are removed from both pages. The data user's side is in Integration. HINQ's issuer
-  side is in `issuer/README.md` in the repository.
-- **Credential roles.** The roles of a credential now use the standard terms. "Signing party" is
-  now issuer and "trusted party" is now trust anchor. A third role, the authentic source, names the
-  register or system the content comes from. The Credential Overview lists it for every credential.
-- **Random audit event id.** The audit event id must be a randomly generated UUID, version 4. Other
-  UUID versions contain a timestamp or a system identifier, which makes the id predictable. The
-  data holder rejects an id that is not a version 4 UUID with `400`.
+- **HINQ ION as a gateway.** HINQ ION is a gateway to the source systems and does not hold the data
+  itself. Every source organization has its own Nuts identity at HINQ ION. See
+  [Participating Parties and Roles](index.html#participating-parties-and-roles).
+- **Layers separated.** Credentials & Issuance is split into [Credentials](credentials.html) and
+  [Issuance & Lifecycle](issuance.html). Nuts API calls and node configuration are now only in
+  [Integration](integration.html) for the data user, and in `issuer/README.md` in the repository for
+  HINQ.
+- **Credential roles.** "Signing party" is now issuer and "trusted party" is now trust anchor. A third
+  role, the authentic source, is new. See [Credential Overview](credentials.html#credential-overview).
+- **Random audit event id.** The audit event id must be a version 4 UUID. The data holder rejects any
+  other id with `400`. See [Audit Event Id](exchange.html#audit-event-id).
 - **JWT credentials.** HINQ issues the URA and Zorgaanbiedertype credentials as JWTs, signed
   with `ES256`. The data user's Nuts node no longer needs the HINQ JSON-LD context, so the JSON-LD
   configuration is removed from Integration. The presentation definition accepts `jwt_vc` with
@@ -33,19 +27,18 @@ Significant changes:
 - **`Hinq` prefix removed.** `HinqUraCredential` and `HinqBsnCredential` are renamed to
   `UraCredential` and `BsnCredential`. Their content is unchanged. The HINQ JSON-LD context and both
   policy files use the new names.
-- **Organization type verified at Vektis.** HINQ checks the requested Zorgaanbiedertype against the
-  organization type that Vektis derives from the zorgsoort of the organization with this URA.
-  Before, HINQ only checked that the code exists in the OrganisatieTypeCodelijst. The data user's
-  organization remains responsible for the correctness of the details it provides.
+- **Organization type verified at Vektis.** HINQ checks the requested Zorgaanbiedertype against
+  Vektis. Before, HINQ only checked that the code exists in the OrganisatieTypeCodelijst. See
+  [Checks](issuance.html#checks).
 - **AGB removed.** The AGB Credential, `HinqAgbCredential`, is removed, and the data holder no
   longer uses the AGB. The access decision does not need it. The `X509Credential` is now an
   alternative to the URA Credential only. Before, it replaced the URA and AGB Credentials. The HINQ
   JSON-LD context and the presentation definition in both policy files are changed to match.
 - **Requests from a known contact person.** HINQ only accepts a credential request from a known
-  contact person of the organization. Issuance & Lifecycle states that HINQ does not verify that the
-  organization controls the DID, and that a larger scale needs a stronger proof of DID ownership.
-- **Contract required.** Issuance & Lifecycle states that HINQ only issues credentials to an
-  organization that has a contract which covers this use case.
+  contact person of the organization. HINQ does not verify that the organization controls the DID. See
+  [Checks](issuance.html#checks).
+- **Contract required.** HINQ only issues credentials to an organization that is covered by a contract
+  for this use case. See [Contract](issuance.html#contract).
 - **No `429` status code.** The Errors section no longer lists `429 Too Many Requests`. When the
   data holder would return it also depends on the source systems, and is not determined yet. A
   later version can add it when it is needed.
@@ -58,6 +51,8 @@ Significant changes:
   DID for acceptance. See [Credential Specifications](credentials.html#credential-specifications).
 - **JSON-LD context URL.** The context has the final URL `https://hinq.nl/credentials/v1`. HINQ does
   not host the context. See [JSON-LD Context](credentials.html#json-ld-context).
+- **Clearer text.** The text of all pages is shorter and repeats less. The rules are unchanged.
+  The guide now always describes the data user as the care provider, not as the viewer.
 
 ### Version: 0.3.0
 

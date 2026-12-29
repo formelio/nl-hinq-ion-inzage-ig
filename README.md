@@ -3,7 +3,7 @@
 This repository contains the FHIR Implementation Guide for making **HINQ ION** data available to
 requesting parties over Nuts. HINQ ION is a gateway to the source systems of healthcare
 organizations. It does not hold the data itself. In this pilot stage, it exposes **Medicom** data to
-the **Rivo-Noord** region viewers.
+care providers in the **Rivo-Noord** region, who use a Rivo-Noord viewer.
 
 - **Rendered guide:** <https://formelio.github.io/nl-hinq-ion-inzage-ig/>
 - **Status:** version 0.4.0, draft. This is a **proposition**. It is explicitly **not a 1.0**.
@@ -35,7 +35,7 @@ The key deviations from Zorginzage are:
 - **Only gericht bevragen.** There is a single known data holder.
 - **HINQ-issued organization credentials.** HINQ issues the URA and Zorgaanbiedertype
   credentials. An `X509Credential` from a UZI server certificate is accepted as an alternative to
-  the URA credential.
+  the URA Credential.
 - **Patient-bound access tokens.** Each access token is bound to one patient through the
   self-attested `BsnCredential`.
 
