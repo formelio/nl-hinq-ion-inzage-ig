@@ -80,7 +80,7 @@ Dockerfile, Makefile         Local render with SUSHI and the IG Publisher
 **`policy/`.** The data holder's Nuts node loads the policy through its `policy.directory` setting.
 The policy maps the `ion_inzage` scope to the presentation definition that every access token
 request must meet. There is one directory per environment, because a Nuts node fails on a duplicate
-scope. The two files differ only in the trusted UZI CAs. See [`policy/README.md`](policy/README.md).
+scope. The two files differ only in the trusted issuers. See [`policy/README.md`](policy/README.md).
 
 **`jsonld/`.** HINQ's Nuts node loads the JSON-LD context to issue the HINQ credentials. The data
 user's Nuts node does not need it, because the credentials are JWTs. See
@@ -123,7 +123,7 @@ the same Docker image, generates the guide into `./output` and deploys it to Git
 - **Adding or removing a page.** Update `pages` and `menu` in `sushi-config.yaml`, the Organization
   of This Guide section in `input/pagecontent/index.md`, and the Guide Pages table in this README.
 - **Deviations.** The deviation lists in `index.md` and this README must stay in sync.
-- **Policy.** Make every change in both policy files, except the trusted UZI CAs.
+- **Policy.** Make every change in both policy files, except the trusted issuers.
 - **Changelog.** Record significant changes in `input/pagecontent/changes.md`. Bump `version` in
   `sushi-config.yaml` for a new release.
 - **Style.** Pages use American English.

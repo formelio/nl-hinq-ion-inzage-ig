@@ -12,7 +12,7 @@ section of the Implementation Guide. Keep the two in sync.
 | `production/ion_inzage.json` | Production |
 | `acceptance/ion_inzage.json` | Acceptance |
 
-The two files are identical except for the trusted UZI CAs of the `X509Credential`. See
+The two files are identical except for the trusted issuers. See
 [Trusted issuers](#trusted-issuers). Every other change must be made in both files.
 
 Each environment has its own directory because the Nuts node loads every `*.json` file in
@@ -64,8 +64,9 @@ Fields with an `id` are returned as claims when the data holder's PDP introspect
 
 ### Trusted Issuers
 
-- **HINQ-issued credentials:** `$.issuer` must equal HINQ's issuer DID. `did:web:example.hinq.nl` is
-  a **placeholder** in both files. It must be replaced with HINQ's issuer DID for that environment.
+- **HINQ-issued credentials:** `$.issuer` must equal HINQ's issuer DID for that environment. The
+  production DID is not determined yet, so the production file has the **placeholder**
+  `did:web:example.hinq.nl`.
 - **`X509Credential`:** `$.issuer` must be a `did:x509` DID whose chain contains one of the listed UZI
   server CAs. The hash is the base64url-encoded SHA-256 of the DER-encoded CA certificate.
 

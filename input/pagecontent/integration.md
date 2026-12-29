@@ -45,7 +45,7 @@ determined yet. HINQ provides the real values.
 
 | Name | Acceptance | Production |
 |------|------------|------------|
-| HINQ authorization server | `https://nuts.acc.example.hinq.nl/oauth2/hinq-ion` | `https://nuts.example.hinq.nl/oauth2/hinq-ion` |
+| Authorization server of source organization A | `https://nuts.acc.example.hinq.nl/oauth2/source-organization-a` | `https://nuts.example.hinq.nl/oauth2/source-organization-a` |
 | HINQ FHIR base URL | `https://fhir.acc.example.hinq.nl/fhir` | `https://fhir.example.hinq.nl/fhir` |
 | Scope | `ion_inzage` | `ion_inzage` |
 | HINQ e-mail address | `credentials@example.hinq.nl` | `credentials@example.hinq.nl` |
@@ -53,6 +53,9 @@ determined yet. HINQ provides the real values.
 | Test patient without consent | BSN `111222333` | Not applicable |
 
 All HINQ values in this table are **placeholders**. The scope is final.
+
+The examples use source organization A. [Addressing](exchange.html#addressing) describes how you get
+the other authorization servers.
 
 The examples also use these values of the data user. Replace them with your own:
 
@@ -245,7 +248,7 @@ RESPONSE=$(curl -s -X POST \
   http://internal-nuts-base/internal/auth/v2/organization-a/request-service-access-token \
   -H "Content-Type: application/json" \
   -d '{
-    "authorization_server": "https://nuts.acc.example.hinq.nl/oauth2/hinq-ion",
+    "authorization_server": "https://nuts.acc.example.hinq.nl/oauth2/source-organization-a",
     "scope": "ion_inzage",
     "token_type": "DPoP",
     "credentials": [
@@ -253,13 +256,13 @@ RESPONSE=$(curl -s -X POST \
         "@context": ["https://www.w3.org/2018/credentials/v1", "https://nuts.nl/credentials/v1"],
         "type": ["VerifiableCredential", "NutsEmployeeCredential"],
         "credentialSubject": {
-          "identifier": "test.user@example-vendor.nl",
+          "identifier": "100999",
           "name": "Test User",
           "roleName": "Huisarts"
         }
       },
       {
-        "@context": ["https://www.w3.org/2018/credentials/v1", "https://example.hinq.nl/credentials/v1"],
+        "@context": ["https://www.w3.org/2018/credentials/v1", "https://hinq.nl/credentials/v1"],
         "type": ["VerifiableCredential", "BsnCredential"],
         "credentialSubject": { "bsn": "123456782" }
       }

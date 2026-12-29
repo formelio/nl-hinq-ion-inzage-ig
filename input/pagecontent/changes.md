@@ -49,6 +49,15 @@ Significant changes:
 - **No `429` status code.** The Errors section no longer lists `429 Too Many Requests`. When the
   data holder would return it also depends on the source systems, and is not determined yet. A
   later version can add it when it is needed.
+- **Authorization server per source organization.** Every source organization has its own
+  authorization server. Before, the guide listed one for HINQ ION. See
+  [Addressing](exchange.html#addressing).
+- **Employee number.** The healthcare professional is identified by employee number. See
+  [Healthcare Professional](exchange.html#healthcare-professional).
+- **Issuer DID for acceptance.** The guide and the acceptance policy file now have HINQ's real issuer
+  DID for acceptance. See [Credential Specifications](credentials.html#credential-specifications).
+- **JSON-LD context URL.** The context has the final URL `https://hinq.nl/credentials/v1`. HINQ does
+  not host the context. See [JSON-LD Context](credentials.html#json-ld-context).
 
 ### Version: 0.3.0
 

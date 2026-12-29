@@ -55,14 +55,22 @@ The endpoints and other values a data user needs are listed in
 ### Addressing
 
 Addressing would discover the FHIR base URL and the authorization server URL of a data holder.
-**In this pilot, addressing is out of scope.** Instead, the data user is **assumed to already know
-the data holder's endpoints**. The organization configures these endpoints as fixed values. There is
-therefore no discovery step.
+**In this pilot, addressing is out of scope.** There is no discovery step. HINQ gives the endpoints
+to the data user, and the data user configures them as fixed values:
+
+- **FHIR base URL.** HINQ ION has one FHIR base URL for all source organizations.
+- **Authorization servers.** Every source organization has its own authorization server at HINQ ION.
+  HINQ gives the data user a list of the source organizations, with the authorization server URL of
+  each. Every environment has its own list.
+
+The data user requests the access token from the authorization server of the source organization
+that holds the data. An access token is valid for one source organization.
 
 There is a single known data holder, HINQ ION, and the number of participants is very small. The
 data user reaches every source organization through HINQ ION.
 Hosting a discovery service is therefore not worthwhile. It is suboptimal and adds significant
-technical complexity for little benefit at this scale.
+technical complexity for little benefit at this scale. In the future, a registry such as the
+Landelijk Register Zorgaanbieders, or LRZa, can replace the list.
 
 ### Identification and Authentication
 
@@ -107,10 +115,11 @@ obtains the credentials, are described in [Issuance & Lifecycle](issuance.html).
 
 ##### Employee Identity
 
-Healthcare professionals are identified using a local employee identifier. The local employee name
+Healthcare professionals are identified by their employee number. The organization of the
+professional issues this number, and it is unique within that organization. The local employee name
 and local employee role are added as non-identifying attributes. The role is used for audit
-logging, not for access decisions. All professionals have a local employee number. A national
-healthcare professional identifier and role are not yet available for all professionals.
+logging, not for access decisions. A national healthcare professional identifier and role are not
+yet available for all professionals.
 
 The healthcare professional's identity **MUST** be federated from the data user to the data holder.
 The data user does this by including a `NutsEmployeeCredential` in the access-token request. The
@@ -171,8 +180,8 @@ the token, it gets the URA and the Zorgaanbiedertype back.
 ##### NutsEmployeeCredential
 
 [Healthcare Professional](#healthcare-professional) describes why this credential is needed and how
-the data user fills it. When the PDP introspects the token, it gets the professional's identifier,
-name and role back. The data holder records them in its audit log.
+the data user fills it. When the PDP introspects the token, it gets the professional's employee
+number, name and role back. The data holder records them in its audit log.
 
 ##### BsnCredential
 
@@ -219,6 +228,8 @@ The access rules are:
 - The data holder **MUST** only return data of the patient the access token is bound to. The data
   user does not have to identify the patient in the request. A request that identifies another
   patient returns no data.
+- The data holder **MUST** only return data of the source organization that issued the access token.
+  The `iss` claim identifies the source organization.
 - Explicit patient consent **MUST** be checked before returning data. See [Consent](#consent).
 
 **Why DPoP.** A Bearer token can be used by anyone who holds it. A DPoP token is bound to a key of
@@ -240,7 +251,7 @@ of this information.
 | The BSN of the patient | The `BsnCredential` |
 | The URA of the requesting organization | The URA credential or the `X509Credential` |
 | The Zorgaanbiedertype of the requesting organization | The Zorgaanbiedertype credential |
-| The identifier of the healthcare professional | The `NutsEmployeeCredential` |
+| The employee number of the healthcare professional | The `NutsEmployeeCredential` |
 
 The data holder adds its own details to the consent check.
 
