@@ -13,23 +13,24 @@ RUN apt-get install -y nodejs
 RUN apt-get install -y ruby-full build-essential zlib1g-dev
 RUN gem install -N jekyll bundler
 
-# Build argument for IG Publisher version compatible with Nictiz/Simplifier profiles 
-# ARG PUBLISHER_VERSION=2.0.13
-# RUN curl -L https://github.com/HL7/fhir-ig-publisher/releases/download/${PUBLISHER_VERSION}/publisher.jar -o /usr/local/publisher.jar
+# Install the FHIR Shorthand transpiler. Pinned, so that a build does not change without a commit.
+ARG SUSHI_VERSION=3.21.1
+RUN npm i -g fsh-sushi@${SUSHI_VERSION}
 
+# Install the IG Publisher. Pinned for the same reason. The jar is kept outside /app, because the
+# publisher reports scripts and programs inside the IG folder as an error.
+# To upgrade, change both values. The checksum is the digest of publisher.jar on the release page:
+# https://github.com/HL7/fhir-ig-publisher/releases
+ARG PUBLISHER_VERSION=3.0.11
+ARG PUBLISHER_SHA256=7aa946c1f0d8c6fd46d7c3ce6b3fdde467f75030334c9191c11d5c4217b1131b
+RUN curl -fsSL https://github.com/HL7/fhir-ig-publisher/releases/download/${PUBLISHER_VERSION}/publisher.jar -o /usr/local/lib/publisher.jar \
+    && echo "${PUBLISHER_SHA256}  /usr/local/lib/publisher.jar" | sha256sum -c -
 
 RUN mkdir /app
 WORKDIR /app
 
-# Install the FHIR Shorthand transfiler:
-RUN npm i -g fsh-sushi
-
-# Download the IG publisher.
-COPY ./_updatePublisher.sh .
-RUN bash ./_updatePublisher.sh -y
-RUN chmod +x *.sh *.bat
-
 # Note: ig.ini and sushi-config.yaml should be mounted as volumes when running the container
 # This allows for configuration changes without rebuilding the image
 
-CMD ["bash", "_genonce.sh"]
+# Render without terminology validation when the terminology server is not reachable.
+CMD ["sh", "-c", "curl -sSf http://tx.fhir.org > /dev/null || TX='-tx n/a'; exec java -Dfile.encoding=UTF-8 -jar /usr/local/lib/publisher.jar -ig . $TX"]
