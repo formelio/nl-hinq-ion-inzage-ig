@@ -228,6 +228,8 @@ The access rules are:
 - The data holder **MUST** only return data of the patient the access token is bound to. The data
   user does not have to identify the patient in the request. A request that identifies another
   patient returns no data.
+- The data holder **MUST** only return data of the source organization that issued the access token.
+  The `iss` claim identifies the source organization.
 - Explicit patient consent **MUST** be checked before returning data. See [Consent](#consent).
 
 **Why DPoP.** A Bearer token can be used by anyone who holds it. A DPoP token is bound to a key of
