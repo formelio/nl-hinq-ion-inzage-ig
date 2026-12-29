@@ -22,8 +22,8 @@ Each environment has its own directory because the Nuts node loads every `*.json
 ## `ion_inzage.json`
 
 The file maps the OAuth2 scope `ion_inzage` to a presentation definition in the `organization`
-profile, with `scope_policy: profile-only`. The presentation definition says which Verifiable Credentials the data
-user must present to get an access token.
+profile. The presentation definition says which Verifiable Credentials the data user must present to
+get an access token.
 
 ### Required Credentials
 
@@ -49,9 +49,18 @@ matched in the `organization` profile, in line with existing production policies
 - `jwt_vc` with `PS256`, for the `X509Credential`.
 - `jwt_vp` with `ES256`, for the Verifiable Presentation.
 
+### Credential Subject Paths
+
+HINQ's Nuts node writes `credentialSubject` as an array in the credentials it issues. The fields of
+the HINQ-issued credentials and the `X509Credential` therefore have two paths, one with
+`$.credentialSubject[0]` and one with `$.credentialSubject`. Without the first path, the HINQ-issued
+credentials do not match.
+
 ### Introspection Claims
 
-Fields with an `id` are returned as claims when the data holder's PDP introspects the token:
+Fields with an `id` are returned as claims when the data holder's PDP introspects the token. When a
+field has a `pattern`, the claim is only the part of the value that the pattern matches. The pattern
+must therefore match the whole value, or have one capture group.
 
 | Claim | Source |
 |-------|--------|
@@ -90,8 +99,9 @@ Fields with an `id` are returned as claims when the data holder's PDP introspect
 
   Add the hash of every new UZI server CA generation to both files.
 
-### `scope_policy: profile-only`
+### Scope
 
-The node rejects any scope in the token request other than `ion_inzage`. The presentation definition
+The node rejects any scope in the token request other than `ion_inzage`. The file has no
+`scope_policy` key, because Nuts node v6.2 does not start with it. The presentation definition
 is the only check before a token is issued. Consent, patient context and the allowed FHIR queries are
 checked by HINQ's PDP at every FHIR request, not by the Nuts node.

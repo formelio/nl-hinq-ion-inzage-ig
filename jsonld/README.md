@@ -12,8 +12,9 @@ the file there. The same URL is the `hinq:` term namespace inside the file.
 
 The file follows the structure of the Nuts `NutsUraCredential` context. `organization` maps to
 `schema:organization`, as in the Nuts contexts. The other fields map to the `hinq:` namespace.
-Every term is protected, so a later context in a credential cannot redefine it. HINQ's Nuts node
-refuses to issue a credential with a field that the context does not define.
+Every term is protected, so a later context in a credential cannot redefine it. Nuts node v6.2 does
+not check the fields of a JWT credential against the context. Check the field names before issuing a
+credential.
 
 The credentials are JWTs, so a change to the context does not break their signatures. It does change
 the meaning of issued credentials. Give a changed context a new URL, such as `.../v2`.

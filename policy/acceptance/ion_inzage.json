@@ -85,7 +85,7 @@
                 ],
                 "filter": {
                   "type": "string",
-                  "pattern": "^did:web:"
+                  "pattern": "^did:web:.+$"
                 }
               },
               {
@@ -153,16 +153,18 @@
               {
                 "id": "organization_id",
                 "path": [
+                  "$.credentialSubject[0].id",
                   "$.credentialSubject.id"
                 ],
                 "filter": {
                   "type": "string",
-                  "pattern": "^did:web:"
+                  "pattern": "^did:web:.+$"
                 }
               },
               {
                 "id": "organization_ura",
                 "path": [
+                  "$.credentialSubject[0].organization.ura",
                   "$.credentialSubject.organization.ura"
                 ],
                 "filter": {
@@ -204,6 +206,7 @@
               {
                 "id": "healthcare_provider_role_type",
                 "path": [
+                  "$.credentialSubject[0].roleCodeNL",
                   "$.credentialSubject.roleCodeNL"
                 ],
                 "filter": {
@@ -291,7 +294,6 @@
           }
         }
       ]
-    },
-    "scope_policy": "profile-only"
+    }
   }
 }

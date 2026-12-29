@@ -13,9 +13,9 @@ The examples use two placeholders: the issuer DID `did:web:example.hinq.nl` and 
 
 ## Prerequisites
 
-- **JSON-LD context.** The node checks at issuance that every field of a credential is defined in a
-  context, also for a JWT credential. It must therefore load the HINQ context from a local file
-  through `jsonld.contexts.localmapping`. See
+- **JSON-LD context.** The node loads the HINQ context from a local file through
+  `jsonld.contexts.localmapping`. Nuts node v6.2 does not check the fields of a JWT credential against
+  the context, so a misspelled field is issued without an error. See
   [`jsonld/README.md`](../jsonld/README.md).
 - **Status list.** The node publishes the StatusList2021 status lists on its public interface, under
   `/statuslist/`. The reverse proxy in front of the node must forward that path, because verifiers
