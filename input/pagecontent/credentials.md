@@ -1,18 +1,16 @@
-This page contains the specification of the credentials of this use case: their types, fields,
-meaning and format.
+This page specifies the type, fields, meaning and format of every credential in this use case.
 
-- How HINQ issues the organization credentials and keeps them up to date is described in
-  [Issuance & Lifecycle](issuance.html).
-- How a data user loads the credentials and presents them with its Nuts node is described in
-  [Integration](integration.html).
-- Where the credentials are used is described in
-  [Identification and Authentication](exchange.html#identification-and-authentication).
+- [Exchange Architecture](exchange.html#identification-and-authentication) describes where the
+  credentials are used.
+- [Issuance & Lifecycle](issuance.html) describes how HINQ issues the organization credentials and
+  keeps them up to date.
+- [Integration](integration.html) describes how a data user loads and presents the credentials.
 
 ### Credential Overview
 
 The data user presents all credentials in a single Verifiable Presentation when it requests an
-access token. The organization credentials are held in the data user's wallet. The self-attested
-credentials are created for every access-token request.
+access token. The organization credentials are in the data user's wallet. The data user creates the
+self-attested credentials for every access-token request.
 
 | Credential | Type |
 |------------|------|
@@ -22,7 +20,7 @@ credentials are created for every access-token request.
 | NutsEmployeeCredential | `NutsEmployeeCredential` |
 | BsnCredential | `BsnCredential` |
 
-Which credentials are required is described in [Token Request](exchange.html#token-request).
+[Token Request](exchange.html#token-request) describes which credentials are required.
 
 Every credential has an issuer, a trust anchor and an authentic source:
 
@@ -44,17 +42,17 @@ Every credential has an issuer, a trust anchor and an authentic source:
 The URA and Zorgaanbiedertype Credentials share the following specifications:
 
 1. **Issuer.** HINQ issues the credentials with its `did:web` DID. Every environment has its own
-   issuer DID. In acceptance, it is
-   `did:web:nuts.acc.hinq.nl:iam:263bcf56-fe06-4acd-9fd4-b2485fb77238`. The production DID is not
-   determined yet. The examples use the placeholder `did:web:example.hinq.nl`. The presentation
-   definition only accepts these credentials when they are issued by the DID of that environment.
+   issuer DID, and the presentation definition only accepts credentials from that DID.
+   - Acceptance: `did:web:nuts.acc.hinq.nl:iam:263bcf56-fe06-4acd-9fd4-b2485fb77238`
+   - Production: not determined yet
+   - Placeholder in the examples: `did:web:example.hinq.nl`
 2. **Format.** HINQ issues the credentials as JWTs, in the `jwt_vc` format. They are signed with
    `ES256`, the algorithm of the EC P-256 key of HINQ's DID.
-3. **Credential types.** The credential types are custom types. They are defined in a
-   [JSON-LD context](#json-ld-context).
+3. **Credential types.** The credential types are custom types. HINQ's
+   [JSON-LD context](#json-ld-context) defines them.
 4. **Revocation status.** Every credential has a `credentialStatus` of type `StatusList2021Entry`,
    with `statusPurpose` set to `revocation`. It points to a status list that HINQ publishes. A
-   verifier checks it.
+   verifier checks that list.
 5. **Validity.** The `exp` claim is at most one year after the `iat` claim.
 6. **Structure.** The credentials differ only in `type` and `credentialSubject`. The following
    example shows the decoded header and payload of a complete URA Credential.
@@ -116,21 +114,21 @@ organization identifier in this use case.
 | `type` | `UraCredential` |
 | `credentialSubject.organization.ura` | The URA number of the organization |
 
-URA stands for UZI-Register Abonneenummer. Its OID is `2.16.528.1.1007.3.3`. The URA is used as the
-organization identifier for the following reasons:
+URA stands for UZI-Register Abonneenummer. Its OID is `2.16.528.1.1007.3.3`. This use case
+identifies organizations by URA for two reasons:
 
-- Identification by URA conforms to the national information model for healthcare organizations.
-  This model is the Zorginformatiebouwsteen Zorgaanbieder, published on
-  [zibs.nl](https://zibs.nl/wiki/Zorgaanbieder-v3.6(2024NL)).
-- The URA number is issued by a public organization, the CIBG.
+- The URA conforms to the national information model for healthcare organizations. This model is the
+  Zorginformatiebouwsteen, or zib,
+  [Zorgaanbieder](https://zibs.nl/wiki/Zorgaanbieder-v3.6(2024NL)).
+- A public organization, the CIBG, issues the URA.
 
 See the complete example in [Credential Specifications](#credential-specifications).
 
 #### Zorgaanbiedertype Credential
 
 The Zorgaanbiedertype Credential expresses which type of healthcare organization the data user is.
-The data holder needs it for the consent check. Filtering the data by organization type is future
-work. It is not defined in this version, so every organization type gets the same dataset.
+The data holder needs it for the consent check. In this version, every organization type gets the
+same dataset. Filtering the data by organization type is future work.
 
 The credential follows the `HealthcareProviderRoleTypeCredential` of the
 [Nuts credential catalog](https://github.com/nuts-foundation/nl-generic-functions-ig/blob/main/input/pagecontent/credential-catalog.md).
@@ -160,21 +158,18 @@ ziekenhuis.
 
 #### X509Credential
 
-The `X509Credential` is a standard Nuts credential. It is specified in
-[RFC023](https://nuts-foundation.gitbook.io/drafts/rfc/rfc023-x509credential). It represents the
-organization's UZI server certificate as a Verifiable Credential. HINQ does not issue it. A data user
-that already has a UZI server certificate can present it instead of the URA Credential.
+The `X509Credential` represents the organization's UZI server certificate as a Verifiable Credential.
+A data user that already has a UZI server certificate can present it instead of the URA Credential.
+It is a standard Nuts credential, specified in
+[RFC023](https://nuts-foundation.gitbook.io/drafts/rfc/rfc023-x509credential).
 
-Like the HINQ-issued credentials, the credential is a JWT. It differs from them in the following
-ways:
+Like the HINQ-issued credentials, it is a JWT. It differs from them in these ways:
 
-- **Issuer.** The organization signs the credential with the private key of its UZI server
-  certificate. The `issuer` of the credential is a `did:x509` DID derived from that certificate. The
-  trust anchor is a CA of the UZI register, and the authentic source is the UZI register. See
-  [Credential Overview](#credential-overview).
+- **Issuer.** HINQ does not issue it. The organization signs the credential with the private key of
+  its UZI server certificate. The `issuer` is a `did:x509` DID derived from that certificate.
 - **Trust.** The data holder verifies the JWT signature with the public key of the certificate. It
-  accepts the credential when the certificate chain leads to a CA of the UZI register. The
-  certificate chain is checked for revocation.
+  accepts the credential when the certificate chain leads to a CA of the UZI register. It also checks
+  the certificate chain for revocation.
 - **Content.** The `credentialSubject` only contains attributes of the certificate. The URA is taken
   from the `otherName` field of the certificate's subject alternative name.
 - **Validity.** The credential cannot be valid longer than the certificate.
@@ -198,20 +193,19 @@ The following example shows the `credentialSubject` of the decoded JWT:
 
 ### Self-Attested Credentials
 
-The `NutsEmployeeCredential` and the `BsnCredential` are not issued by HINQ and are not stored
-in a wallet. The data user's system creates them for every access-token request. Their issuer is the
-DID of the data user's organization. They carry no signature of their own. They are part of the
-Verifiable Presentation of the access-token request, and the signature of that presentation
-protects them. An example request is shown in
-[Access Token Request](transactions.html#access-token-request).
+The data user's system creates the `NutsEmployeeCredential` and the `BsnCredential` for every
+access-token request. HINQ does not issue them, and they are not stored in a wallet. Their issuer is
+the DID of the data user's organization.
 
-[Issuance & Lifecycle](issuance.html) does not apply to these credentials.
+The two credentials carry no signature of their own. They are part of the Verifiable Presentation of
+the access-token request, and the signature of that presentation protects them. See
+[Access Token Request](transactions.html#access-token-request) for an example.
 
 #### NutsEmployeeCredential
 
-The `NutsEmployeeCredential` identifies the healthcare professional who makes the request. Why the
-credential is needed and how the data user fills it is described in
-[Healthcare Professional](exchange.html#healthcare-professional).
+The `NutsEmployeeCredential` identifies the healthcare professional who makes the request.
+[Healthcare Professional](exchange.html#healthcare-professional) describes why it is needed and how
+the data user fills it.
 
 | Field | Value |
 |-------|-------|
@@ -233,9 +227,10 @@ credential is needed and how the data user fills it is described in
 
 #### BsnCredential
 
-The `BsnCredential` binds the access token to one patient. The name comes from the
-[HINQ JSON-LD context](#json-ld-context) that defines the credential type. Why the token is bound to
-a patient is described in [BsnCredential](exchange.html#bsncredential).
+The `BsnCredential` binds the access token to one patient. HINQ's
+[JSON-LD context](#json-ld-context) defines this type.
+[BsnCredential](exchange.html#bsncredential) in Exchange Architecture describes why the token is
+bound to a patient.
 
 | Field | Value |
 |-------|-------|
@@ -253,13 +248,15 @@ a patient is described in [BsnCredential](exchange.html#bsncredential).
 
 ### JSON-LD Context
 
-The `UraCredential`, `HealthcareProviderRoleTypeCredential` and `BsnCredential` are not defined in the standard Nuts JSON-LD context. HINQ has its own JSON-LD context that defines these types and their fields.
+The standard Nuts JSON-LD context does not define the `UraCredential`,
+`HealthcareProviderRoleTypeCredential` and `BsnCredential`. HINQ has its own JSON-LD context that
+defines these types and their fields.
 
 The context file is
 [`hinq-credentials-v1.jsonld`](https://github.com/formelio/nl-hinq-ion-inzage-ig/blob/main/jsonld/hinq-credentials-v1.jsonld)
-in the `jsonld/` directory of this repository. The credentials name it in their `@context` with the
-URL `https://hinq.nl/credentials/v1`, so their types and fields have a defined meaning. This URL is
-only a name. The context cannot be downloaded from it, and the data user does not need the context.
+in the `jsonld/` directory of this repository. The credentials refer to it in their `@context` with
+the URL `https://hinq.nl/credentials/v1`. This URL is only a name. The context cannot be downloaded
+from it, and the data user does not need the context.
 
-The HINQ-issued credentials and the presentation are JWTs. A JWT signature is computed over the
-encoded JSON, so a verifier does not need to process the context to check the signature.
+The HINQ-issued credentials and the presentation are JWTs. A verifier can check the signature of a
+JWT without the context, because the signature covers the encoded JSON.

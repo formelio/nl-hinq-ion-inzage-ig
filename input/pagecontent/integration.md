@@ -1,7 +1,9 @@
-This page lists the steps a data user follows to connect to HINQ ION for the `ion_inzage` use
-case. After the last step, the data user retrieves data for a test patient. Why each step is needed
-is described in [Exchange Architecture](exchange.html) and [Credentials](credentials.html).
-The requests themselves are explained in [Transactions](transactions.html).
+This page lists the steps to connect to HINQ ION as a data user of the `ion_inzage` use case. After
+the last step, you can retrieve data for a test patient.
+
+- [Exchange Architecture](exchange.html) and [Credentials](credentials.html) describe why each step
+  is needed.
+- [Transactions](transactions.html) explains the requests.
 
 ### Overview
 
@@ -36,12 +38,12 @@ environment are not valid in the other.
   hierarchy. It is used for mTLS on the FHIR requests.
 - An application that authenticates healthcare professionals in its own user session.
 - `curl`, `jq` and `uuidgen`, to run the test requests in [Step 6](#step-6-test-the-connection).
-- Optional: a UZI server certificate, to use an `X509Credential` instead of the URA credential.
+- Optional: a UZI server certificate, to use an `X509Credential` instead of the URA Credential.
 
 ### Connection Details
 
-The examples on this page use the following values. Values marked as a placeholder are not
-determined yet. HINQ provides the real values.
+The examples on this page use the following values. All HINQ values are **placeholders**, except the
+scope. HINQ provides the real values.
 
 | Name | Acceptance | Production |
 |------|------------|------------|
@@ -52,10 +54,8 @@ determined yet. HINQ provides the real values.
 | Test patient with consent | BSN `123456782` | Not applicable |
 | Test patient without consent | BSN `111222333` | Not applicable |
 
-All HINQ values in this table are **placeholders**. The scope is final.
-
 The examples use source organization A. [Addressing](exchange.html#addressing) describes how you get
-the other authorization servers.
+the authorization servers of the other source organizations.
 
 The examples also use these values of the data user. Replace them with your own:
 
@@ -94,15 +94,14 @@ The reverse proxy **MUST** forward the following paths of the public interface o
 | `/oauth2` | OAuth2 metadata |
 | `/.well-known` | DID and OAuth2 metadata |
 
-The internal interface listens on port `8081`, so your application can reach it inside the
-cluster. It **MUST NOT** be reachable from outside your network. Restrict it, for example with a
-network policy, to your own application. It has no built-in authentication unless
-`http.internal.auth` is configured.
+The internal interface listens on port `8081`. It **MUST NOT** be reachable from outside your
+network, because it has no authentication unless you configure `http.internal.auth`. Allow only your
+own application to reach it, for example with a network policy.
 
-The server certificate on the reverse proxy **MUST** be issued by a publicly trusted CA. HINQ's
-Nuts node checks it against the standard trust store of its operating system, and a PKIoverheid
-certificate is not in that trust store. HINQ's Nuts endpoint also uses a publicly trusted
-certificate, so your Nuts node needs no extra root certificates.
+The server certificate on the reverse proxy **MUST** be issued by a publicly trusted CA. HINQ's Nuts
+node checks it against the standard trust store of its operating system. PKIoverheid certificates are
+not trusted there. HINQ's Nuts endpoint also uses a publicly trusted certificate, so your Nuts node
+needs no extra root certificates.
 
 Restart the node and check that it is healthy:
 
@@ -120,7 +119,7 @@ curl -X POST http://internal-nuts-base/internal/vdr/v2/subject \
   -d '{"subject": "organization-a"}'
 ```
 
-The DID is in `documents[0].id` of the response:
+The DID is in `documents[0].id` of the response. This example shows only the fields used here:
 
 ```json
 {
@@ -133,16 +132,14 @@ The DID is in `documents[0].id` of the response:
 }
 ```
 
-The response is shortened to the fields used here.
-
 Check that the DID document is publicly reachable at
 `https://nuts.example-vendor.nl/iam/<id>/did.json`. HINQ's Nuts node fetches it to verify your
 presentations.
 
 ### Step 3: Obtain the Organization Credentials
 
-Request the credentials from HINQ by e-mail. HINQ only accepts the request from a known contact
-person of your organization.
+Request the credentials from HINQ by e-mail. A contact person of your organization that HINQ knows
+must send the request.
 
 - **To:** `credentials@example.hinq.nl` **Placeholder.**
 - **Subject:** `HINQ Nuts v6 Credentials`
@@ -151,10 +148,10 @@ person of your organization.
   - the organization type, a code from the OrganisatieTypeCodelijst such as `Z3`
   - the DID from [Step 2](#step-2-create-the-organization-subject)
 
-Your organization is responsible for the correctness of these details. HINQ checks the details, as
-described in [Issuance & Lifecycle](issuance.html#checks), and sends back the `UraCredential` and the
-`HealthcareProviderRoleTypeCredential`. Their content is described in
-[Credential Specifications](credentials.html#credential-specifications).
+Your organization is responsible for the correctness of these details. HINQ
+[checks](issuance.html#checks) them and sends back the `UraCredential` and the
+`HealthcareProviderRoleTypeCredential`. See [Credential
+Specifications](credentials.html#credential-specifications) for their content.
 
 **With a UZI server certificate.** You can create an `X509Credential` instead of requesting the URA
 credential. Mention this in the e-mail, and still send the URA. HINQ then issues only the
@@ -181,8 +178,8 @@ See [X509Credential](credentials.html#x509credential) for its content.
 
 ### Step 4: Load the Credentials into the Wallet
 
-Load every credential into the wallet of your organization's subject. All credentials are JWTs,
-both the HINQ credentials and the `X509Credential`. A JWT credential is sent as a JSON string:
+Load every credential into the wallet of your organization's subject. All credentials are JWTs. Send
+each one as a JSON string:
 
 ```bash
 curl -X POST http://internal-nuts-base/internal/vcr/v2/holder/organization-a/vc \
@@ -204,8 +201,8 @@ The wallet **MUST** hold the organization credentials listed in
 [Required Credentials](exchange.html#required-credentials).
 
 **Renewal.** HINQ re-issues the credentials every year. Load the new credentials, then delete the old
-ones. When the wallet holds two matching credentials of the same type, the Nuts node presents the
-first one it finds, which can be the old one. Delete a credential by its `id`, URL-encoded:
+ones. Otherwise the Nuts node can present an old credential, because it presents the first match it
+finds. Delete a credential by its `id`, URL-encoded:
 
 ```bash
 curl -X DELETE \
@@ -238,10 +235,9 @@ without consent last.
 
 #### Request an Access Token
 
-Request an access token for the test patient with consent. Fill in the `NutsEmployeeCredential` with
-a test user of your application. Pass the self-attested credentials in the `credentials` field. Your
-Nuts node adds them to the Verifiable Presentation, next to the organization credentials from the
-wallet.
+Request an access token for the test patient with consent. Put the self-attested credentials in the
+`credentials` field, with a test user of your application in the `NutsEmployeeCredential`. Your Nuts
+node adds the organization credentials from the wallet.
 
 ```bash
 RESPONSE=$(curl -s -X POST \
@@ -355,7 +351,7 @@ The connection works when the first three requests succeed and the last one is d
 | Token request returns `503` | HINQ's authorization server cannot be reached. | Check the authorization server URL and outbound network access. |
 | Loading a credential returns `400` | The credential is invalid, or `credentialSubject.id` is not your DID. | Check that HINQ issued it to the DID of your subject. |
 | TLS handshake fails on a FHIR request | The client certificate is missing or not issued under G1 or G4, or the G1 root is not trusted. | See [Step 5](#step-5-configure-mtls-for-fhir-requests). |
-| FHIR request returns `400` | The `baggage` header with the `audit.event.id` is missing or not a UUID, or the request does not follow the CapabilityStatement, for example an unlisted resource type or search parameter. | Add the [audit event id](exchange.html#audit-event-id). Check the request against [Dataset](dataset.html#requests). |
+| FHIR request returns `400` | The `audit.event.id` in the `baggage` header is missing or is not a version 4 UUID. Or the request does not follow the CapabilityStatement, for example because of an unlisted resource type or search parameter. | Add the [audit event id](exchange.html#audit-event-id). Check the request against [Dataset](dataset.html#requests). |
 | FHIR request returns `401` | The access token is missing, invalid or expired, or the DPoP proof is missing or invalid. | Request a new access token. Create a new proof for every request, with the exact method and the URL without query parameters. Send the token with the `DPoP` scheme, not `Bearer`. |
 | FHIR request returns `403` | Access is denied, for example because the patient has no consent. | Check that the patient has given consent. |
 | FHIR request returns an empty Bundle | The patient search or the `patient` parameter is for another patient than the access token is bound to. | Request the token for the same BSN as the search. |

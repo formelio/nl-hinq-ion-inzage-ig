@@ -1,6 +1,5 @@
-This page shows the interactions between the data user and the data holder, with an example of every
-request and response. Why these interactions are needed is described in
-[Exchange Architecture](exchange.html).
+This page shows an example of every request and response between the data user and the data holder.
+[Exchange Architecture](exchange.html) describes why these interactions are needed.
 
 The examples use the following placeholders:
 
@@ -9,7 +8,7 @@ The examples use the following placeholders:
 - `{subject_id}` is the subject of the data user's organization on its Nuts node.
 - `<source-organization>` is the subject of the source organization on the data holder's Nuts node.
   See [Addressing](exchange.html#addressing).
-- `{fhir_base}` is HINQ's FHIR base URL. The values are listed in
+- `{fhir_base}` is HINQ's FHIR base URL. See
   [Connection Details](integration.html#connection-details).
 
 ### Overview
@@ -29,23 +28,21 @@ The sequence diagram shows a data user retrieving data for one patient.
 | Data holder's Nuts node | The authorization server. It issues the access token, introspects it and validates the DPoP proofs. |
 | PDP | The data holder's policy decision point. It checks every FHIR request. |
 | HINQ ION service | Receives the FHIR requests that the PDP allows. It acts as a proxy and retrieves the data from the source organizations. It handles the authorization towards those organizations. |
-| Source system | The system of a source healthcare organization that holds the data. |
+| Source system | The system of a source organization that holds the data. |
 
 The interaction has three steps:
 
 1. **Log in.** The healthcare professional logs in to the data user application. The application
    keeps the details it needs for the `NutsEmployeeCredential`.
 2. **[Access Token Request](#access-token-request).** The data user requests an access token for one
-   patient. The data user knows the data holder's endpoints up front. See
-   [Addressing](exchange.html#addressing).
+   patient.
 3. **[Data Request](#data-request).** The data user requests the patient's data.
 
 The [Patient Search](#patient-search) is optional.
 
-The access token is a DPoP token. Before every FHIR request, the data user creates a
-[DPoP Proof](#dpop-proof). At every FHIR request, the PDP checks the token through
-[Token Introspection](#token-introspection) and validates the proof. [Errors](#errors) lists the
-responses when a request is rejected.
+Before every FHIR request, the data user creates a [DPoP Proof](#dpop-proof). The PDP then checks the
+token and the proof. See [Token Introspection](#token-introspection). [Errors](#errors) lists the
+responses to a rejected request.
 
 ### Access Token Request
 
@@ -108,19 +105,19 @@ Content-Type: application/json
 
 **Rules**
 
+- The request **MUST** contain a `NutsEmployeeCredential` and a `BsnCredential`. See
+  [Self-Attested Credentials](credentials.html#self-attested-credentials) for their fields.
 - The data user **MUST** request a separate access token for every patient.
 - The data user **MUST** request a DPoP token, with `"token_type": "DPoP"`. The data holder rejects
   a Bearer token.
-- The request **MUST** contain a `NutsEmployeeCredential` and a `BsnCredential`. Their fields are
-  listed in [Self-Attested Credentials](credentials.html#self-attested-credentials).
-- The organization credentials are presented from the wallet. They are not part of the request body.
-  See [Healthcare Organization](exchange.html#healthcare-organization).
+- The request body does not contain the organization credentials. The Nuts node takes them from the
+  wallet.
 
 ### DPoP Proof
 
-The access token is bound to a key of the data user's subject. Before every FHIR request, the data
-user asks its own Nuts node for a DPoP proof. The proof is valid for one request: one HTTP method
-and one URL. `{dpop_kid}` in the path is the `dpop_kid` from the token response, URL-encoded.
+Before every FHIR request, the data user asks its own Nuts node for a DPoP proof. The proof is valid
+for one request, with one HTTP method and one URL. `{dpop_kid}` in the path is the `dpop_kid` from
+the token response, URL-encoded.
 
 **Request**
 
@@ -196,8 +193,8 @@ Content-Type: application/json
 ```
 
 The example shows the claims for the HINQ-issued credentials. With an `X509Credential`, the response
-also has `organization_name` and `organization_city`. The Nuts node also
-returns the presented credentials. They are left out of the example.
+also has `organization_name` and `organization_city`. The Nuts node also returns the presented
+credentials, which the example leaves out.
 
 The `iss` claim is the authorization server that issued the token. It identifies the source
 organization.
@@ -238,10 +235,9 @@ the uniqueness of the proof. When the proof is invalid, the response has `"valid
 
 ### Patient Search
 
-The patient search is optional. The data user searches for the patient by BSN to retrieve the
-`Patient` resource. A plain search returns only the `Patient`. With
-`_include=Patient:general-practitioner`, it also returns the huisarts and the huisartsenpraktijk.
-The data requests do not need the result.
+The patient search is optional. The data user searches by BSN to retrieve the `Patient` resource. The
+data requests do not need the result. The search can also return the huisarts and the
+huisartsenpraktijk. See [Patient](dataset.html#patient) in the Dataset.
 
 **Rules**
 
@@ -293,18 +289,15 @@ Content-Type: application/fhir+json
 }
 ```
 
-The PDP checks consent before the search is executed. A patient without consent gets a `403`,
-whether or not the patient is known to the data holder. When the patient has consent but no patient
+The PDP checks consent before the search is executed. A search for a patient without consent gets a
+`403`, whether or not the data holder knows the patient. When the patient has consent but no patient
 matches, the response is `200 OK` with an empty Bundle.
-
-The data user can add `_include=Patient:general-practitioner` to also retrieve the huisarts and
-the huisartsenpraktijk. See [Patient](dataset.html#patient) in the Dataset.
 
 ### Data Request
 
-The data user requests the patient's data. The access rules are described in
-[Data Request](exchange.html#data-request). The data user reuses the access token for all requests
-for this patient. It creates a new DPoP proof for every request.
+The data user requests the patient's data. It reuses the access token for all requests for this
+patient. [Data Request](exchange.html#data-request) in Exchange Architecture describes the access
+rules.
 
 **Rules**
 
@@ -406,10 +399,9 @@ relation type `next`:
 
 ### Errors
 
-**Access token request.** When the data user's wallet does not hold credentials that match the
-presentation definition, no token is issued. The same applies when the data holder's authorization
-server rejects the presentation. The data user's Nuts node returns an error. Its format is described
-in the Nuts node [auth v2 API documentation](https://nuts-node.readthedocs.io/en/stable/pages/integrating/api.html).
+**Access token request.** The data user's Nuts node returns an error in two cases. The wallet does not
+hold credentials that match the presentation definition, or the data holder's authorization server
+rejects the presentation. The format of the error is described in the Nuts node [auth v2 API documentation](https://nuts-node.readthedocs.io/en/stable/pages/integrating/api.html).
 
 **FHIR requests.** The data holder rejects a patient search or data request with one of the
 following status codes:
