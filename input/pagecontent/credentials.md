@@ -43,14 +43,15 @@ Every credential has an issuer, a trust anchor and an authentic source:
 
 The URA and Zorgaanbiedertype Credentials share the following specifications:
 
-1. **Issuer.** HINQ issues the credentials with its `did:web` DID. This DID is not determined yet.
-   The examples use the placeholder `did:web:example.hinq.nl`. The presentation definition only
-   accepts these credentials when they are issued by this DID.
+1. **Issuer.** HINQ issues the credentials with its `did:web` DID. Every environment has its own
+   issuer DID. In acceptance, it is
+   `did:web:nuts.acc.hinq.nl:iam:263bcf56-fe06-4acd-9fd4-b2485fb77238`. The production DID is not
+   determined yet. The examples use the placeholder `did:web:example.hinq.nl`. The presentation
+   definition only accepts these credentials when they are issued by the DID of that environment.
 2. **Format.** HINQ issues the credentials as JWTs, in the `jwt_vc` format. They are signed with
    `ES256`, the algorithm of the EC P-256 key of HINQ's DID.
-3. **Credential types.** The credential types are custom types. They are defined in a JSON-LD
-   context. Its URL is not determined yet. The examples use the placeholder
-   `https://example.hinq.nl/credentials/v1`. See [JSON-LD Context](#json-ld-context).
+3. **Credential types.** The credential types are custom types. They are defined in a
+   [JSON-LD context](#json-ld-context).
 4. **Revocation status.** Every credential has a `credentialStatus` of type `StatusList2021Entry`,
    with `statusPurpose` set to `revocation`. It points to a status list that HINQ publishes. A
    verifier checks it.
@@ -82,7 +83,7 @@ Payload:
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
       "https://w3id.org/vc/status-list/2021/v1",
-      "https://example.hinq.nl/credentials/v1"
+      "https://hinq.nl/credentials/v1"
     ],
     "type": ["VerifiableCredential", "UraCredential"],
     "credentialSubject": {
@@ -252,13 +253,13 @@ a patient is described in [BsnCredential](exchange.html#bsncredential).
 
 ### JSON-LD Context
 
-The `UraCredential`, `HealthcareProviderRoleTypeCredential` and `BsnCredential` are not defined in the standard Nuts JSON-LD context. HINQ publishes a JSON-LD context that defines these types and their fields.
+The `UraCredential`, `HealthcareProviderRoleTypeCredential` and `BsnCredential` are not defined in the standard Nuts JSON-LD context. HINQ has its own JSON-LD context that defines these types and their fields.
 
 The context file is
 [`hinq-credentials-v1.jsonld`](https://github.com/formelio/nl-hinq-ion-inzage-ig/blob/main/jsonld/hinq-credentials-v1.jsonld)
-in the `jsonld/` directory of this repository. Its URL is not determined yet. The file and the
-examples use the placeholder `https://example.hinq.nl/credentials/v1`. The credentials name this
-URL in their `@context`, so their types and fields have a defined meaning.
+in the `jsonld/` directory of this repository. The credentials name it in their `@context` with the
+URL `https://hinq.nl/credentials/v1`, so their types and fields have a defined meaning. This URL is
+only a name. The context cannot be downloaded from it, and the data user does not need the context.
 
 The HINQ-issued credentials and the presentation are JWTs. A JWT signature is computed over the
 encoded JSON, so a verifier does not need to process the context to check the signature.

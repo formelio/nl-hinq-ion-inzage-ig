@@ -80,7 +80,7 @@ Content-Type: application/json
     {
       "@context": [
         "https://www.w3.org/2018/credentials/v1",
-        "https://example.hinq.nl/credentials/v1"
+        "https://hinq.nl/credentials/v1"
       ],
       "type": ["VerifiableCredential", "BsnCredential"],
       "credentialSubject": {

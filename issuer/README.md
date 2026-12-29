@@ -7,15 +7,15 @@ content of the credentials is specified on the
 [Credentials](https://formelio.github.io/nl-hinq-ion-inzage-ig/credentials.html) page. Data users do
 not need this directory.
 
-The examples use the placeholders of the guide: the issuer DID `did:web:example.hinq.nl`, the
-context URL `https://example.hinq.nl/credentials/v1` and the base URL `http://internal-nuts-base` of
-the internal interface.
+The examples use two placeholders: the issuer DID `did:web:example.hinq.nl` and the base URL
+`http://internal-nuts-base` of the internal interface. The issuer DID per environment is in
+[Credential Specifications](https://formelio.github.io/nl-hinq-ion-inzage-ig/credentials.html#credential-specifications).
 
 ## Prerequisites
 
 - **JSON-LD context.** The node checks at issuance that every field of a credential is defined in a
-  context, also for a JWT credential. It must therefore load the HINQ context through
-  `jsonld.contexts.localmapping` or `jsonld.contexts.remoteallowlist`. See
+  context, also for a JWT credential. It must therefore load the HINQ context from a local file
+  through `jsonld.contexts.localmapping`. See
   [`jsonld/README.md`](../jsonld/README.md).
 - **Status list.** The node publishes the StatusList2021 status lists on its public interface, under
   `/statuslist/`. The reverse proxy in front of the node must forward that path, because verifiers
@@ -32,7 +32,7 @@ Lifecycle page have passed:
 curl -X POST http://internal-nuts-base/internal/vcr/v2/issuer/vc \
   -H "Content-Type: application/json" \
   -d '{
-    "@context": ["https://www.w3.org/2018/credentials/v1", "https://example.hinq.nl/credentials/v1"],
+    "@context": ["https://www.w3.org/2018/credentials/v1", "https://hinq.nl/credentials/v1"],
     "type": "UraCredential",
     "issuer": "did:web:example.hinq.nl",
     "credentialSubject": {

@@ -147,7 +147,7 @@
                 "purpose": "We can only accept credentials from a trusted issuer",
                 "filter": {
                   "type": "string",
-                  "const": "did:web:example.hinq.nl"
+                  "const": "did:web:nuts.acc.hinq.nl:iam:263bcf56-fe06-4acd-9fd4-b2485fb77238"
                 }
               },
               {
@@ -198,7 +198,7 @@
                 "purpose": "We can only accept credentials from a trusted issuer",
                 "filter": {
                   "type": "string",
-                  "const": "did:web:example.hinq.nl"
+                  "const": "did:web:nuts.acc.hinq.nl:iam:263bcf56-fe06-4acd-9fd4-b2485fb77238"
                 }
               },
               {
