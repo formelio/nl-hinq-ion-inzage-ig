@@ -25,3 +25,7 @@ translations/
 
 # local content-preview venv (not part of the IG)
 .preview-venv/
+
+# local working files (not part of the IG)
+CLAUDE.md
+message.md

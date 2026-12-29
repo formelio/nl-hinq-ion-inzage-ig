@@ -73,7 +73,6 @@ jsonld/
 issuer/
   README.md                  How HINQ's Nuts node issues and revokes the credentials
 Dockerfile, Makefile         Local render with SUSHI and the IG Publisher
-_gen*, _update*, _build*     Standard IG Publisher scripts
 ```
 
 ## Technical Artifacts
