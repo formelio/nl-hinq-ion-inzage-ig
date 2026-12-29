@@ -215,7 +215,7 @@ credential is needed and how the data user fills it is described in
 | Field | Value |
 |-------|-------|
 | `type` | `NutsEmployeeCredential` |
-| `credentialSubject.identifier` | A unique identifier of the professional within the organization. Examples are an e-mail address or an employee number. |
+| `credentialSubject.identifier` | The employee number of the professional |
 | `credentialSubject.name` | The name of the professional |
 | `credentialSubject.roleName` | The role of the professional |
 
@@ -223,7 +223,7 @@ credential is needed and how the data user fills it is described in
 {
   "type": ["VerifiableCredential", "NutsEmployeeCredential"],
   "credentialSubject": {
-    "identifier": "j.doe@example.nl",
+    "identifier": "100234",
     "name": "John Doe",
     "roleName": "Nurse"
   }

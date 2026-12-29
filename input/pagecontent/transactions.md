@@ -7,6 +7,8 @@ The examples use the following placeholders:
 - `{nuts_internal}` is the internal interface of a Nuts node. The data user calls its own node. The
   data holder's PDP calls the data holder's node.
 - `{subject_id}` is the subject of the data user's organization on its Nuts node.
+- `<source-organization>` is the subject of the source organization on the data holder's Nuts node.
+  See [Addressing](exchange.html#addressing).
 - `{fhir_base}` is HINQ's FHIR base URL. The values are listed in
   [Connection Details](integration.html#connection-details).
 
@@ -59,7 +61,7 @@ POST {nuts_internal}/internal/auth/v2/{subject_id}/request-service-access-token 
 Content-Type: application/json
 
 {
-  "authorization_server": "https://<data-holder-node>/oauth2/<subject>",
+  "authorization_server": "https://<data-holder-node>/oauth2/<source-organization>",
   "scope": "ion_inzage",
   "token_type": "DPoP",
   "credentials": [
@@ -70,7 +72,7 @@ Content-Type: application/json
       ],
       "type": ["VerifiableCredential", "NutsEmployeeCredential"],
       "credentialSubject": {
-        "identifier": "j.doe@example.nl",
+        "identifier": "100234",
         "name": "John Doe",
         "roleName": "Nurse"
       }
@@ -175,7 +177,7 @@ Content-Type: application/json
 
 {
   "active": true,
-  "iss": "https://<data-holder-node>/oauth2/<subject>",
+  "iss": "https://<data-holder-node>/oauth2/<source-organization>",
   "client_id": "https://<data-user-node>/oauth2/<subject>",
   "scope": "ion_inzage",
   "iat": 1793606400,
@@ -183,7 +185,7 @@ Content-Type: application/json
   "organization_id": "did:web:example.vendor.nl:iam:organization-a",
   "organization_ura": "12345678",
   "healthcare_provider_role_type": "Z3",
-  "employee_identifier": "j.doe@example.nl",
+  "employee_identifier": "100234",
   "employee_name": "John Doe",
   "employee_role": "Nurse",
   "patient_bsn": "123456782",
@@ -196,6 +198,9 @@ Content-Type: application/json
 The example shows the claims for the HINQ-issued credentials. With an `X509Credential`, the response
 also has `organization_name` and `organization_city`. The Nuts node also
 returns the presented credentials. They are left out of the example.
+
+The `iss` claim is the authorization server that issued the token. It identifies the source
+organization.
 
 The `cnf.jkt` claim is the thumbprint of the key the access token is bound to. The PDP **MUST**
 reject a token without `cnf.jkt`, because it is not a DPoP token.
