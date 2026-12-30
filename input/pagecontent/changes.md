@@ -5,7 +5,7 @@
 
 Significant changes:
 
-- **HINQ ION as a gateway.** HINQ ION is a gateway to the source systems and does not hold the data
+- **HINQ ION as a gateway.** HINQ ION is a gateway to the source systems and does not store the data
   itself. Every source organization has its own Nuts identity at HINQ ION. See
   [Participating Parties and Roles](index.html#participating-parties-and-roles).
 - **Layers separated.** Credentials & Issuance is split into [Credentials](credentials.html) and
@@ -55,7 +55,8 @@ Significant changes:
   HINQ-issued credentials and returns the full DID in the claim `organization_id`. See the
   [policy files](https://github.com/formelio/nl-hinq-ion-inzage-ig/tree/main/policy).
 - **Clearer text.** The text of all pages is shorter and repeats less. The rules are unchanged.
-  The guide now always describes the data user as the care provider, not as the viewer.
+  The data user is now always the care provider as an organization. It is not the viewer or the
+  healthcare professional.
 
 ### Version: 0.3.0
 

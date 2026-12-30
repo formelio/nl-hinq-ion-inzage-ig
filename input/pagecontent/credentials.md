@@ -106,8 +106,8 @@ date, 2027-11-01.
 
 #### URA Credential
 
-The URA Credential carries the URA number of the data user's organization. The URA is the primary
-organization identifier in this use case.
+The URA Credential carries the URA number of the data user. The URA is the primary organization
+identifier in this use case.
 
 | Field | Value |
 |-------|-------|
@@ -195,7 +195,7 @@ The following example shows the `credentialSubject` of the decoded JWT:
 
 The data user's system creates the `NutsEmployeeCredential` and the `BsnCredential` for every
 access-token request. HINQ does not issue them, and they are not stored in a wallet. Their issuer is
-the DID of the data user's organization.
+the DID of the data user.
 
 The two credentials carry no signature of their own. They are part of the Verifiable Presentation of
 the access-token request, and the signature of that presentation protects them. See

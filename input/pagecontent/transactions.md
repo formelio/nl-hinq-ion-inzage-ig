@@ -5,7 +5,7 @@ The examples use the following placeholders:
 
 - `{nuts_internal}` is the internal interface of a Nuts node. The data user calls its own node. The
   data holder's PDP calls the data holder's node.
-- `{subject_id}` is the subject of the data user's organization on its Nuts node.
+- `{subject_id}` is the subject of the data user on its Nuts node.
 - `<source-organization>` is the subject of the source organization on the data holder's Nuts node.
   See [Addressing](exchange.html#addressing).
 - `{fhir_base}` is HINQ's FHIR base URL. See
@@ -28,7 +28,7 @@ The sequence diagram shows a data user retrieving data for one patient.
 | Data holder's Nuts node | The authorization server. It issues the access token, introspects it and validates the DPoP proofs. |
 | PDP | The data holder's policy decision point. It checks every FHIR request. |
 | HINQ ION service | Receives the FHIR requests that the PDP allows. It acts as a proxy and retrieves the data from the source organizations. It handles the authorization towards those organizations. |
-| Source system | The system of a source organization that holds the data. |
+| Source system | The system of a source organization that stores the data. |
 
 The interaction has three steps:
 

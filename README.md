@@ -2,7 +2,7 @@
 
 This repository contains the FHIR Implementation Guide for making **HINQ ION** data available to
 requesting parties over Nuts. HINQ ION is a gateway to the source systems of healthcare
-organizations. It does not hold the data itself. In this pilot stage, it exposes **Medicom** data to
+organizations. It does not store the data itself. In this pilot stage, it exposes **Medicom** data to
 care providers in the **Rivo-Noord** region, who use a Rivo-Noord viewer.
 
 - **Rendered guide:** <https://formelio.github.io/nl-hinq-ion-inzage-ig/>

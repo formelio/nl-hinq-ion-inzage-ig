@@ -74,13 +74,14 @@ The use case has two roles:
   makes the data of the source systems available to a data user, after authentication and
   authorization.
 - **Data user.** Raadplegen / tonen, which means consult and display. The data user requests the
-  data from HINQ ION and displays it to the healthcare professional. In this pilot, the data user is
-  a care provider in the Rivo-Noord region that uses a Rivo-Noord viewer.
+  data from HINQ ION and displays it to the healthcare professional. The data user is always the
+  organization, not the healthcare professional. In this pilot, the data user is a care provider in
+  the Rivo-Noord region that uses a Rivo-Noord viewer.
 
 A participant does not have to implement both roles. There is no mandatory reciprocity.
 
 Behind HINQ ION are the **source organizations**. These are the healthcare organizations whose source
-systems hold the data. HINQ ION does not hold the data itself. At every request, it retrieves the
+systems store the data. HINQ ION does not store the data itself. At every request, it retrieves the
 data from the source system on behalf of the source organization. Every source organization has its
 own Nuts identity at HINQ ION. The data user only exchanges with HINQ ION. HINQ ION handles the
 authorization towards the source systems.
