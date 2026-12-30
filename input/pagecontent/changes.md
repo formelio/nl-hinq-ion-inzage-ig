@@ -43,7 +43,8 @@ Significant changes:
   data holder would return it also depends on the source systems, and is not determined yet. A
   later version can add it when it is needed.
 - **Error responses.** Not every error response has an `OperationOutcome`. A `401` for an invalid DPoP
-  proof has the error `invalid_dpop_proof`. See [Errors](transactions.html#errors).
+  proof has the error `invalid_dpop_proof`. An unexpected error at the data holder returns `500`. See
+  [Errors](transactions.html#errors).
 - **Authorization server per source organization.** Every source organization has its own
   authorization server. Before, the guide listed one for HINQ ION. See
   [Addressing](exchange.html#addressing).

@@ -411,14 +411,19 @@ following status codes:
 | `400 Bad Request` | The request does not follow the rules of the transaction or the CapabilityStatement. Examples are a GET-based patient search, a patient search that is not on BSN, a request without a valid `audit.event.id`, a read request on a single resource, and a resource type or search parameter that the CapabilityStatement does not list. |
 | `401 Unauthorized` | The access token is missing, invalid or expired. Introspection returns `"active": false`. The same applies when the DPoP proof is missing or invalid, or when the token is not a DPoP token. |
 | `403 Forbidden` | The access token is valid, but the request does not meet the access rules. An example is a missing consent. |
+| `500 Internal Server Error` | An unexpected error occurred at the data holder. An example is an error in its configuration. |
 | `502 Bad Gateway` | A source system returned an invalid response. |
 | `503 Service Unavailable` | The HINQ ION service or the consent check is temporarily not available. |
 | `504 Gateway Timeout` | A source system did not respond in time. |
 
 A `400`, `401` or `403` is not resolved by repeating the same request. After a `401`, the data user
-requests a new access token or creates a new DPoP proof. A `502`, `503` or `504` is temporary. The
-data user **MAY** retry the request with a new DPoP proof after a delay. It **SHOULD** increase the
-delay with every retry.
+requests a new access token or creates a new DPoP proof.
+
+A `500` is usually not resolved by repeating the request. The data user contacts HINQ when the error
+continues.
+
+A `502`, `503` or `504` is temporary. The data user **MAY** retry the request with a new DPoP proof
+after a delay. It **SHOULD** increase the delay with every retry.
 
 The data user handles an error by the HTTP status code. The response body can be a FHIR
 `OperationOutcome` with more information, but not every error response has one.
