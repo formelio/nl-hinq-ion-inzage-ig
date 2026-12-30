@@ -420,9 +420,11 @@ requests a new access token or creates a new DPoP proof. A `502`, `503` or `504`
 data user **MAY** retry the request with a new DPoP proof after a delay. It **SHOULD** increase the
 delay with every retry.
 
-The response body is a FHIR `OperationOutcome`. The examples below show its structure. Their
-`diagnostics` texts are only examples. The real texts can differ, so the data user **SHOULD NOT**
-depend on them. It handles the error by the HTTP status code.
+The data user handles an error by the HTTP status code. The response body can be a FHIR
+`OperationOutcome` with more information, but not every error response has one.
+
+The examples below show the structure of the `OperationOutcome`. Their `diagnostics` texts are only
+examples. The real texts can differ, so the data user **SHOULD NOT** depend on them.
 
 For a `400`, the `OperationOutcome` says what is wrong with the request:
 
@@ -443,9 +445,13 @@ Content-Type: application/fhir+json
 ```
 
 For a `401`, the response also has a `WWW-Authenticate` header with the `DPoP` scheme, as
-described in [RFC 9449](https://www.rfc-editor.org/rfc/rfc9449#section-7.1). When the token is
-invalid or expired, the data user requests a new access token. When the proof is invalid, the data
-user creates a new proof:
+described in [RFC 9449](https://www.rfc-editor.org/rfc/rfc9449#section-7.1). The `error` value tells
+the data user what to do:
+
+- `invalid_token`: the access token is invalid or expired. The data user requests a new access token.
+- `invalid_dpop_proof`: the DPoP proof is invalid. The data user creates a new proof.
+
+This is an example for an invalid access token:
 
 ```http
 HTTP/1.1 401 Unauthorized
@@ -458,7 +464,7 @@ WWW-Authenticate: DPoP error="invalid_token"
     {
       "severity": "error",
       "code": "login",
-      "diagnostics": "The access token or the DPoP proof is missing, invalid or expired"
+      "diagnostics": "The access token is invalid or expired"
     }
   ]
 }
@@ -483,7 +489,7 @@ Content-Type: application/fhir+json
 }
 ```
 
-For a `503`, the `OperationOutcome` has the code `transient`:
+For a `503`, the code in the `OperationOutcome` is `transient`:
 
 ```http
 HTTP/1.1 503 Service Unavailable
