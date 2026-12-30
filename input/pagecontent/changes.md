@@ -51,6 +51,9 @@ Significant changes:
   DID for acceptance. See [Credential Specifications](credentials.html#credential-specifications).
 - **JSON-LD context URL.** The context has the final URL `https://hinq.nl/credentials/v1`. HINQ does
   not host the context. See [JSON-LD Context](credentials.html#json-ld-context).
+- **Policy files work with Nuts node v6.2.** The node now starts with the policy files, accepts the
+  HINQ-issued credentials and returns the full DID in the claim `organization_id`. See the
+  [policy files](https://github.com/formelio/nl-hinq-ion-inzage-ig/tree/main/policy).
 - **Clearer text.** The text of all pages is shorter and repeats less. The rules are unchanged.
   The guide now always describes the data user as the care provider, not as the viewer.
 
