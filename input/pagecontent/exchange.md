@@ -79,7 +79,7 @@ The first two levels use the standard Nuts processes based on did:web.
 
 ##### Required Credentials
 
-The data user presents the following credentials of its organization:
+The data user presents the following organization credentials:
 
 | Credential | Purpose |
 |------------|---------|
@@ -218,8 +218,8 @@ access-token request carry all of it.
 | Information | Source |
 |-------------|--------|
 | The BSN of the patient | The `BsnCredential` |
-| The URA of the data user's organization | The URA Credential or the `X509Credential` |
-| The Zorgaanbiedertype of the data user's organization | The Zorgaanbiedertype Credential |
+| The URA of the data user | The URA Credential or the `X509Credential` |
+| The Zorgaanbiedertype of the data user | The Zorgaanbiedertype Credential |
 | The employee number of the healthcare professional | The `NutsEmployeeCredential` |
 
 The data holder adds its own details to the consent check.

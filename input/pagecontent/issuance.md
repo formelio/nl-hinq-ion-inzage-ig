@@ -27,7 +27,7 @@ so it cannot get an access token.
 Issuance is a deliberately simple, manual process. It stays manual while no automated, authoritative
 issuer exists.
 
-1. The data user sends HINQ the URA, the organization type and the **DID** of its organization. See
+1. The data user sends HINQ its URA, its organization type and its **DID**. See
    [Obtain the Organization Credentials](integration.html#step-3-obtain-the-organization-credentials).
 2. HINQ checks that a [contract](#contract) covers the organization, and checks the details
    against the authentic sources. See [Checks](#checks).
@@ -61,8 +61,8 @@ ownership, for example a request signed with the key of the DID.
 
 ### Responsibility
 
-The data user's organization **is responsible** for the correctness of the URA, the organization type
-and the DID that it provides to HINQ. The checks of HINQ reduce the risk of incorrect credentials,
+The data user **is responsible** for the correctness of the URA, the organization type and the DID
+that it provides to HINQ. The checks of HINQ reduce the risk of incorrect credentials,
 but they do not shift this responsibility.
 
 ### Lifecycle

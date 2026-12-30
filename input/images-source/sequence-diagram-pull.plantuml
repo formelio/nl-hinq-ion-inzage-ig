@@ -5,13 +5,13 @@ skinparam BoxPadding 10
 skinparam ParticipantPadding 5
 skinparam maxMessageSize 180
 
-box Data user organization (care provider in Rivo-Noord)\n
+box Data user (care provider in Rivo-Noord)\n
 actor "Healthcare professional" as User
 participant "Data user application" as App
 participant "Nuts node" as UserNode
 end box
 
-box Data holder organization (HINQ ION)\n
+box Data holder (HINQ ION)\n
 participant "Nuts node" as HolderNode
 participant "PDP" as PDP
 participant "HINQ ION service" as Ion

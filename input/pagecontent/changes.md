@@ -52,7 +52,8 @@ Significant changes:
 - **JSON-LD context URL.** The context has the final URL `https://hinq.nl/credentials/v1`. HINQ does
   not host the context. See [JSON-LD Context](credentials.html#json-ld-context).
 - **Clearer text.** The text of all pages is shorter and repeats less. The rules are unchanged.
-  The guide now always describes the data user as the care provider, not as the viewer.
+  The data user is now always the care provider as an organization. It is not the viewer or the
+  healthcare professional.
 
 ### Version: 0.3.0
 

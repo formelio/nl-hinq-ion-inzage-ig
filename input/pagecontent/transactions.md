@@ -5,7 +5,7 @@ The examples use the following placeholders:
 
 - `{nuts_internal}` is the internal interface of a Nuts node. The data user calls its own node. The
   data holder's PDP calls the data holder's node.
-- `{subject_id}` is the subject of the data user's organization on its Nuts node.
+- `{subject_id}` is the subject of the data user on its Nuts node.
 - `<source-organization>` is the subject of the source organization on the data holder's Nuts node.
   See [Addressing](exchange.html#addressing).
 - `{fhir_base}` is HINQ's FHIR base URL. See
