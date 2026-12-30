@@ -28,7 +28,7 @@ The sequence diagram shows a data user retrieving data for one patient.
 | Data holder's Nuts node | The authorization server. It issues the access token, introspects it and validates the DPoP proofs. |
 | PDP | The data holder's policy decision point. It checks every FHIR request. |
 | HINQ ION service | Receives the FHIR requests that the PDP allows. It acts as a proxy and retrieves the data from the source organizations. It handles the authorization towards those organizations. |
-| Source system | The system of a source organization that holds the data. |
+| Source system | The system of a source organization that stores the data. |
 
 The interaction has three steps:
 

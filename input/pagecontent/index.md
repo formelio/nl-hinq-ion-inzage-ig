@@ -81,7 +81,7 @@ The use case has two roles:
 A participant does not have to implement both roles. There is no mandatory reciprocity.
 
 Behind HINQ ION are the **source organizations**. These are the healthcare organizations whose source
-systems hold the data. HINQ ION does not hold the data itself. At every request, it retrieves the
+systems store the data. HINQ ION does not store the data itself. At every request, it retrieves the
 data from the source system on behalf of the source organization. Every source organization has its
 own Nuts identity at HINQ ION. The data user only exchanges with HINQ ION. HINQ ION handles the
 authorization towards the source systems.

@@ -5,7 +5,7 @@
 
 Significant changes:
 
-- **HINQ ION as a gateway.** HINQ ION is a gateway to the source systems and does not hold the data
+- **HINQ ION as a gateway.** HINQ ION is a gateway to the source systems and does not store the data
   itself. Every source organization has its own Nuts identity at HINQ ION. See
   [Participating Parties and Roles](index.html#participating-parties-and-roles).
 - **Layers separated.** Credentials & Issuance is split into [Credentials](credentials.html) and

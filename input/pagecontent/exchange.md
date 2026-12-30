@@ -56,7 +56,7 @@ gives them to the data user, and the data user configures them as fixed values:
   each. Every environment has its own list.
 
 The data user requests the access token from the authorization server of the source organization
-that holds the data. An access token is valid for one source organization.
+that stores the data. An access token is valid for one source organization.
 
 **Why no discovery.** There is one known data holder, HINQ ION, and the number of participants is very
 small. A discovery service adds significant technical complexity and has little benefit at this
