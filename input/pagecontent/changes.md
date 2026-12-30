@@ -45,6 +45,8 @@ Significant changes:
 - **Authorization server per source organization.** Every source organization has its own
   authorization server. Before, the guide listed one for HINQ ION. See
   [Addressing](exchange.html#addressing).
+- **FHIR base URLs.** The guide now has the real FHIR base URLs for acceptance and production. See
+  [Connection Details](integration.html#connection-details).
 - **Employee number.** The healthcare professional is identified by employee number. See
   [Healthcare Professional](exchange.html#healthcare-professional).
 - **Issuer DID for acceptance.** The guide and the acceptance policy file now have HINQ's real issuer
