@@ -42,12 +42,13 @@ environment are not valid in the other.
 
 ### Connection Details
 
-The examples on this page use the following values. The FHIR base URLs and the scope are final. The
-other HINQ values are **placeholders**. HINQ provides the real values.
+The examples on this page use the following values. The FHIR base URLs, the scope and the host names
+of the authorization servers are final. The other HINQ values are **placeholders**, and so is
+`source-organization-a` in the URL of the authorization server. HINQ provides the real values.
 
 | Name | Acceptance | Production |
 |------|------------|------------|
-| Authorization server of source organization A | `https://nuts.acc.example.hinq.nl/oauth2/source-organization-a` | `https://nuts.example.hinq.nl/oauth2/source-organization-a` |
+| Authorization server of source organization A | `https://nuts.acc.hinq.nl/oauth2/source-organization-a` | `https://nuts.hinq.nl/oauth2/source-organization-a` |
 | HINQ FHIR base URL | `https://ion.acc.hinq.nl/nuts/fhir` | `https://ion.hinq.nl/nuts/fhir` |
 | Scope | `ion_inzage` | `ion_inzage` |
 | HINQ e-mail address | `credentials@example.hinq.nl` | `credentials@example.hinq.nl` |
@@ -244,7 +245,7 @@ RESPONSE=$(curl -s -X POST \
   http://internal-nuts-base/internal/auth/v2/organization-a/request-service-access-token \
   -H "Content-Type: application/json" \
   -d '{
-    "authorization_server": "https://nuts.acc.example.hinq.nl/oauth2/source-organization-a",
+    "authorization_server": "https://nuts.acc.hinq.nl/oauth2/source-organization-a",
     "scope": "ion_inzage",
     "token_type": "DPoP",
     "credentials": [
