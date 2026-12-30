@@ -42,13 +42,14 @@ environment are not valid in the other.
 
 ### Connection Details
 
-The examples on this page use the following values. All HINQ values are **placeholders**, except the
-scope. HINQ provides the real values.
+The examples on this page use the following values. The FHIR base URLs, the scope and the host names
+of the authorization servers are final. The other HINQ values are **placeholders**, and so is
+`source-organization-a` in the URL of the authorization server. HINQ provides the real values.
 
 | Name | Acceptance | Production |
 |------|------------|------------|
-| Authorization server of source organization A | `https://nuts.acc.example.hinq.nl/oauth2/source-organization-a` | `https://nuts.example.hinq.nl/oauth2/source-organization-a` |
-| HINQ FHIR base URL | `https://fhir.acc.example.hinq.nl/fhir` | `https://fhir.example.hinq.nl/fhir` |
+| Authorization server of source organization A | `https://nuts.acc.hinq.nl/oauth2/source-organization-a` | `https://nuts.hinq.nl/oauth2/source-organization-a` |
+| HINQ FHIR base URL | `https://ion.acc.hinq.nl/nuts/fhir` | `https://ion.hinq.nl/nuts/fhir` |
 | Scope | `ion_inzage` | `ion_inzage` |
 | HINQ e-mail address | `credentials@example.hinq.nl` | `credentials@example.hinq.nl` |
 | Test patient with consent | BSN `123456782` | Not applicable |
@@ -244,7 +245,7 @@ RESPONSE=$(curl -s -X POST \
   http://internal-nuts-base/internal/auth/v2/organization-a/request-service-access-token \
   -H "Content-Type: application/json" \
   -d '{
-    "authorization_server": "https://nuts.acc.example.hinq.nl/oauth2/source-organization-a",
+    "authorization_server": "https://nuts.acc.hinq.nl/oauth2/source-organization-a",
     "scope": "ion_inzage",
     "token_type": "DPoP",
     "credentials": [
@@ -300,7 +301,7 @@ All requests of this test belong to one action, so they share one
 
 ```bash
 AUDIT_ID=$(uuidgen -r)
-URL=https://fhir.acc.example.hinq.nl/fhir/Patient/_search
+URL=https://ion.acc.hinq.nl/nuts/fhir/Patient/_search
 curl -X POST "$URL" \
   --cert client.pem --key client.key --cacert pkioverheid-g1-root.pem \
   -H "Authorization: DPoP $TOKEN" \
@@ -316,7 +317,7 @@ curl -X POST "$URL" \
 #### Request Data
 
 ```bash
-URL=https://fhir.acc.example.hinq.nl/fhir/Observation
+URL=https://ion.acc.hinq.nl/nuts/fhir/Observation
 curl "$URL" \
   --cert client.pem --key client.key --cacert pkioverheid-g1-root.pem \
   -H "Authorization: DPoP $TOKEN" \
